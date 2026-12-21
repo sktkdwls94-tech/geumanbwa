@@ -175,6 +175,10 @@
       .caps-row::-webkit-scrollbar { display: none; }
       .caps-row li { flex: 0 0 84%; scroll-snap-align: start; }
     }
+    .what { background: rgba(10,132,255,.14); border: 1px solid rgba(10,132,255,.4); border-radius: 16px; padding: 16px; margin: 4px 0 16px; }
+    .what b { display: block; font-size: 16.5px; line-height: 1.45; margin-bottom: 8px; }
+    .what ol { padding-left: 20px; margin: 4px 0 10px; } .what li { color: var(--body); font-size: 14.5px; line-height: 1.6; padding: 3px 0; }
+    .step-body .what .care { color: #ffd08a; font-size: 14px; margin: 0; }
     .stop { background: #ff9f0a; color: #000; border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
     .stop b { display: block; font-size: 19px; line-height: 1.4; letter-spacing: -0.02em; margin-bottom: 6px; }
     .step-body .stop p { color: #000; font-size: 15.5px; line-height: 1.6; margin-bottom: 4px; }
@@ -423,6 +427,12 @@
     <div class="step-card">
       <div class="step-body">
         <div class="step-head"><span class="num">6</span><h3>PowerShell 열기</h3></div>
+        <div class="what"><b>😌 PowerShell이 뭔가요? 무서운 거 아니에요</b>
+          <p>윈도우에 <strong>원래 들어 있는</strong> 마이크로소프트 프로그램이에요. 마우스로 누르는 대신 <strong>글자로 컴퓨터에 부탁하는 창</strong>이라고 생각하면 됩니다.</p>
+          <p>영화 속 해킹 화면처럼 생겼지만, 창을 연다고 무슨 일이 생기지는 않아요. 우리가 부탁할 건 딱 세 가지예요.</p>
+          <ol><li><strong>winget install …</strong> “구글 공식 도구를 깔아 줘”</li><li><strong>adb devices</strong> “내 폰이 연결됐는지 봐 줘”</li><li><strong>adb install …</strong> “내 폰에 그만봐를 깔아 줘”</li></ol>
+          <p class="care">⚠️ 대신 이 창에는 뜻을 모르는 글자를 붙여 넣지 마세요. 모르는 사람이 보내 준 명령은 특히 안 돼요.</p>
+        </div>
         <p>키보드 왼쪽 아래 <strong>⊞ 윈도우 키</strong>를 한 번 눌러요.</p>
         <p><strong>powershell</strong> 이라고 쳐요.</p>
         <p><strong>Windows PowerShell</strong>을 눌러요. 파란색이나 검은색 창이 열리면 성공!</p>
