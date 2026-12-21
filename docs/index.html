@@ -369,14 +369,14 @@
           });
       }
 
-      // 2) 정적 GitHub Pages 익명 방문 수 카운터 (CounterAPI 무료/무서버)
+      // 2) 정적 GitHub Pages 익명 방문 수 카운터 (Abacus 무료/무서버)
       //    광고차단기 등으로 실패해도 화면이 깨지지 않도록 fallback 처리
       const viewEl = document.getElementById("view-count");
       const viewNote = document.getElementById("view-note");
       const sessionKey = "geumanbwa_viewed_once";
       const endpoint = sessionStorage.getItem(sessionKey)
-        ? `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}`
-        : `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`;
+        ? `https://abacus.jasoncameron.dev/get/${COUNTER_NAMESPACE}/${COUNTER_KEY}`
+        : `https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`;
 
       if (!isPlaceholder) {
         fetch(endpoint)
@@ -385,9 +385,9 @@
             return res.json();
           })
           .then((data) => {
-            if (typeof data.count === "number") {
+            if (typeof data.value === "number") {
               sessionStorage.setItem(sessionKey, "1");
-              if (viewEl) viewEl.textContent = formatNum(BASE_VIEWS + data.count) + "회";
+              if (viewEl) viewEl.textContent = formatNum(BASE_VIEWS + data.value) + "회";
               if (viewNote) viewNote.textContent = "익명 집계";
             }
           })
