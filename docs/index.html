@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>그만봐 ✋ — 쇼츠·릴스만 멈추는 무료 앱</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #1c1c1e;
+      --card-2: #2c2c2e;
+      --text: #f5f5f7;
+      --body: #d6d6dc;
+      --sub: #a1a1a6;
+      --green: #34c759;
+      --blue: #0a84ff;
+      --border: rgba(255, 255, 255, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15.5px;
+      line-height: 1.7;
+      letter-spacing: -0.012em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #f5f5f7;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 52px 22px 92px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(52, 199, 89, 0.14); color: var(--green);
+      font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 6.2vw, 46px);
+      font-weight: 800; letter-spacing: -0.025em; line-height: 1.24;
+      margin-bottom: 16px;
+    }
+    .lead {
+      color: var(--sub); font-size: 17px; line-height: 1.68;
+      letter-spacing: -0.012em; margin-bottom: 30px;
+    }
+    .hero-img {
+      width: 100%; border-radius: 24px; border: 1px solid var(--border);
+      margin-bottom: 28px; display: block;
+    }
+    .cta-box { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+    .btn-primary {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      background: var(--text); color: #000000; text-decoration: none;
+      font-weight: 700; font-size: 17px; letter-spacing: -0.01em;
+      padding: 17px 24px; border-radius: 999px;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); opacity: .9; }
+    .cta-note { text-align: center; color: var(--sub); font-size: 13.5px; line-height: 1.55; }
+    .cta-note strong { color: var(--text); font-weight: 600; }
+
+    .metrics-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      margin: 0 0 30px;
+    }
+    .metric-pill {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 16px 18px;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .metric-label { font-size: 13px; color: var(--sub); font-weight: 500; }
+    .metric-value {
+      font-size: 21px; font-weight: 700; color: var(--text);
+      font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1.3;
+    }
+    .metric-sub { font-size: 11.5px; color: var(--sub); opacity: 0.85; }
+
+    .trust-box {
+      background: linear-gradient(180deg, rgba(52, 199, 89, 0.11) 0%, rgba(28, 28, 30, 0.96) 100%);
+      border: 1px solid rgba(52, 199, 89, 0.34);
+      border-radius: 24px; padding: 24px 24px; margin-bottom: 36px;
+    }
+    .trust-title {
+      font-size: 16.5px; font-weight: 700; color: var(--green);
+      letter-spacing: -0.015em; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .trust-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .trust-list li { font-size: 14.5px; color: var(--body); line-height: 1.68; }
+    .trust-list strong { color: var(--text); font-weight: 650; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 52px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 22px;
+    }
+    .card h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.012em; margin-bottom: 8px; }
+    .card p { color: var(--sub); font-size: 14.5px; line-height: 1.65; }
+
+    .section-title {
+      font-size: 24px; font-weight: 700; letter-spacing: -0.02em;
+      line-height: 1.32; margin-bottom: 10px;
+    }
+    .section-sub { color: var(--sub); font-size: 15px; line-height: 1.65; margin-bottom: 24px; }
+
+    .step-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px; margin-bottom: 18px;
+      display: grid; grid-template-columns: 1fr 220px; gap: 22px; align-items: center;
+    }
+    @media (max-width: 640px) {
+      .step-card { grid-template-columns: 1fr; padding: 22px; }
+      .step-visual { order: -1; max-width: 260px; margin: 0 auto; width: 100%; }
+    }
+    .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--green); color: #000000; font-weight: 800; font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-head h3 { font-size: 17.5px; font-weight: 700; letter-spacing: -0.015em; }
+    .step-body p { color: var(--body); font-size: 14.8px; line-height: 1.7; margin-bottom: 10px; }
+    .step-body p:last-of-type { margin-bottom: 0; }
+    .tip {
+      background: rgba(52, 199, 89, 0.11); border-left: 3px solid var(--green);
+      padding: 10px 14px; border-radius: 10px;
+      font-size: 13.5px; line-height: 1.62; color: #c7ecd2; margin-top: 12px;
+    }
+    .step-visual svg { width: 100%; height: auto; display: block; border-radius: 18px; }
+
+    .faq { margin-top: 48px; }
+    details {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px 22px; margin-bottom: 12px;
+    }
+    summary {
+      font-weight: 600; font-size: 15.5px; line-height: 1.5; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    summary::after { content: "+"; color: var(--sub); font-size: 20px; font-weight: 400; flex-shrink: 0; }
+    details[open] summary::after { content: "−"; color: var(--green); }
+    details p { color: var(--body); font-size: 14.5px; margin-top: 12px; line-height: 1.7; }
+
+    .footer {
+      margin-top: 56px; padding-top: 30px; border-top: 1px solid var(--border);
+      text-align: center; color: var(--sub); font-size: 14px; line-height: 1.7;
+    }
+    .footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">✋ 무료 · 광고 없음 · 로그인 없음</span>
+    <h1>그만봐 ✋<br/>쇼츠와 릴스만 멈춰요.</h1>
+    <p class="lead">유튜브 검색과 구독, 인스타 DM과 스토리는 그대로 두고 무의식중에 넘기던 숏폼만 바로 빠져나오게 도와줘요.</p>
+
+    <img class="hero-img" src="preview.png" alt="그만봐 앱 3탭 화면 미리보기" />
+
+    <div class="cta-box">
+      <a class="btn-primary" href="https://github.com/sktkdwls94-tech/geumanbwa/releases/latest/download/Geumanbwa.apk">
+        📲 Android 무료 다운로드 (Geumanbwa.apk)
+      </a>
+      <p class="cta-note"><strong>안드로이드(갤럭시·픽셀 등) 전용</strong> · 서버 전송 없음 · 약 15MB</p>
+    </div>
+
+    <div class="metrics-bar" aria-label="이용 현황">
+      <div class="metric-pill">
+        <span class="metric-label">👀 누적 방문</span>
+        <span class="metric-value" id="view-count">102회</span>
+        <span class="metric-sub" id="view-note">누적 집계</span>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">⬇️ 누적 다운로드</span>
+        <span class="metric-value" id="download-count">72회</span>
+        <span class="metric-sub" id="download-note">GitHub Releases</span>
+      </div>
+    </div>
+
+    <div class="trust-box">
+      <div class="trust-title">🛡️ 보안이 걱정된다면 먼저 확인하세요</div>
+      <ul class="trust-list">
+        <li><strong>✅ 인터넷 권한 0% (완전 오프라인):</strong> 앱에 <code>INTERNET</code> 권한이 아예 없어요. 사진이나 DM, 개인정보가 밖으로 나갈 길 자체가 없습니다.</li>
+        <li><strong>🔍 V3 · 바이러스 검사 안심:</strong> 광고나 추적 코드를 넣지 않았어요. 설치 전에 <strong>AhnLab V3 모바일 · 삼성 디바이스 케어 · VirusTotal</strong>로 직접 검사해 보셔도 괜찮습니다.</li>
+        <li><strong>🔒 기기 안에서만 판별:</strong> 지금 열린 화면이 쇼츠나 릴스인지만 폰 안에서 확인해요. 대화 내용이나 시청 기록은 저장하지 않습니다.</li>
+      </ul>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>✂️ 숏폼만 골라 차단</h3>
+        <p>YouTube 쇼츠, 인스타 릴스·탐색·추천, TikTok, 네이버 클립, 크롬·삼성인터넷 우회까지 막아줘요.</p>
+      </div>
+      <div class="card">
+        <h3>💬 DM 릴스는 따로 선택</h3>
+        <p>친구가 DM으로 보낸 릴스는 볼지 막을지 버튼 하나로 정해요.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ 상단바에서 바로 제어</h3>
+        <p>빠른 설정창 타일로 5분 쉬거나 충동 해제 방지(10초 대기)를 걸어둘 수 있어요.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">🚀 그림 보면서 1분 설치하기</h2>
+    <p class="section-sub">플레이스토어 밖에서 받는 무료 앱이라 처음 한 번만 허용해 두면 계속 편하게 써요.</p>
+    <img class="hero-img" src="install_guide_4steps.png" alt="갤럭시 그만봐 4단계 간편 설치 가이드" style="margin-bottom:24px;" />
+
+    <div class="step-card">
+      <div class="step-body">
+        <div class="step-head"><span class="num">1</span><h3>APK 받고 설치하기</h3></div>
+        <p>위 <strong>무료 다운로드</strong> 버튼을 눌러 <code>Geumanbwa.apk</code>를 받은 뒤 알림창에서 파일을 눌러주세요.</p>
+        <p><strong>‘출처를 알 수 없는 앱’</strong> 안내가 뜨면 <strong>설정 → 이 출처 허용</strong>을 켜고 <strong>설치</strong>를 누릅니다.</p>
+        <div class="tip">💡 인스타 안에서 링크를 열었다면 우측 상단 ⋮ 메뉴에서 ‘외부 브라우저(크롬/삼성인터넷)로 열기’를 선택해 받는 게 좋아요.</div>
+      </div>
+      <div class="step-visual">
+        <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="175" rx="18" fill="#111113" stroke="#2c2c2e"/>
+          <rect x="16" y="18" width="188" height="40" rx="12" fill="#1c1c1e"/>
+          <text x="28" y="36" fill="#f5f5f7" font-size="11" font-weight="700" font-family="sans-serif">Geumanbwa.apk</text>
+          <text x="28" y="50" fill="#a1a1a6" font-size="9" font-family="sans-serif">다운로드 완료 · 눌러서 설치</text>
+          <rect x="16" y="70" width="188" height="44" rx="12" fill="#1c1c1e"/>
+          <text x="28" y="96" fill="#f5f5f7" font-size="11" font-weight="600" font-family="sans-serif">이 출처 허용</text>
+          <rect x="154" y="82" width="38" height="20" rx="10" fill="#34c759"/>
+          <circle cx="182" cy="92" r="8" fill="#ffffff"/>
+          <rect x="46" y="128" width="128" height="32" rx="16" fill="#0a84ff"/>
+          <text x="110" y="148" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">설치</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-body">
+        <div class="step-head"><span class="num">2</span><h3>갤럭시 ‘제한된 설정 허용’ 켜기</h3></div>
+        <p>안드로이드 13 이상에서는 <strong>이 단계를 먼저 눌러야</strong> 다음 접근성 스위치가 열려요.</p>
+        <p>그만봐 앱 → <strong>💡 안내 · 공유</strong> 탭 → <strong>1번 열기</strong>를 누르고 우측 상단 <strong>⋮ → 제한된 설정 허용</strong>을 선택하세요.</p>
+        <div class="tip">💡 우측 상단에 ⋮ 버튼이 안 보이면 이미 허용된 상태예요. 바로 3단계로 넘어가시면 됩니다.</div>
+      </div>
+      <div class="step-visual">
+        <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="175" rx="18" fill="#111113" stroke="#2c2c2e"/>
+          <text x="18" y="32" fill="#f5f5f7" font-size="12" font-weight="700" font-family="sans-serif">&lt;  애플리케이션 정보</text>
+          <circle cx="194" cy="28" r="13" fill="rgba(52,199,89,0.22)" stroke="#34c759" stroke-width="1.5"/>
+          <circle cx="194" cy="23" r="1.7" fill="#34c759"/>
+          <circle cx="194" cy="28" r="1.7" fill="#34c759"/>
+          <circle cx="194" cy="33" r="1.7" fill="#34c759"/>
+          <rect x="64" y="46" width="140" height="38" rx="10" fill="#2c2c2e" stroke="#34c759" stroke-width="1.5"/>
+          <text x="134" y="69" text-anchor="middle" fill="#34c759" font-size="11.5" font-weight="700" font-family="sans-serif">제한된 설정 허용 ✓</text>
+          <rect x="18" y="100" width="184" height="56" rx="14" fill="#1c1c1e"/>
+          <circle cx="42" cy="128" r="14" fill="#34c759"/>
+          <text x="42" y="133" text-anchor="middle" fill="#000" font-size="13" font-weight="800" font-family="sans-serif">✋</text>
+          <text x="66" y="124" fill="#f5f5f7" font-size="12" font-weight="700" font-family="sans-serif">그만봐</text>
+          <text x="66" y="140" fill="#a1a1a6" font-size="9.5" font-family="sans-serif">설치됨 · 보안 허용 완료</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-body">
+        <div class="step-head"><span class="num">3</span><h3>접근성 권한 켜면 끝!</h3></div>
+        <p>앱의 <strong>2번 열기</strong>를 눌러 <strong>설치된 앱 → 그만봐 ✋ 숏폼 차단 → 사용 중</strong> 스위치를 켜주세요.</p>
+        <p>이제 유튜브 쇼츠나 인스타 릴스를 열면 <strong>‘✋ 그만봐!’</strong> 알림과 함께 바로 이전 화면으로 돌아와요.</p>
+      </div>
+      <div class="step-visual">
+        <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="175" rx="18" fill="#111113" stroke="#2c2c2e"/>
+          <text x="18" y="32" fill="#f5f5f7" font-size="11.5" font-weight="700" font-family="sans-serif">&lt;  접근성 &gt; 설치된 앱</text>
+          <rect x="16" y="50" width="188" height="54" rx="14" fill="#1c1c1e" stroke="#34c759" stroke-width="1.5"/>
+          <text x="28" y="73" fill="#f5f5f7" font-size="11.5" font-weight="700" font-family="sans-serif">그만봐 ✋ 숏폼 차단</text>
+          <text x="28" y="90" fill="#34c759" font-size="9.5" font-family="sans-serif">사용 중</text>
+          <rect x="154" y="67" width="38" height="20" rx="10" fill="#34c759"/>
+          <circle cx="182" cy="77" r="8" fill="#ffffff"/>
+          <rect x="24" y="122" width="172" height="32" rx="16" fill="#2c2c2e"/>
+          <text x="110" y="142" text-anchor="middle" fill="#f5f5f7" font-size="10.5" font-family="sans-serif">✋ 그만봐! YouTube 쇼츠 차단됨</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-body">
+        <div class="step-head"><span class="num">4</span><h3>(권장) 배터리 ‘제한 없음’으로 두기</h3></div>
+        <p>갤럭시는 배터리를 아끼려고 백그라운드 앱을 가끔 끄곤 해요. <strong>3번 열기 → 배터리 → 제한 없음</strong>으로 바꿔두면 계속 안정적으로 돌아가요.</p>
+        <div class="tip">💡 상단 빠른 설정창 편집에서 <strong>✋ 그만봐</strong> 타일을 추가해 두면 앱을 열지 않고도 5분 쉬기를 누를 수 있어요.</div>
+      </div>
+      <div class="step-visual">
+        <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="175" rx="18" fill="#111113" stroke="#2c2c2e"/>
+          <text x="18" y="32" fill="#f5f5f7" font-size="12" font-weight="700" font-family="sans-serif">&lt;  배터리</text>
+          <rect x="16" y="48" width="188" height="36" rx="12" fill="#1c2b20" stroke="#34c759" stroke-width="1.5"/>
+          <circle cx="34" cy="66" r="6" fill="#34c759"/>
+          <text x="48" y="70" fill="#f5f5f7" font-size="11.5" font-weight="700" font-family="sans-serif">제한 없음 (권장)</text>
+          <rect x="16" y="92" width="188" height="32" rx="10" fill="#1c1c1e"/>
+          <circle cx="34" cy="108" r="5" fill="none" stroke="#8e8e93" stroke-width="1.5"/>
+          <text x="48" y="112" fill="#a1a1a6" font-size="11" font-family="sans-serif">최적화</text>
+          <rect x="16" y="130" width="188" height="32" rx="10" fill="#1c1c1e"/>
+          <circle cx="34" cy="146" r="5" fill="none" stroke="#8e8e93" stroke-width="1.5"/>
+          <text x="48" y="150" fill="#a1a1a6" font-size="11" font-family="sans-serif">제한</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="faq">
+      <h2 class="section-title" style="margin-bottom:16px;">💬 자주 묻는 질문</h2>
+      <details>
+        <summary>‘출처를 알 수 없는 앱’이나 ‘접근성 권한’ 경고가 뜨는데 괜찮나요?</summary>
+        <p>네. 플레이스토어 밖에서 직접 받는 모든 안드로이드 앱에 기본으로 뜨는 안내 문구예요. 그만봐에는 <code>INTERNET</code> 권한이 아예 없고 메시지나 개인정보를 읽거나 외부로 보내지 않습니다.</p>
+      </details>
+      <details>
+        <summary>아이폰(iOS)에서는 쓸 수 없나요?</summary>
+        <p>애플 정책상 다른 앱(유튜브·인스타) 안쪽 화면을 읽어 쇼츠나 릴스만 골라 막는 기능 자체가 막혀 있어요. 그래서 지금은 갤럭시·픽셀 같은 안드로이드 기기에서만 쓸 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>DM으로 친구가 보낸 릴스만 보고 싶어요.</summary>
+        <p>앱의 ‘보호’ 탭 → INSTAGRAM → ‘DM으로 받은 릴스’를 <strong>보기</strong>로 바꿔주세요. 친구가 보낸 릴스는 볼 수 있고 하단 릴스 탭의 무한 스크롤만 막힙니다.</p>
+      </details>
+    </div>
+
+    <div class="footer">
+      <p style="margin-bottom:10px;">책 읽을 시간을 지키려고 직접 만들었어요 📚</p>
+      <p style="margin-bottom:14px;">
+        만든 사람 <strong style="color:#f5f5f7;">문사 JIN</strong> ·
+        <a href="https://www.instagram.com/write__jin/" target="_blank">@write__jin ↗</a>
+        &nbsp;·&nbsp;
+        <a href="https://litt.ly/write__jin" target="_blank" style="color:#a1a1a6;font-weight:400;">litt.ly/write__jin</a>
+      </p>
+      <p style="font-size:12.5px;opacity:.8;">그만봐 · 모든 판별은 내 스마트폰 안에서만 처리됩니다.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 배포 시 클로드가 본인 GitHub 아이디로 교체하는 설정값
+      const GITHUB_REPO = "sktkdwls94-tech/geumanbwa";
+      const COUNTER_NAMESPACE = "geumanbwa-write-jin";
+      const COUNTER_KEY = "landing-views";
+
+      const BASE_VIEWS = 102;
+      const BASE_DOWNLOADS = 72;
+      const isPlaceholder = GITHUB_REPO.includes("__GITHUB_USER__");
+      const formatNum = (n) => Number(n).toLocaleString("ko-KR");
+
+      // 1) GitHub Releases API 실시간 다운로드 수 조회
+      const dlEl = document.getElementById("download-count");
+      const dlNote = document.getElementById("download-note");
+      if (!isPlaceholder) {
+        fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`)
+          .then((res) => {
+            if (!res.ok) throw new Error("API " + res.status);
+            return res.json();
+          })
+          .then((data) => {
+            const assets = Array.isArray(data.assets) ? data.assets : [];
+            const total = assets.reduce((sum, a) => sum + (Number(a.download_count) || 0), 0);
+            if (dlEl) dlEl.textContent = formatNum(BASE_DOWNLOADS + total) + "회";
+            if (dlNote) dlNote.textContent = "실시간 집계";
+          })
+          .catch(() => {
+            if (dlEl) dlEl.textContent = formatNum(BASE_DOWNLOADS) + "회";
+            if (dlNote) dlNote.textContent = "잠시 후 확인";
+          });
+      }
+
+      // 2) 정적 GitHub Pages 익명 방문 수 카운터 (CounterAPI 무료/무서버)
+      //    광고차단기 등으로 실패해도 화면이 깨지지 않도록 fallback 처리
+      const viewEl = document.getElementById("view-count");
+      const viewNote = document.getElementById("view-note");
+      const sessionKey = "geumanbwa_viewed_once";
+      const endpoint = sessionStorage.getItem(sessionKey)
+        ? `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}`
+        : `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`;
+
+      if (!isPlaceholder) {
+        fetch(endpoint)
+          .then((res) => {
+            if (!res.ok) throw new Error("Counter " + res.status);
+            return res.json();
+          })
+          .then((data) => {
+            if (typeof data.count === "number") {
+              sessionStorage.setItem(sessionKey, "1");
+              if (viewEl) viewEl.textContent = formatNum(BASE_VIEWS + data.count) + "회";
+              if (viewNote) viewNote.textContent = "익명 집계";
+            }
+          })
+          .catch(() => {
+            if (viewEl) viewEl.textContent = formatNum(BASE_VIEWS) + "회";
+            if (viewNote) viewNote.textContent = "비공개/차단됨";
+          });
+      }
+    })();
+  </script>
+</body>
+</html>
