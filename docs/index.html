@@ -175,6 +175,9 @@
       .caps-row::-webkit-scrollbar { display: none; }
       .caps-row li { flex: 0 0 84%; scroll-snap-align: start; }
     }
+    .stop { background: #ff9f0a; color: #000; border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+    .stop b { display: block; font-size: 19px; line-height: 1.4; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .step-body .stop p { color: #000; font-size: 15.5px; line-height: 1.6; margin-bottom: 4px; }
     .cheer { border-radius: 20px; padding: 18px 20px; margin: 0 0 18px; background: linear-gradient(120deg, rgba(52,199,89,.22), rgba(10,132,255,.16)); border: 1px solid rgba(52,199,89,.4); }
     .cheer strong { display: block; font-size: 17.5px; line-height: 1.45; letter-spacing: -0.015em; }
     .cheer p { color: var(--body); font-size: 14.5px; line-height: 1.65; margin-top: 4px; }
@@ -433,10 +436,10 @@
         <p>아래 <strong>복사</strong>를 누르고, 파란 창을 <strong>마우스 오른쪽 버튼</strong>으로 한 번 클릭하면 붙어요. 그다음 <strong>Enter</strong>를 눌러요.</p>
         <div class="cmd"><code>winget install -e --id Google.PlatformTools</code><button type="button" class="copy" data-copy="winget install -e --id Google.PlatformTools">복사</button></div>
         <p>동의하냐고 물으면 <strong>Y</strong>를 치고 Enter. 글자가 멈추면 다 된 거예요.</p>
-        <p>다 되면 이 창을 <strong>✕로 닫아요.</strong> 꼭 닫아야 다음이 돼요!</p>
+        <div class="stop"><b>🛑 잠깐! 반드시 창을 닫으세요</b><p>오른쪽 위 <strong>✕</strong>를 눌러 PowerShell 창을 <strong>완전히 닫았다가 새로 열어야</strong> 해요.</p><p>안 닫고 계속하면 다음 단계에서 <strong>무조건 오류</strong>가 나요.</p></div>
 
       </div>
-      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="PowerShell에 첫 번째 명령을 붙여 넣은 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="12" y="14" width="296" height="182" rx="10" fill="#0c1a33"/><rect x="12" y="14" width="296" height="28" rx="10" fill="#2b2b2e"/><text x="24" y="33" fill="#f5f5f7" font-size="12" font-weight="700" text-anchor="start">Windows PowerShell</text><text x="290" y="33" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="end">✕</text><text x="24" y="64" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">PS&gt; winget install -e --id</text><text x="24" y="85" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">   Google.PlatformTools</text><text x="24" y="106" fill="#a1a1a6" font-size="12" font-family="Consolas,Menlo,monospace">동의하십니까? [Y] 예  [N] 아니요</text><text x="24" y="127" fill="#ff9f0a" font-size="12" font-family="Consolas,Menlo,monospace">Y</text><text x="24" y="148" fill="#34c759" font-size="12" font-family="Consolas,Menlo,monospace">설치 성공</text></svg></div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="PowerShell에 첫 번째 명령을 붙여 넣은 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="12" y="14" width="296" height="182" rx="10" fill="#0c1a33"/><rect x="12" y="14" width="296" height="28" rx="10" fill="#2b2b2e"/><text x="24" y="33" fill="#f5f5f7" font-size="12" font-weight="700" text-anchor="start">Windows PowerShell</text><text x="290" y="33" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="end">✕</text><text x="24" y="64" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">PS&gt; winget install -e --id</text><text x="24" y="85" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">   Google.PlatformTools</text><text x="24" y="106" fill="#a1a1a6" font-size="12" font-family="Consolas,Menlo,monospace">동의하십니까? [Y] 예  [N] 아니요</text><text x="24" y="127" fill="#ff9f0a" font-size="12" font-family="Consolas,Menlo,monospace">Y</text><text x="24" y="148" fill="#34c759" font-size="12" font-family="Consolas,Menlo,monospace">설치 성공</text><circle cx="285" cy="28" r="17" fill="none" stroke="#ff9f0a" stroke-width="3.5"/><rect x="24" y="152" width="272" height="34" rx="10" fill="#ff9f0a"/><text x="160" y="174" fill="#000" font-size="14.5" font-weight="700" text-anchor="middle">다 되면 ✕ 눌러서 창 닫기!</text></svg></div>
     </div>
     <div class="cheer">
       <strong>💪 절반 넘었어요!</strong>
@@ -448,7 +451,8 @@
       <div class="step-body">
         <div class="step-head"><span class="num">8</span><h3>폰과 컴퓨터 연결하기</h3></div>
         <p>케이블로 폰과 컴퓨터를 이어요.</p>
-        <p><strong>6단계처럼 PowerShell을 새로 열고</strong> 아래를 복사해 붙여 넣은 뒤 Enter.</p>
+        <div class="stop"><b>🔄 창을 껐다 켰나요?</b><p>7단계에서 쓰던 창이 그대로 있다면 <strong>지금 ✕로 닫으세요.</strong></p><p>그다음 <strong>⊞ 윈도우 키 → powershell → Enter</strong>로 새 창을 열어요.</p></div>
+        <p><strong>새로 연 창</strong>에 아래를 복사해 붙여 넣고 Enter.</p>
         <div class="cmd"><code>adb devices</code><button type="button" class="copy" data-copy="adb devices">복사</button></div>
         <p>폰에 <strong>“USB 디버깅을 허용하시겠습니까?”</strong>가 뜨면 <strong>허용</strong>을 눌러요.</p>
         <p>같은 명령을 한 번 더 했을 때 <strong>device</strong>라는 글자가 보이면 성공!</p>
@@ -509,7 +513,7 @@
     </div>
     <div class="faq" style="margin-top:32px;">
       <h2 class="section-title" style="margin-bottom:16px;">🆘 막혔을 때</h2>
-      <details><summary>“adb를 인식할 수 없습니다”라고 나와요</summary><p>PowerShell 창을 닫고 새로 열어 보세요. 그래도 안 되면 컴퓨터를 껐다 켠 뒤 8단계부터 다시 하면 돼요.</p></details>
+      <details><summary>“adb를 인식할 수 없습니다”라고 나와요</summary><p><strong>창을 안 닫아서 그래요.</strong> PowerShell 창을 ✕로 닫고 새로 열어 보세요. 그래도 안 되면 컴퓨터를 껐다 켠 뒤 8단계부터 다시 하면 돼요.</p></details>
       <details><summary>“winget을 인식할 수 없습니다”라고 나와요</summary><p>Microsoft Store에서 <strong>앱 설치 관리자</strong>를 검색해 설치하거나 업데이트한 뒤 7단계를 다시 해 주세요.</p></details>
       <details><summary>adb devices를 했는데 아무것도 안 나와요</summary><p>케이블이 충전 전용일 수 있어요. 다른 케이블로 바꾸고, 폰 알림창의 USB 설정에서 <strong>파일 전송</strong>을 골라 보세요. 그래도 안 보이면 삼성 공식 홈페이지에서 <strong>삼성 USB 드라이버</strong>를 설치해 주세요.</p></details>
       <details><summary>unauthorized라고 나와요</summary><p>폰 화면을 켜 보세요. “USB 디버깅을 허용하시겠습니까?” 창에서 <strong>허용</strong>을 누르고 명령을 한 번 더 하면 됩니다.</p></details>
