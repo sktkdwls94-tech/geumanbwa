@@ -132,7 +132,7 @@
     .step-card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 24px; padding: 24px; margin-bottom: 18px;
-      display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 22px; align-items: center;
+      display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 22px; align-items: center;
     }
     @media (max-width: 640px) {
       .step-card { grid-template-columns: minmax(0, 1fr); padding: 20px; }
@@ -154,6 +154,37 @@
     }
     .step-visual svg { width: 100%; height: auto; display: block; border-radius: 18px; }
 
+    .price { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 24px 20px; margin-bottom: 28px; }
+    .price h2 { font-size: 23px; line-height: 1.38; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .price em { font-style: normal; color: var(--green); }
+    .price ul { list-style: none; }
+    .price li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 13px 4px; border-top: 1px solid var(--border); }
+    .price .who { min-width: 0; } .price b { font-size: 16px; }
+    .price small { display: block; color: var(--sub); font-size: 13px; line-height: 1.5; }
+    .price .won { font-size: 17px; font-weight: 700; white-space: nowrap; }
+    .price .me { background: rgba(52,199,89,.13); border: 1px solid rgba(52,199,89,.45); border-radius: 16px; padding: 14px; margin-top: 6px; }
+    .price .me .won { color: var(--green); font-size: 25px; }
+    .price > p { color: var(--sub); font-size: 12.5px; line-height: 1.6; margin-top: 14px; }
+    .mosaic { filter: blur(6px); user-select: none; display: inline-block; }
+    .why, .need { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 22px 20px; margin-bottom: 16px; }
+    .why h3, .need h3 { font-size: 17.5px; margin-bottom: 10px; }
+    .why p { color: var(--body); font-size: 15px; margin-bottom: 10px; }
+    .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; margin: 14px 0; }
+    .caps img { width: 100%; height: auto; display: block; border-radius: 16px; }
+    .caps figcaption { text-align: center; color: var(--sub); font-size: 13px; margin-top: 6px; }
+    @media (max-width: 640px) { .caps { grid-template-columns: minmax(0, 1fr); } }
+    .tip.warn { background: rgba(255,159,10,.12); border-left-color: #ff9f0a; color: #ffe0b0; }
+    .need ul { list-style: none; } .need li { font-size: 16px; padding: 6px 0; }
+    .need small { color: var(--sub); font-size: 13px; margin-left: 8px; }
+    .note { color: var(--sub); font-size: 13.5px; margin-bottom: 26px; }
+    .part { display: flex; align-items: center; gap: 14px; margin: 38px 0 16px; }
+    .part > span { width: 46px; height: 46px; border-radius: 14px; background: var(--text); color: #000; font-weight: 800; font-size: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .part h3 { font-size: 20px; line-height: 1.35; } .part p { color: var(--sub); font-size: 14px; }
+    .cmd { display: flex; gap: 8px; align-items: stretch; margin: 4px 0 12px; }
+    .cmd code { flex: 1; min-width: 0; background: #0c1a33; padding: 11px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; }
+    .copy { border: 0; border-radius: 10px; background: var(--blue); color: #fff; font: inherit; font-weight: 700; font-size: 14px; padding: 0 16px; min-height: 44px; cursor: pointer; flex-shrink: 0; }
+    .btn-small { font-size: 15.5px; padding: 13px 20px; margin: 4px 0 6px; }
+    #install { scroll-margin-top: 16px; }
     .faq { margin-top: 48px; }
     details {
       background: var(--card); border: 1px solid var(--border);
@@ -180,6 +211,17 @@
     <h1>그만봐 ✋<br/>쇼츠와 릴스만 멈춰요.</h1>
     <p class="lead">유튜브 검색과 구독, 인스타 DM과 스토리는 그대로 두고 무의식중에 넘기던 숏폼만 바로 빠져나오게 도와줘요.</p>
 
+    <div class="price">
+      <h2>돈 받는 앱도 있는 기능,<br/>그만봐는 <em>0원</em>이에요.</h2>
+      <ul>
+        <li><span class="who"><b class="mosaic" aria-label="이름을 가린 앱">가나다라</b><small>시간 일정 등 유료 기능</small></span><span class="won">연 49,000원</span></li>
+        <li><span class="who"><b class="mosaic" aria-label="이름을 가린 앱">마바사아자</b><small>탐색 탭 숨기기 등 유료 기능</small></span><span class="won">연 33,000원</span></li>
+        <li><span class="who"><b class="mosaic" aria-label="이름을 가린 앱">차카타</b><small>무제한 차단 규칙 등 유료 기능</small></span><span class="won">연 $99.99</span></li>
+        <li class="me"><span class="who"><b>그만봐 ✋</b><small>릴스·쇼츠·탐색·추천 차단, 시간표, 10초 해제 대기</small></span><span class="won">0원</span></li>
+      </ul>
+      <p>2026년 12월에 확인한 각 앱의 유료 요금제 가격이에요. 기본 차단은 무료인 앱도 있고, 앱마다 기능과 방식이 달라요.</p>
+    </div>
+
     <ul class="shots" aria-label="그만봐 앱 화면">
       <li><img src="app-1.webp" width="1080" height="2220" alt="보호 탭: 쇼츠와 릴스 차단을 켜고 끄는 화면" /><p>숏폼만 골라 막기</p></li>
       <li><img src="app-2.webp" width="1080" height="2220" alt="시간표 탭: 요일과 시간을 정하는 화면" /><p>원하는 요일·시간에만</p></li>
@@ -187,11 +229,8 @@
     </ul>
 
     <div class="cta-box">
-      <a class="btn-primary" href="https://github.com/sktkdwls94-tech/geumanbwa/releases/latest/download/Geumanbwa.apk">
-        📲 Android 무료 다운로드 (Geumanbwa.apk)
-      </a>
-      <p class="cta-note"><strong>안드로이드(갤럭시·픽셀 등) 전용</strong> · 서버 전송 없음 · 약&nbsp;1MB</p>
-      <p class="cta-note">설치가 막히나요? <a href="#auto-blocker" style="color:var(--blue);font-weight:600;text-decoration:none;">‘앱 차단됨’ 해결 방법 보기</a></p>
+      <a class="btn-primary" href="#install">📖 그림 보고 설치하기 (무료)</a>
+      <p class="cta-note"><strong>안드로이드(갤럭시) 전용</strong> · 설치할 때 윈도우 컴퓨터 필요 · 약&nbsp;1MB</p>
     </div>
 
     <div class="metrics-bar" aria-label="이용 현황">
@@ -231,132 +270,163 @@
       </div>
     </div>
 
-    <h2 class="section-title">🚀 그림 보면서 1분 설치하기</h2>
-    <p class="section-sub">플레이스토어 밖에서 받는 무료 앱이라 처음 한 번만 허용해 두면 계속 편하게 써요.</p>
+    <h2 class="section-title" id="install">🚀 그림만 따라 하면 되는 설치 방법</h2>
+    <p class="section-sub">컴퓨터로 한 번만 설치하면 돼요. 처음 해 보는 분도 10분 정도면 충분합니다.</p>
 
-    <div class="step-card">
-      <div class="step-body">
-        <div class="step-head"><span class="num">1</span><h3>APK 받고 설치하기</h3></div>
-        <p>위 <strong>무료 다운로드</strong> 버튼을 눌러 <code>Geumanbwa.apk</code>를 받은 뒤 알림창에서 파일을 눌러주세요.</p>
-        <p><strong>‘출처를 알 수 없는 앱’</strong> 안내가 뜨면 <strong>설정 → 이 출처 허용</strong>을 켜고 <strong>설치</strong>를 누릅니다.</p>
-        <div class="tip">💡 인스타 안에서 링크를 열었다면 우측 상단 ⋮ 메뉴에서 ‘외부 브라우저(크롬/삼성인터넷)로 열기’를 선택해 받는 게 좋아요.</div>
+    <div class="why">
+      <h3>🤔 왜 컴퓨터가 필요한가요?</h3>
+      <p>그만봐는 스토어에 올린 앱이 아니에요. 그리고 쇼츠와 릴스를 알아보려면 <strong>접근성 권한</strong>이 필요합니다.</p>
+      <p>이 권한은 사기 앱이 악용하는 일이 많아서, 구글과 삼성은 폰에서 바로 설치하면 아래처럼 막아요. 앱에서 악성코드가 발견됐다는 뜻은 아닙니다.</p>
+      <div class="caps">
+        <figure><img src="block-google.webp" width="932" height="1106" loading="lazy" alt="구글 Play 프로텍트가 앱 설치를 막은 실제 화면" /><figcaption>구글이 막은 실제 화면</figcaption></figure>
+        <figure><img src="block-samsung.webp" width="968" height="850" loading="lazy" alt="삼성 보안 위험 자동 차단이 앱 설치를 막은 실제 화면" /><figcaption>삼성이 막은 실제 화면</figcaption></figure>
       </div>
-      <div class="step-visual">
-        <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
-          <rect width="220" height="175" rx="18" fill="#111113" stroke="#2c2c2e"/>
-          <rect x="16" y="18" width="188" height="40" rx="12" fill="#1c1c1e"/>
-          <text x="28" y="36" fill="#f5f5f7" font-size="11" font-weight="700" font-family="sans-serif">Geumanbwa.apk</text>
-          <text x="28" y="50" fill="#a1a1a6" font-size="9" font-family="sans-serif">다운로드 완료 · 눌러서 설치</text>
-          <rect x="16" y="70" width="188" height="44" rx="12" fill="#1c1c1e"/>
-          <text x="28" y="96" fill="#f5f5f7" font-size="11" font-weight="600" font-family="sans-serif">이 출처 허용</text>
-          <rect x="154" y="82" width="38" height="20" rx="10" fill="#34c759"/>
-          <circle cx="182" cy="92" r="8" fill="#ffffff"/>
-          <rect x="46" y="128" width="128" height="32" rx="16" fill="#0a84ff"/>
-          <text x="110" y="148" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">설치</text>
-        </svg>
-      </div>
+      <p>그래서 <strong>구글이 개발자용으로 직접 만든 공식 도구(ADB)</strong>로 설치합니다.</p>
+      <div class="tip warn">⚠️ 잠깐 끈 보안 설정은 <strong>마지막 단계에서 꼭 다시 켜주세요.</strong> 그리고 전화나 문자로 “보안을 끄고 앱을 깔라”는 말은 절대 따라 하지 마세요. 사기 수법입니다. 이 앱도 조금이라도 불안하면 설치하지 않으셔도 괜찮아요.</div>
     </div>
 
-    <div class="step-card" id="auto-blocker" style="border-color:rgba(255,159,10,.45);">
-      <div class="step-body">
-        <div class="step-head"><span class="num" style="background:#ff9f0a;">!</span><h3>‘출처를 알 수 없는 앱 차단됨’이 뜬다면</h3></div>
-        <p>갤럭시의 <strong>보안 위험 자동 차단</strong>이 켜져 있어서 그래요. 스토어 밖에서 받은 앱은 모두 막는 기능이라, 설치할 때만 잠깐 꺼주세요.</p>
-        <p>① <strong>설정 → 보안 및 개인정보 보호 → 보안 위험 자동 차단</strong>을 끕니다.</p>
-        <p>② 받아둔 <code>Geumanbwa.apk</code>를 다시 눌러 설치합니다.</p>
-        <p>③ 설치가 끝나면 같은 메뉴에서 <strong>꼭 다시 켜주세요.</strong></p>
-        <div class="tip">💡 다시 켜도 이미 설치한 그만봐는 그대로 쓸 수 있어요. 나중에 새 버전을 받을 때만 한 번 더 꺼주시면 됩니다.</div>
-      </div>
-      <div class="step-visual">
-        <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
-          <rect width="220" height="175" rx="18" fill="#111113" stroke="#2c2c2e"/>
-          <text x="18" y="32" fill="#f5f5f7" font-size="12" font-weight="700" font-family="sans-serif">&lt;  보안 및 개인정보 보호</text>
-          <rect x="16" y="50" width="188" height="50" rx="14" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="1.5"/>
-          <text x="28" y="72" fill="#f5f5f7" font-size="11.5" font-weight="700" font-family="sans-serif">보안 위험 자동 차단</text>
-          <text x="28" y="88" fill="#ff9f0a" font-size="9.5" font-family="sans-serif">설치할 때만 잠깐 끄기</text>
-          <rect x="154" y="65" width="38" height="20" rx="10" fill="#48484a"/>
-          <circle cx="164" cy="75" r="8" fill="#ffffff"/>
-          <text x="110" y="126" text-anchor="middle" fill="#a1a1a6" font-size="10.5" font-family="sans-serif">끄기  →  설치  →  다시 켜기</text>
-          <rect x="66" y="138" width="88" height="24" rx="12" fill="#34c759"/>
-          <text x="110" y="154" text-anchor="middle" fill="#000000" font-size="10.5" font-weight="700" font-family="sans-serif">다시 켜기 ✓</text>
-        </svg>
-      </div>
+    <div class="need">
+      <h3>🎒 준비물</h3>
+      <ul><li>💻 윈도우 10·11 컴퓨터</li><li>📱 내 갤럭시</li><li>🔌 데이터 케이블<small>충전만 되는 케이블은 안 돼요</small></li></ul>
     </div>
+    <p class="note">아래 그림은 이해하기 쉽게 그린 거라, 폰 기종에 따라 실제 화면과 조금 다를 수 있어요.</p>
 
+    <div class="part"><span>A</span><div><h3>먼저 폰을 준비해요</h3><p>폰만 보고 따라 하세요</p></div></div>
     <div class="step-card">
       <div class="step-body">
-        <div class="step-head"><span class="num">2</span><h3>갤럭시 ‘제한된 설정 허용’ 켜기</h3></div>
-        <p>안드로이드 13 이상에서는 <strong>이 단계를 먼저 눌러야</strong> 다음 접근성 스위치가 열려요.</p>
-        <p>그만봐 앱 → <strong>💡 안내 · 공유</strong> 탭 → <strong>1번 열기</strong>를 누르고 우측 상단 <strong>⋮ → 제한된 설정 허용</strong>을 선택하세요.</p>
-        <div class="tip">💡 우측 상단에 ⋮ 버튼이 안 보이면 이미 허용된 상태예요. 바로 3단계로 넘어가시면 됩니다.</div>
+        <div class="step-head"><span class="num">1</span><h3>보안 위험 자동 차단 끄기</h3></div>
+        <p>폰에서 <strong>⚙️ 설정</strong>을 열어요.</p>
+        <p><strong>보안 및 개인정보 보호</strong>를 눌러요.</p>
+        <p><strong>보안 위험 자동 차단</strong>을 눌러서 꺼요. 스위치가 <strong>회색</strong>이 되면 성공!</p>
+        <div class="tip">💡 다 설치한 뒤에 다시 켤 거예요. 까먹지 마세요!</div>
       </div>
-      <div class="step-visual">
-        <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
-          <rect width="220" height="175" rx="18" fill="#111113" stroke="#2c2c2e"/>
-          <text x="18" y="32" fill="#f5f5f7" font-size="12" font-weight="700" font-family="sans-serif">&lt;  애플리케이션 정보</text>
-          <circle cx="194" cy="28" r="13" fill="rgba(52,199,89,0.22)" stroke="#34c759" stroke-width="1.5"/>
-          <circle cx="194" cy="23" r="1.7" fill="#34c759"/>
-          <circle cx="194" cy="28" r="1.7" fill="#34c759"/>
-          <circle cx="194" cy="33" r="1.7" fill="#34c759"/>
-          <rect x="64" y="46" width="140" height="38" rx="10" fill="#2c2c2e" stroke="#34c759" stroke-width="1.5"/>
-          <text x="134" y="69" text-anchor="middle" fill="#34c759" font-size="11.5" font-weight="700" font-family="sans-serif">제한된 설정 허용 ✓</text>
-          <rect x="18" y="100" width="184" height="56" rx="14" fill="#1c1c1e"/>
-          <circle cx="42" cy="128" r="14" fill="#34c759"/>
-          <text x="42" y="133" text-anchor="middle" fill="#000" font-size="13" font-weight="800" font-family="sans-serif">✋</text>
-          <text x="66" y="124" fill="#f5f5f7" font-size="12" font-weight="700" font-family="sans-serif">그만봐</text>
-          <text x="66" y="140" fill="#a1a1a6" font-size="9.5" font-family="sans-serif">설치됨 · 보안 허용 완료</text>
-        </svg>
-      </div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="보안 위험 자동 차단 스위치를 끄는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="36" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">‹  보안 및 개인정보 보호</text><rect x="16" y="56" width="288" height="46" rx="13" fill="#1c1c1e"/><text x="30" y="85" fill="#f5f5f7" font-size="14.5" font-weight="400" text-anchor="start">잠금화면</text><rect x="16" y="112" width="288" height="50" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="132" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">보안 위험 자동 차단</text><text x="30" y="149" fill="#a1a1a6" font-size="11.5" font-weight="400" text-anchor="start">끔</text><rect x="246" y="124" width="46" height="26" rx="13" fill="#48484a"/><circle cx="259" cy="137" r="10" fill="#fff"/><circle cx="262" cy="137" r="19" fill="none" stroke="#ff9f0a" stroke-width="3"/><text x="268" y="173" font-size="26">👆</text></svg></div>
     </div>
-
     <div class="step-card">
       <div class="step-body">
-        <div class="step-head"><span class="num">3</span><h3>접근성 권한 켜면 끝!</h3></div>
-        <p>앱의 <strong>2번 열기</strong>를 눌러 <strong>설치된 앱 → 그만봐 ✋ 숏폼 차단 → 사용 중</strong> 스위치를 켜주세요.</p>
-        <p>이제 유튜브 쇼츠나 인스타 릴스를 열면 <strong>‘✋ 그만봐!’</strong> 알림과 함께 바로 이전 화면으로 돌아와요.</p>
-      </div>
-      <div class="step-visual">
-        <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
-          <rect width="220" height="175" rx="18" fill="#111113" stroke="#2c2c2e"/>
-          <text x="18" y="32" fill="#f5f5f7" font-size="11.5" font-weight="700" font-family="sans-serif">&lt;  접근성 &gt; 설치된 앱</text>
-          <rect x="16" y="50" width="188" height="54" rx="14" fill="#1c1c1e" stroke="#34c759" stroke-width="1.5"/>
-          <text x="28" y="73" fill="#f5f5f7" font-size="11.5" font-weight="700" font-family="sans-serif">그만봐 ✋ 숏폼 차단</text>
-          <text x="28" y="90" fill="#34c759" font-size="9.5" font-family="sans-serif">사용 중</text>
-          <rect x="154" y="67" width="38" height="20" rx="10" fill="#34c759"/>
-          <circle cx="182" cy="77" r="8" fill="#ffffff"/>
-          <rect x="24" y="122" width="172" height="32" rx="16" fill="#2c2c2e"/>
-          <text x="110" y="142" text-anchor="middle" fill="#f5f5f7" font-size="10.5" font-family="sans-serif">✋ 그만봐! YouTube 쇼츠 차단됨</text>
-        </svg>
-      </div>
-    </div>
+        <div class="step-head"><span class="num">2</span><h3>빌드번호 7번 누르기</h3></div>
+        <p>설정 맨 아래 <strong>휴대전화 정보</strong> → <strong>소프트웨어 정보</strong>를 눌러요.</p>
+        <p><strong>빌드번호</strong>를 손가락으로 톡톡톡톡톡톡톡, <strong>7번</strong> 빠르게 눌러요.</p>
+        <p>폰 비밀번호를 물어보면 입력해요. “개발자 모드를 켰습니다”가 나오면 성공!</p>
 
+      </div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="소프트웨어 정보에서 빌드번호를 일곱 번 누르는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="36" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">‹  소프트웨어 정보</text><rect x="16" y="56" width="288" height="46" rx="13" fill="#1c1c1e"/><text x="30" y="85" fill="#f5f5f7" font-size="14.5" font-weight="400" text-anchor="start">안드로이드 버전</text><rect x="16" y="112" width="288" height="50" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="132" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">빌드번호</text><text x="30" y="149" fill="#a1a1a6" font-size="11.5" font-weight="400" text-anchor="start">여기를 톡! 7번</text><circle cx="230" cy="137" r="19" fill="none" stroke="#ff9f0a" stroke-width="3"/><text x="236" y="173" font-size="26">👆</text><text x="284" y="132" fill="#ff9f0a" font-size="18" font-weight="700" text-anchor="middle">×7</text></svg></div>
+    </div>
     <div class="step-card">
       <div class="step-body">
-        <div class="step-head"><span class="num">4</span><h3>(권장) 배터리 ‘제한 없음’으로 두기</h3></div>
-        <p>갤럭시는 배터리를 아끼려고 백그라운드 앱을 가끔 끄곤 해요. <strong>3번 열기 → 배터리 → 제한 없음</strong>으로 바꿔두면 계속 안정적으로 돌아가요.</p>
-        <div class="tip">💡 상단 빠른 설정창 편집에서 <strong>✋ 그만봐</strong> 타일을 추가해 두면 앱을 열지 않고도 5분 쉬기를 누를 수 있어요.</div>
+        <div class="step-head"><span class="num">3</span><h3>USB 디버깅 켜기</h3></div>
+        <p>설정 첫 화면으로 돌아가 <strong>맨 아래</strong>로 내려가요. <strong>개발자 옵션</strong>이 새로 생겼어요.</p>
+        <p>개발자 옵션 안에서 <strong>USB 디버깅</strong>을 찾아 켜요. “허용할까요?”가 나오면 <strong>확인</strong>을 눌러요.</p>
+        <div class="tip">💡 스위치가 회색이라 안 눌리면 1단계(보안 위험 자동 차단)가 꺼졌는지 다시 보세요.</div>
       </div>
-      <div class="step-visual">
-        <svg viewBox="0 0 220 175" xmlns="http://www.w3.org/2000/svg">
-          <rect width="220" height="175" rx="18" fill="#111113" stroke="#2c2c2e"/>
-          <text x="18" y="32" fill="#f5f5f7" font-size="12" font-weight="700" font-family="sans-serif">&lt;  배터리</text>
-          <rect x="16" y="48" width="188" height="36" rx="12" fill="#1c2b20" stroke="#34c759" stroke-width="1.5"/>
-          <circle cx="34" cy="66" r="6" fill="#34c759"/>
-          <text x="48" y="70" fill="#f5f5f7" font-size="11.5" font-weight="700" font-family="sans-serif">제한 없음 (권장)</text>
-          <rect x="16" y="92" width="188" height="32" rx="10" fill="#1c1c1e"/>
-          <circle cx="34" cy="108" r="5" fill="none" stroke="#8e8e93" stroke-width="1.5"/>
-          <text x="48" y="112" fill="#a1a1a6" font-size="11" font-family="sans-serif">최적화</text>
-          <rect x="16" y="130" width="188" height="32" rx="10" fill="#1c1c1e"/>
-          <circle cx="34" cy="146" r="5" fill="none" stroke="#8e8e93" stroke-width="1.5"/>
-          <text x="48" y="150" fill="#a1a1a6" font-size="11" font-family="sans-serif">제한</text>
-        </svg>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="개발자 옵션에서 USB 디버깅 스위치를 켜는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="36" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">‹  개발자 옵션</text><rect x="16" y="56" width="288" height="46" rx="13" fill="#1c1c1e"/><text x="30" y="85" fill="#f5f5f7" font-size="14.5" font-weight="400" text-anchor="start">사용 중</text><rect x="246" y="66" width="46" height="26" rx="13" fill="#34c759"/><circle cx="279" cy="79" r="10" fill="#fff"/><rect x="16" y="112" width="288" height="50" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="132" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">USB 디버깅</text><text x="30" y="149" fill="#a1a1a6" font-size="11.5" font-weight="400" text-anchor="start">USB가 연결된 경우 디버그 모드 사용</text><rect x="246" y="124" width="46" height="26" rx="13" fill="#34c759"/><circle cx="279" cy="137" r="10" fill="#fff"/><circle cx="262" cy="137" r="19" fill="none" stroke="#ff9f0a" stroke-width="3"/><text x="268" y="173" font-size="26">👆</text></svg></div>
+    </div>
+    <div class="part"><span>B</span><div><h3>이제 컴퓨터에서 해요</h3><p>이 페이지를 컴퓨터로 열어 주세요</p></div></div>
+    <div class="step-card">
+      <div class="step-body">
+        <div class="step-head"><span class="num">4</span><h3>컴퓨터에서 이 페이지 열기</h3></div>
+        <p>지금 폰으로 보고 있다면 주소를 복사해서 <strong>나에게 카톡</strong>으로 보내고, 컴퓨터에서 열어요.</p>
+        <div class="cmd"><code>https://sktkdwls94-tech.github.io/geumanbwa/</code><button type="button" class="copy" data-copy="https://sktkdwls94-tech.github.io/geumanbwa/">복사</button></div>
+
       </div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="컴퓨터 브라우저로 페이지를 연 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="24" y="22" width="272" height="140" rx="12" fill="#1c1c1e" stroke="#48484a" stroke-width="2.5"/><rect x="36" y="34" width="248" height="24" rx="12" fill="#2c2c2e"/><text x="50" y="51" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="start">sktkdwls94-tech.github.io</text><text x="160" y="104" fill="#f5f5f7" font-size="24" font-weight="700" text-anchor="middle">그만봐 ✋</text><text x="160" y="132" fill="#a1a1a6" font-size="13" font-weight="400" text-anchor="middle">쇼츠와 릴스만 멈춰요.</text><rect x="136" y="164" width="48" height="16" rx="0" fill="#2c2c2e"/><rect x="100" y="180" width="120" height="9" rx="4" fill="#48484a"/></svg></div>
+    </div>
+    <div class="step-card">
+      <div class="step-body">
+        <div class="step-head"><span class="num">5</span><h3>앱 파일 받기</h3></div>
+        <p>컴퓨터에서 아래 버튼을 눌러요. <strong>다운로드</strong> 폴더에 저장돼요.</p>
+        <div><a class="btn-primary btn-small" href="https://github.com/sktkdwls94-tech/geumanbwa/releases/latest/download/Geumanbwa.apk">⬇️ Geumanbwa.apk 받기</a></div>
+        <div class="tip">💡 브라우저가 “유지할까요?”라고 물으면, 이 페이지에서 받은 파일이 맞는지 보고 <strong>유지</strong>를 눌러요.</div>
+      </div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="다운로드 폴더에 저장된 앱 파일 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="16" y="18" width="288" height="174" rx="12" fill="#1c1c1e"/><text x="32" y="45" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">📁 다운로드</text><rect x="28" y="62" width="264" height="58" rx="10" fill="#17301e" stroke="#34c759" stroke-width="2.5"/><text x="42" y="98" fill="#f5f5f7" font-size="24" font-weight="400" text-anchor="start">📦</text><text x="80" y="97" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">Geumanbwa.apk</text><text x="32" y="150" fill="#ff9f0a" font-size="13" font-weight="700" text-anchor="start">이름이 똑같은지 확인!</text><text x="32" y="172" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="start">(1)이 붙어 있으면 지워 주세요</text></svg></div>
+    </div>
+    <div class="step-card">
+      <div class="step-body">
+        <div class="step-head"><span class="num">6</span><h3>PowerShell 열기</h3></div>
+        <p>키보드 왼쪽 아래 <strong>⊞ 윈도우 키</strong>를 한 번 눌러요.</p>
+        <p><strong>powershell</strong> 이라고 쳐요.</p>
+        <p><strong>Windows PowerShell</strong>을 눌러요. 파란색이나 검은색 창이 열리면 성공!</p>
+
+      </div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="시작 메뉴에서 PowerShell을 검색해 여는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="24" y="20" width="272" height="34" rx="17" fill="#2c2c2e" stroke="#0a84ff" stroke-width="2.5"/><text x="42" y="42" fill="#f5f5f7" font-size="14" font-weight="400" text-anchor="start">🔍 powershell</text><rect x="24" y="68" width="272" height="56" rx="10" fill="#17233b" stroke="#ff9f0a" stroke-width="2.5"/><rect x="38" y="80" width="32" height="32" rx="6" fill="#1f4fa8"/><text x="54" y="101" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="middle">&gt;_</text><text x="84" y="102" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">Windows PowerShell</text><circle cx="262" cy="98" r="19" fill="none" stroke="#ff9f0a" stroke-width="3"/><text x="268" y="134" font-size="26">👆</text><rect x="24" y="160" width="272" height="30" rx="8" fill="#1c1c1e"/><text x="160" y="180" fill="#a1a1a6" font-size="12.5" font-weight="400" text-anchor="middle">⊞ 윈도우 키를 누르면 나와요</text></svg></div>
+    </div>
+    <div class="step-card">
+      <div class="step-body">
+        <div class="step-head"><span class="num">7</span><h3>구글 공식 도구 깔기</h3></div>
+        <p>아래 <strong>복사</strong>를 누르고, 파란 창을 <strong>마우스 오른쪽 버튼</strong>으로 한 번 클릭하면 붙어요. 그다음 <strong>Enter</strong>를 눌러요.</p>
+        <div class="cmd"><code>winget install -e --id Google.PlatformTools</code><button type="button" class="copy" data-copy="winget install -e --id Google.PlatformTools">복사</button></div>
+        <p>동의하냐고 물으면 <strong>Y</strong>를 치고 Enter. 글자가 멈추면 다 된 거예요.</p>
+        <p>다 되면 이 창을 <strong>✕로 닫아요.</strong> 꼭 닫아야 다음이 돼요!</p>
+
+      </div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="PowerShell에 첫 번째 명령을 붙여 넣은 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="12" y="14" width="296" height="182" rx="10" fill="#0c1a33"/><rect x="12" y="14" width="296" height="28" rx="10" fill="#2b2b2e"/><text x="24" y="33" fill="#f5f5f7" font-size="12" font-weight="700" text-anchor="start">Windows PowerShell</text><text x="290" y="33" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="end">✕</text><text x="24" y="64" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">PS&gt; winget install -e --id</text><text x="24" y="85" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">   Google.PlatformTools</text><text x="24" y="106" fill="#a1a1a6" font-size="12" font-family="Consolas,Menlo,monospace">동의하십니까? [Y] 예  [N] 아니요</text><text x="24" y="127" fill="#ff9f0a" font-size="12" font-family="Consolas,Menlo,monospace">Y</text><text x="24" y="148" fill="#34c759" font-size="12" font-family="Consolas,Menlo,monospace">설치 성공</text></svg></div>
+    </div>
+    <div class="step-card">
+      <div class="step-body">
+        <div class="step-head"><span class="num">8</span><h3>폰과 컴퓨터 연결하기</h3></div>
+        <p>케이블로 폰과 컴퓨터를 이어요.</p>
+        <p><strong>6단계처럼 PowerShell을 새로 열고</strong> 아래를 복사해 붙여 넣은 뒤 Enter.</p>
+        <div class="cmd"><code>adb devices</code><button type="button" class="copy" data-copy="adb devices">복사</button></div>
+        <p>폰에 <strong>“USB 디버깅을 허용하시겠습니까?”</strong>가 뜨면 <strong>허용</strong>을 눌러요.</p>
+        <p>같은 명령을 한 번 더 했을 때 <strong>device</strong>라는 글자가 보이면 성공!</p>
+
+      </div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 216" role="img" aria-label="폰에서 USB 디버깅을 허용하는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="214" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="34" y="24" width="252" height="162" rx="20" fill="#2c2c2e"/><text x="160" y="58" fill="#f5f5f7" font-size="16" font-weight="700" text-anchor="middle">USB 디버깅을</text><text x="160" y="80" fill="#f5f5f7" font-size="16" font-weight="700" text-anchor="middle">허용하시겠습니까?</text><text x="160" y="108" fill="#ff9f0a" font-size="12.5" font-weight="700" text-anchor="middle">내 컴퓨터가 맞을 때만!</text><text x="100" y="158" fill="#a1a1a6" font-size="15" font-weight="400" text-anchor="middle">취소</text><rect x="166" y="136" width="100" height="34" rx="17" fill="#0a84ff"/><text x="216" y="158" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="middle">허용</text><circle cx="238" cy="153" r="19" fill="none" stroke="#ff9f0a" stroke-width="3"/><text x="244" y="189" font-size="26">👆</text></svg></div>
+    </div>
+    <div class="step-card">
+      <div class="step-body">
+        <div class="step-head"><span class="num">9</span><h3>그만봐 설치하기</h3></div>
+        <p>아래를 복사해 붙여 넣고 Enter.</p>
+        <div class="cmd"><code>adb install -r "$HOME\Downloads\Geumanbwa.apk"</code><button type="button" class="copy" data-copy='adb install -r "$HOME\Downloads\Geumanbwa.apk"'>복사</button></div>
+        <p><strong>Success</strong>가 보이면 설치 끝! 🎉</p>
+
+      </div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="설치에 성공해 Success가 나온 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="12" y="14" width="296" height="182" rx="10" fill="#0c1a33"/><rect x="12" y="14" width="296" height="28" rx="10" fill="#2b2b2e"/><text x="24" y="33" fill="#f5f5f7" font-size="12" font-weight="700" text-anchor="start">Windows PowerShell</text><text x="290" y="33" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="end">✕</text><text x="24" y="64" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">PS&gt; adb install -r "...apk"</text><text x="24" y="85" fill="#a1a1a6" font-size="12" font-family="Consolas,Menlo,monospace">Performing Streamed Install</text><text x="24" y="106" fill="#34c759" font-size="12" font-family="Consolas,Menlo,monospace">Success</text><text x="290" y="128" fill="#f5f5f7" font-size="28" font-weight="400" text-anchor="end">🎉</text><text x="24" y="166" fill="#ff9f0a" font-size="14" font-weight="700" text-anchor="start">👆 이 글자가 나오면 성공!</text></svg></div>
+    </div>
+    <div class="part"><span>C</span><div><h3>다시 폰으로 돌아와요</h3><p>거의 다 왔어요!</p></div></div>
+    <div class="step-card">
+      <div class="step-body">
+        <div class="step-head"><span class="num">10</span><h3>접근성 켜기</h3></div>
+        <p>폰에서 <strong>그만봐</strong> 앱을 열어요.</p>
+        <p><strong>💡 안내 · 공유</strong> 탭 → <strong>2번 접근성 권한 켜기</strong>의 <strong>열기</strong>를 눌러요.</p>
+        <p><strong>설치된 앱 → 그만봐 ✋ 숏폼 차단</strong>을 눌러 <strong>사용 중</strong>으로 켜요.</p>
+        <div class="tip">💡 스위치가 안 눌리면 같은 탭의 <strong>1번 열기</strong> → 오른쪽 위 <strong>⋮ → 제한된 설정 허용</strong>을 먼저 눌러 주세요.</div>
+      </div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="접근성에서 그만봐를 켜는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="36" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">‹  설치된 앱</text><rect x="16" y="58" width="288" height="66" rx="14" fill="#17301e" stroke="#34c759" stroke-width="2.5"/><text x="30" y="86" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">그만봐 ✋ 숏폼 차단</text><text x="30" y="108" fill="#34c759" font-size="13" font-weight="700" text-anchor="start">사용 중</text><rect x="244" y="78" width="46" height="26" rx="13" fill="#34c759"/><circle cx="277" cy="91" r="10" fill="#fff"/><circle cx="262" cy="91" r="19" fill="none" stroke="#ff9f0a" stroke-width="3"/><text x="268" y="127" font-size="26">👆</text><rect x="36" y="160" width="248" height="32" rx="16" fill="#2c2c2e"/><text x="160" y="181" fill="#f5f5f7" font-size="12.5" font-weight="400" text-anchor="middle">✋ 그만봐! YouTube 쇼츠 차단됨</text></svg></div>
+    </div>
+    <div class="step-card" style="border-color:rgba(255,159,10,.5);">
+      <div class="step-body">
+        <div class="step-head"><span class="num" style="background:#ff9f0a;">11</span><h3>보안 다시 켜기 (꼭!)</h3></div>
+        <p>① 개발자 옵션에서 <strong>USB 디버깅 끄기</strong></p>
+        <p>② 보안 및 개인정보 보호에서 <strong>보안 위험 자동 차단 켜기</strong></p>
+        <p>다시 켜도 그만봐는 그대로 쓸 수 있어요.</p>
+
+      </div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="USB 디버깅은 끄고 보안 위험 자동 차단은 켜는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="36" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">🔒 원래대로 돌려놓기</text><rect x="16" y="56" width="288" height="54" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="76" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">USB 디버깅</text><text x="30" y="93" fill="#a1a1a6" font-size="11.5" font-weight="400" text-anchor="start">끄기</text><rect x="246" y="70" width="46" height="26" rx="13" fill="#48484a"/><circle cx="259" cy="83" r="10" fill="#fff"/><rect x="16" y="122" width="288" height="54" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="142" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">보안 위험 자동 차단</text><text x="30" y="159" fill="#a1a1a6" font-size="11.5" font-weight="400" text-anchor="start">켜기</text><rect x="246" y="136" width="46" height="26" rx="13" fill="#34c759"/><circle cx="279" cy="149" r="10" fill="#fff"/></svg></div>
+    </div>
+    <div class="step-card">
+      <div class="step-body">
+        <div class="step-head"><span class="num">12</span><h3>(권장) 배터리 ‘제한 없음’</h3></div>
+        <p>갤럭시는 배터리를 아끼려고 앱을 가끔 꺼요. <strong>안내 · 공유 탭 → 3번 열기 → 배터리 → 제한 없음</strong>으로 바꾸면 안정적으로 돌아가요.</p>
+
+      </div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="배터리를 제한 없음으로 고르는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="36" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">‹  배터리</text><rect x="16" y="56" width="288" height="46" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="85" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">　　제한 없음</text><circle cx="40" cy="79" r="8" fill="#34c759"/><rect x="16" y="112" width="288" height="46" rx="13" fill="#1c1c1e"/><text x="30" y="141" fill="#f5f5f7" font-size="14.5" font-weight="400" text-anchor="start">　　최적화</text><circle cx="40" cy="135" r="8" fill="none" stroke="#8e8e93" stroke-width="2"/></svg></div>
+    </div>
+    <div class="faq" style="margin-top:32px;">
+      <h2 class="section-title" style="margin-bottom:16px;">🆘 막혔을 때</h2>
+      <details><summary>“adb를 인식할 수 없습니다”라고 나와요</summary><p>PowerShell 창을 닫고 새로 열어 보세요. 그래도 안 되면 컴퓨터를 껐다 켠 뒤 8단계부터 다시 하면 돼요.</p></details>
+      <details><summary>“winget을 인식할 수 없습니다”라고 나와요</summary><p>Microsoft Store에서 <strong>앱 설치 관리자</strong>를 검색해 설치하거나 업데이트한 뒤 7단계를 다시 해 주세요.</p></details>
+      <details><summary>adb devices를 했는데 아무것도 안 나와요</summary><p>케이블이 충전 전용일 수 있어요. 다른 케이블로 바꾸고, 폰 알림창의 USB 설정에서 <strong>파일 전송</strong>을 골라 보세요. 그래도 안 보이면 삼성 공식 홈페이지에서 <strong>삼성 USB 드라이버</strong>를 설치해 주세요.</p></details>
+      <details><summary>unauthorized라고 나와요</summary><p>폰 화면을 켜 보세요. “USB 디버깅을 허용하시겠습니까?” 창에서 <strong>허용</strong>을 누르고 명령을 한 번 더 하면 됩니다.</p></details>
+      <details><summary>파일을 찾을 수 없다고 나와요 (No such file)</summary><p>다운로드 폴더에 <code>Geumanbwa.apk</code>가 있는지, 이름 뒤에 (1)이 붙지 않았는지 확인해 주세요.</p></details>
+      <details><summary>INSTALL_FAILED_UPDATE_INCOMPATIBLE이 나와요</summary><p>예전 그만봐가 깔려 있어서 그래요. 폰에서 그만봐를 지우고 9단계를 다시 해 주세요.</p></details>
     </div>
 
     <div class="faq">
       <h2 class="section-title" style="margin-bottom:16px;">💬 자주 묻는 질문</h2>
       <details>
-        <summary>‘출처를 알 수 없는 앱’이나 ‘접근성 권한’ 경고가 뜨는데 괜찮나요?</summary>
-        <p>네. 플레이스토어 밖에서 직접 받는 모든 안드로이드 앱에 기본으로 뜨는 안내 문구예요. 그만봐에는 <code>INTERNET</code> 권한이 아예 없고 메시지나 개인정보를 읽거나 외부로 보내지 않습니다.</p>
+        <summary>구글이 막는 앱인데 정말 괜찮나요?</summary>
+        <p>구글은 접근성 권한이 있는 앱을 폰에서 직접 설치하면 종류와 상관없이 막아요. 그만봐에는 <code>INTERNET</code> 권한이 없어서 앱이 화면 내용을 밖으로 보낼 수 없고, 쇼츠나 릴스 화면인지만 폰 안에서 확인합니다. 그래도 걱정되면 파일을 VirusTotal에서 먼저 검사해 보시고, 불안하면 설치하지 않으셔도 돼요.</p>
       </details>
       <details>
         <summary>아이폰(iOS)에서는 쓸 수 없나요?</summary>
@@ -381,6 +451,18 @@
   </div>
 
   <script>
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest(".copy");
+      if (!btn) return;
+      const text = btn.dataset.copy;
+      const done = () => { btn.textContent = "됐어요!"; setTimeout(() => { btn.textContent = "복사"; }, 1500); };
+      const old = () => {
+        const t = document.createElement("textarea");
+        t.value = text; document.body.appendChild(t); t.select();
+        const ok = document.execCommand("copy"); t.remove(); if (ok) done();
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, old); else old();
+    });
     (function () {
       // 배포 시 클로드가 본인 GitHub 아이디로 교체하는 설정값
       const GITHUB_REPO = "sktkdwls94-tech/geumanbwa";
