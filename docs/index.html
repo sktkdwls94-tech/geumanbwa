@@ -26,7 +26,7 @@
       line-height: 1.7;
       letter-spacing: -0.012em;
       word-break: keep-all;
-      overflow-wrap: break-word;
+      overflow-wrap: anywhere;
       -webkit-font-smoothing: antialiased;
     }
     code {
@@ -54,16 +54,31 @@
       color: var(--sub); font-size: 17px; line-height: 1.68;
       letter-spacing: -0.012em; margin-bottom: 30px;
     }
-    .hero-img {
-      width: 100%; border-radius: 24px; border: 1px solid var(--border);
-      margin-bottom: 28px; display: block;
+    .shots {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+      list-style: none; margin-bottom: 28px;
+    }
+    .shots img {
+      width: 100%; height: auto; display: block;
+      border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .shots p { text-align: center; color: var(--sub); font-size: 13.5px; margin-top: 10px; }
+    @media (max-width: 640px) {
+      .shots {
+        display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+        margin: 0 -22px 24px; padding: 0 22px; scroll-padding: 0 22px;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      .shots::-webkit-scrollbar { display: none; }
+      .shots li { flex: 0 0 82%; scroll-snap-align: start; }
+      .shots p { font-size: 14.5px; }
     }
     .cta-box { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
     .btn-primary {
       display: inline-flex; justify-content: center; align-items: center; gap: 8px;
       background: var(--text); color: #000000; text-decoration: none;
       font-weight: 700; font-size: 17px; letter-spacing: -0.01em;
-      padding: 17px 24px; border-radius: 999px;
+      padding: 17px 20px; border-radius: 999px; text-align: center;
       transition: transform .15s ease, opacity .15s ease;
     }
     .btn-primary:active { transform: scale(0.98); opacity: .9; }
@@ -71,7 +86,7 @@
     .cta-note strong { color: var(--text); font-weight: 600; }
 
     .metrics-bar {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
       margin: 0 0 30px;
     }
     .metric-pill {
@@ -117,11 +132,11 @@
     .step-card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 24px; padding: 24px; margin-bottom: 18px;
-      display: grid; grid-template-columns: 1fr 220px; gap: 22px; align-items: center;
+      display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 22px; align-items: center;
     }
     @media (max-width: 640px) {
-      .step-card { grid-template-columns: 1fr; padding: 22px; }
-      .step-visual { order: -1; max-width: 260px; margin: 0 auto; width: 100%; }
+      .step-card { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+      .step-visual { order: -1; width: 100%; }
     }
     .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
     .num {
@@ -165,13 +180,17 @@
     <h1>그만봐 ✋<br/>쇼츠와 릴스만 멈춰요.</h1>
     <p class="lead">유튜브 검색과 구독, 인스타 DM과 스토리는 그대로 두고 무의식중에 넘기던 숏폼만 바로 빠져나오게 도와줘요.</p>
 
-    <img class="hero-img" src="preview.png" alt="그만봐 앱 3탭 화면 미리보기" />
+    <ul class="shots" aria-label="그만봐 앱 화면">
+      <li><img src="app-1.webp" width="1080" height="2220" alt="보호 탭: 쇼츠와 릴스 차단을 켜고 끄는 화면" /><p>숏폼만 골라 막기</p></li>
+      <li><img src="app-2.webp" width="1080" height="2220" alt="시간표 탭: 요일과 시간을 정하는 화면" /><p>원하는 요일·시간에만</p></li>
+      <li><img src="app-3.webp" width="1080" height="2220" alt="안내·공유 탭: 설정 3단계 안내 화면" /><p>설정은 3단계로 끝</p></li>
+    </ul>
 
     <div class="cta-box">
       <a class="btn-primary" href="https://github.com/sktkdwls94-tech/geumanbwa/releases/latest/download/Geumanbwa.apk">
         📲 Android 무료 다운로드 (Geumanbwa.apk)
       </a>
-      <p class="cta-note"><strong>안드로이드(갤럭시·픽셀 등) 전용</strong> · 서버 전송 없음 · 약 15MB</p>
+      <p class="cta-note"><strong>안드로이드(갤럭시·픽셀 등) 전용</strong> · 서버 전송 없음 · 약&nbsp;1MB</p>
     </div>
 
     <div class="metrics-bar" aria-label="이용 현황">
@@ -213,7 +232,6 @@
 
     <h2 class="section-title">🚀 그림 보면서 1분 설치하기</h2>
     <p class="section-sub">플레이스토어 밖에서 받는 무료 앱이라 처음 한 번만 허용해 두면 계속 편하게 써요.</p>
-    <img class="hero-img" src="install_guide_4steps.png" alt="갤럭시 그만봐 4단계 간편 설치 가이드" style="margin-bottom:24px;" />
 
     <div class="step-card">
       <div class="step-body">
@@ -341,7 +359,7 @@
       // 배포 시 클로드가 본인 GitHub 아이디로 교체하는 설정값
       const GITHUB_REPO = "sktkdwls94-tech/geumanbwa";
       const COUNTER_NAMESPACE = "geumanbwa-write-jin";
-      const COUNTER_KEY = "landing-views";
+      const COUNTER_KEY = "landing-visits";
 
       const BASE_VIEWS = 102;
       const BASE_DOWNLOADS = 72;
