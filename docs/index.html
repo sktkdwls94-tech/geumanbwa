@@ -183,6 +183,17 @@
     .shot { margin: 10px 0 16px; max-width: 300px; } .shot img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--border); }
     .shot figcaption { color: var(--sub); font-size: 13px; margin-top: 7px; text-align: center; }
     .fix { background: rgba(255,255,255,.06); } .fix a { color: var(--blue); font-weight: 600; text-decoration: none; }
+    .maker { background: rgba(255,255,255,.06); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin: 12px 0 14px; }
+    .maker label { display: block; font-size: 16px; font-weight: 700; margin-bottom: 6px; } .maker label small { display: block; color: var(--sub); font-size: 13px; font-weight: 400; }
+    .maker input { width: 100%; background: #000; color: #fff; border: 2px solid #48484a; border-radius: 12px; padding: 12px 14px; font: 600 17px Consolas, Menlo, monospace; margin-bottom: 14px; }
+    .maker input:focus { outline: none; border-color: var(--blue); } .maker input.ok { border-color: var(--green); } .maker input.bad { border-color: #ff9f0a; }
+    .step-body .maker .msg { color: #ffc46b; font-size: 14px; font-weight: 600; margin: -4px 0 10px; } .maker .msg:empty { display: none; }
+    .step-body .maker .done { font-size: 14px; margin-bottom: 6px; } .maker .cmd { margin-bottom: 0; }
+    .cmd code.wait { color: var(--sub); } .copy:disabled { background: #48484a; color: #a1a1a6; cursor: default; }
+    .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    .two > div { border-radius: 14px; padding: 12px; font-size: 13px; color: var(--body); line-height: 1.55; } .two b { display: block; font-size: 15px; color: #fff; }
+    .two .o { border: 2px solid #ff9f0a; } .two .g { border: 2px solid var(--green); }
+    .two code { display: block; background: none; padding: 6px 0 0; font-size: 14px; } .two em { font-style: normal; font-weight: 800; font-size: 18px; display: block; } .two .o em { color: #ff9f0a; } .two .g em { color: var(--green); }
     .stop { background: #ff9f0a; color: #000; border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
     .stop b { display: block; font-size: 19px; line-height: 1.4; letter-spacing: -0.02em; margin-bottom: 6px; }
     .step-body .stop p { color: #000; font-size: 15.5px; line-height: 1.6; margin-bottom: 4px; }
@@ -251,11 +262,11 @@
 
     <div class="price">
       <h2>돈 받는 앱도 있는 기능,<br/>그만봐는 <em>0원</em>이에요.</h2>
-      <p class="price-sub">실제 앱스토어 화면이에요. 앱 이름만 가렸어요. <span class="swipe">옆으로 넘겨 보세요 →</span></p>
+      <p class="price-sub">실제 앱스토어 화면이에요. 앱 이름만 살짝 가렸어요. <span class="swipe">옆으로 넘겨 보세요 →</span></p>
       <ul class="caps-row">
-        <li><img src="price-1.webp" width="948" height="815" alt="이름을 가린 앱의 실제 앱스토어 앱 내 구입 가격 화면, 연 49,000원" /><p><b>연 49,000원</b>시간 일정 등 유료 기능</p></li>
-        <li><img src="price-2.webp" width="948" height="1027" alt="이름을 가린 앱의 실제 앱스토어 앱 내 구입 가격 화면, 연 33,000원" /><p><b>연 33,000원</b>탐색 탭 숨기기 등 유료 기능</p></li>
-        <li><img src="price-3.webp" width="948" height="1132" alt="이름을 가린 앱의 실제 앱스토어 앱 내 구입 가격 화면, 연 73,000원" /><p><b>연 73,000원</b>무제한 차단 규칙 등 유료 기능</p></li>
+        <li><img src="shop-1.webp" width="948" height="875" alt="이름을 가린 앱의 실제 앱스토어 앱 내 구입 가격 화면, 연 49,000원" /><p><b>연 49,000원</b>시간 일정 등 유료 기능</p></li>
+        <li><img src="shop-2.webp" width="948" height="1087" alt="이름을 가린 앱의 실제 앱스토어 앱 내 구입 가격 화면, 연 33,000원" /><p><b>연 33,000원</b>탐색 탭 숨기기 등 유료 기능</p></li>
+        <li><img src="shop-3.webp" width="948" height="1192" alt="이름을 가린 앱의 실제 앱스토어 앱 내 구입 가격 화면, 연 73,000원" /><p><b>연 73,000원</b>무제한 차단 규칙 등 유료 기능</p></li>
       </ul>
       <div class="me"><span class="who"><b>그만봐 ✋</b><small>릴스·쇼츠·탐색·추천 차단, 시간표, 10초 해제 대기</small></span><span class="won">0원</span></div>
       <p class="fine">2026년 12월 22일 한국 앱스토어에서 캡처한 유료 요금제 가격이에요. 기본 차단은 무료인 앱도 있고, 앱마다 기능과 방식이 달라요.</p>
@@ -269,7 +280,7 @@
 
     <div class="cta-box">
       <a class="btn-primary" href="#install">📖 그림 보고 설치하기 (무료)</a>
-      <p class="cta-note"><strong>안드로이드(갤럭시) 전용</strong> · 설치할 때 윈도우 컴퓨터 필요 · 약&nbsp;1MB</p>
+      <p class="cta-note"><strong>안드로이드(갤럭시) 전용</strong> · 설치할 때 윈도우 컴퓨터 필요 · 약&nbsp;6MB</p>
     </div>
 
     <div class="metrics-bar" aria-label="이용 현황">
@@ -281,7 +292,7 @@
       <div class="metric-pill">
         <span class="metric-label">⬇️ 누적 다운로드</span>
         <span class="metric-value" id="download-count">72회</span>
-        <span class="metric-sub" id="download-note">GitHub Releases</span>
+        <span class="metric-sub" id="download-note">자동 집계</span>
       </div>
     </div>
 
@@ -318,7 +329,7 @@
           <p>① 컴퓨터에서 <strong>virustotal.com</strong>에 들어가요.</p>
           <p>② 받은 <code>Geumanbwa.apk</code>를 끌어다 놓으면 여러 백신이 한꺼번에 검사해요.</p>
           <p>③ 화면에 나오는 SHA-256 값이 아래와 같으면 제가 올린 원본 파일이 맞습니다.</p>
-          <p><code class="hash">7614cff930971ac74ce435a05dd54d2ca892ed2e76b6c968fa85ebddeb819f9b</code></p>
+          <p><code class="hash">38cc8fccf383bc494f3865f590e027590ea8534d1271dbdb422699fae752a9c3</code></p>
         </details>
         <details>
           <summary>설치한 뒤 인터넷 권한을 확인하는 방법</summary>
@@ -364,7 +375,7 @@
 
     <div class="need">
       <h3>🎒 준비물</h3>
-      <ul><li>💻 윈도우 10·11 컴퓨터</li><li>📱 내 갤럭시</li><li>🔌 데이터 케이블<small>충전만 되는 케이블은 안 돼요</small></li></ul>
+      <ul><li>💻 윈도우 10·11 컴퓨터</li><li>📱 내 갤럭시<small>안드로이드 11 이상</small></li><li>📶 집 와이파이<small>케이블은 필요 없어요</small></li></ul>
     </div>
     <p class="note">아래 그림은 이해하기 쉽게 그린 거라, 폰 기종에 따라 실제 화면과 조금 다를 수 있어요.</p>
 
@@ -391,17 +402,18 @@
     </div>
     <div class="step-card">
       <div class="step-body">
-        <div class="step-head"><span class="num">3</span><h3>USB 디버깅 켜기</h3></div>
+        <div class="step-head"><span class="num">3</span><h3>무선 디버깅 켜기</h3></div>
+        <p>폰과 컴퓨터를 <strong>같은 와이파이</strong>에 연결해요. 컴퓨터가 랜선이어도 <strong>같은 공유기</strong>면 괜찮아요.</p>
         <p>설정 첫 화면으로 돌아가 <strong>맨 아래</strong>로 내려가요. <strong>개발자 옵션</strong>이 새로 생겼어요.</p>
-        <p>개발자 옵션 안에서 <strong>USB 디버깅</strong>을 찾아 켜요. “허용할까요?”가 나오면 <strong>확인</strong>을 눌러요.</p>
-        <div class="tip">💡 스위치가 회색이라 안 눌리면 1단계(보안 위험 자동 차단)가 꺼졌는지 다시 보세요.</div>
+        <p>개발자 옵션 안에서 <strong>무선 디버깅</strong>을 찾아 켜요. “이 네트워크에서 허용할까요?”가 나오면 <strong>허용</strong>을 눌러요.</p>
+        <div class="tip">💡 안 켜지면 1단계(보안 위험 자동 차단)가 꺼졌는지 다시 보세요. 카페나 회사 와이파이는 막혀 있을 수 있으니 <strong>집에서</strong> 하는 게 좋아요.</div>
       </div>
-      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="개발자 옵션에서 USB 디버깅 스위치를 켜는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="36" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">‹  개발자 옵션</text><rect x="16" y="56" width="288" height="46" rx="13" fill="#1c1c1e"/><text x="30" y="85" fill="#f5f5f7" font-size="14.5" font-weight="400" text-anchor="start">사용 중</text><rect x="246" y="66" width="46" height="26" rx="13" fill="#34c759"/><circle cx="279" cy="79" r="10" fill="#fff"/><rect x="16" y="112" width="288" height="50" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="132" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">USB 디버깅</text><text x="30" y="149" fill="#a1a1a6" font-size="11.5" font-weight="400" text-anchor="start">USB가 연결된 경우 디버그 모드 사용</text><rect x="246" y="124" width="46" height="26" rx="13" fill="#34c759"/><circle cx="279" cy="137" r="10" fill="#fff"/><circle cx="262" cy="137" r="19" fill="none" stroke="#ff9f0a" stroke-width="3"/><text x="268" y="173" font-size="26">👆</text></svg></div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="개발자 옵션에서 무선 디버깅 스위치를 켜는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="36" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">‹  개발자 옵션</text><rect x="16" y="56" width="288" height="46" rx="13" fill="#1c1c1e"/><text x="30" y="85" fill="#f5f5f7" font-size="14.5" font-weight="400" text-anchor="start">USB 디버깅</text><rect x="246" y="66" width="46" height="26" rx="13" fill="#48484a"/><circle cx="259" cy="79" r="10" fill="#fff"/><rect x="16" y="112" width="288" height="50" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="132" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">무선 디버깅</text><text x="30" y="149" fill="#a1a1a6" font-size="11.5" font-weight="400" text-anchor="start">Wi-Fi가 연결된 경우 디버그 모드 사용</text><rect x="246" y="124" width="46" height="26" rx="13" fill="#34c759"/><circle cx="279" cy="137" r="10" fill="#fff"/><circle cx="262" cy="137" r="19" fill="none" stroke="#ff9f0a" stroke-width="3"/><text x="268" y="173" font-size="26">👆</text></svg></div>
     </div>
     <div class="cheer">
-      <strong>👏 폰 준비 끝! 제일 낯선 부분을 넘었어요</strong>
+      <strong>👏 폰 준비 끝!</strong>
       <p>설정 메뉴를 찾아다니는 게 가장 번거로운데, 벌써 해내셨어요.</p>
-      <div class="prog"><div class="bar" role="img" aria-label="27% 완료"><i style="width:27%"></i></div><span>27%</span></div>
+      <div class="prog"><div class="bar" role="img" aria-label="25% 완료"><i style="width:25%"></i></div><span>25%</span></div>
     </div>
     <div class="part"><span>B</span><div><h3>이제 컴퓨터에서 해요</h3><p>이 페이지를 컴퓨터로 열어 주세요</p></div></div>
     <div class="step-card">
@@ -417,7 +429,7 @@
       <div class="step-body">
         <div class="step-head"><span class="num">5</span><h3>앱 파일 받기</h3></div>
         <p>컴퓨터에서 아래 버튼을 눌러요. <strong>다운로드</strong> 폴더에 저장돼요.</p>
-        <div><a class="btn-primary btn-small" href="https://github.com/sktkdwls94-tech/geumanbwa/releases/latest/download/Geumanbwa.apk">⬇️ Geumanbwa.apk 받기</a></div>
+        <div><a class="btn-primary btn-small" href="Geumanbwa.apk" download="Geumanbwa.apk">⬇️ Geumanbwa.apk 받기</a></div>
         <div class="tip">💡 브라우저가 “유지할까요?”라고 물으면, 이 페이지에서 받은 파일이 맞는지 보고 <strong>유지</strong>를 눌러요.</div>
       </div>
       <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="다운로드 폴더에 저장된 앱 파일 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="16" y="18" width="288" height="174" rx="12" fill="#1c1c1e"/><text x="32" y="45" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">📁 다운로드</text><rect x="28" y="62" width="264" height="58" rx="10" fill="#17301e" stroke="#34c759" stroke-width="2.5"/><text x="42" y="98" fill="#f5f5f7" font-size="24" font-weight="400" text-anchor="start">📦</text><text x="80" y="97" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">Geumanbwa.apk</text><text x="32" y="150" fill="#ff9f0a" font-size="13" font-weight="700" text-anchor="start">이름이 똑같은지 확인!</text><text x="32" y="172" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="start">(1)이 붙어 있으면 지워 주세요</text></svg></div>
@@ -425,15 +437,15 @@
     <div class="cheer">
       <strong>💸 지금 0원으로 설치하는 중이에요</strong>
       <p>비슷한 유료 앱은 1년에 3만~7만 원대예요. 그 돈이면 책이 몇 권인가요 📚</p>
-      <div class="prog"><div class="bar" role="img" aria-label="45% 완료"><i style="width:45%"></i></div><span>45%</span></div>
+      <div class="prog"><div class="bar" role="img" aria-label="42% 완료"><i style="width:42%"></i></div><span>42%</span></div>
     </div>
     <div class="step-card">
       <div class="step-body">
         <div class="step-head"><span class="num">6</span><h3>PowerShell 열기</h3></div>
         <div class="what"><b>😌 PowerShell이 뭔가요? 무서운 거 아니에요</b>
           <p>윈도우에 <strong>원래 들어 있는</strong> 마이크로소프트 프로그램이에요. 마우스로 누르는 대신 <strong>글자로 컴퓨터에 부탁하는 창</strong>이라고 생각하면 됩니다.</p>
-          <p>영화 속 해킹 화면처럼 생겼지만, 창을 연다고 무슨 일이 생기지는 않아요. 우리가 부탁할 건 딱 세 가지예요.</p>
-          <ol><li><strong>winget install …</strong> “구글 공식 도구를 깔아 줘”</li><li><strong>adb devices</strong> “내 폰이 연결됐는지 봐 줘”</li><li><strong>adb install …</strong> “내 폰에 그만봐를 깔아 줘”</li></ol>
+          <p>영화 속 해킹 화면처럼 생겼지만, 창을 연다고 무슨 일이 생기지는 않아요. 우리가 부탁할 건 딱 네 가지예요.</p>
+          <ol><li><strong>winget install …</strong> “구글 공식 도구를 깔아 줘”</li><li><strong>adb pair …</strong> “내 폰과 짝을 맺어 줘”</li><li><strong>adb connect …</strong> “내 폰에 연결해 줘”</li><li><strong>adb … install …</strong> “내 폰에 그만봐를 깔아 줘”</li></ol>
           <p class="care">⚠️ 대신 이 창에는 뜻을 모르는 글자를 붙여 넣지 마세요. 모르는 사람이 보내 준 명령은 특히 안 돼요.</p>
         </div>
         <p>키보드 왼쪽 아래 <strong>⊞ 윈도우 키</strong>를 한 번 눌러요.</p>
@@ -456,53 +468,62 @@
     </div>
     <div class="cheer">
       <strong>💪 절반 넘었어요!</strong>
-      <p>컴퓨터 창이 낯설어도 괜찮아요. 남은 명령은 딱 두 개, 전부 복사해서 붙여 넣으면 돼요.</p>
-      <div class="prog"><div class="bar" role="img" aria-label="64% 완료"><i style="width:64%"></i></div><span>64%</span></div>
+      <p>컴퓨터 창이 낯설어도 괜찮아요. 이제부터는 폰에 나온 숫자만 옮겨 적으면, 명령은 이 페이지가 만들어 드려요.</p>
+      <div class="prog"><div class="bar" role="img" aria-label="58% 완료"><i style="width:58%"></i></div><span>58%</span></div>
     </div>
     <div class="step-card">
       <div class="step-body">
-        <div class="step-head"><span class="num">8</span><h3>폰과 컴퓨터 연결하기</h3></div>
-        <p>폰 화면을 켜 둔 채로, 케이블로 폰과 컴퓨터를 이어요.</p>
-        <p>폰 위쪽을 내려 <strong>USB 알림</strong>을 누르고, 아래처럼 <strong>이 기기</strong>와 <strong>파일 전송/Android Auto</strong>를 골라요.</p>
-        <figure class="shot"><img src="usb-mode.webp" width="756" height="990" loading="lazy" alt="USB 설정 실제 화면: 이 기기와 파일 전송/Android Auto가 선택된 모습" /><figcaption>실제 갤럭시 화면 · 주황색 두 개를 고르면 돼요</figcaption></figure>
-        <div class="stop"><b>🔄 창을 껐다 켰나요?</b><p>7단계에서 쓰던 창이 그대로 있다면 <strong>지금 ✕로 닫으세요.</strong></p><p>그다음 <strong>⊞ 윈도우 키 → powershell → Enter</strong>로 새 창을 열어요.</p></div>
-        <p><strong>새로 연 창</strong>에 아래를 복사해 붙여 넣고 Enter.</p>
-        <div class="cmd"><code>adb devices</code><button type="button" class="copy" data-copy="adb devices">복사</button></div>
-        <p>폰에 <strong>“USB 디버깅을 허용하시겠습니까?”</strong>가 뜨면 <strong>허용</strong>을 눌러요.</p>
-        <p>같은 명령을 한 번 더 했을 때 <strong>device</strong>라는 글자가 보이면 성공!</p>
-        <div class="what"><b>🔎 뭐라고 나오나요?</b>
-          <ul><li><strong>영문·숫자 + device</strong> 성공! 다음 단계로 가세요</li><li><strong>unauthorized</strong> 폰 화면을 켜고 <strong>허용</strong>을 누르세요</li><li><strong>List of devices attached만 나오고 아래가 비어 있음</strong> 아래 순서대로 해 보세요</li><li><strong>adb를 인식할 수 없다는 빨간 글씨</strong> PowerShell 창을 닫고 새로 여세요</li></ul>
-        </div>
-        <details class="fix"><summary>아래가 비어 있을 때 (제일 흔해요)</summary>
-          <figure class="shot"><img src="adb-empty.webp" width="525" height="100" loading="lazy" alt="List of devices attached 아래가 비어 있는 실제 화면" /><figcaption>이렇게 나오면 폰이 아직 안 보이는 거예요</figcaption></figure>
-          <p>① 폰에서 <strong>USB 디버깅</strong>이 켜져 있는지 다시 봐요. 보안 위험 자동 차단을 다시 켰다면 끄고, USB 디버깅을 껐다 켜요.</p>
-          <p>② 케이블을 뽑았다가 컴퓨터의 <strong>다른 구멍</strong>에 꽂아요. 파일 탐색기에 폰이 안 보이면 케이블을 바꿔 보세요.</p>
-          <p>③ 그래도 비어 있으면 <strong>삼성 공식 USB 드라이버</strong>를 깔아요. <a href="https://developer.samsung.com/android-usb-driver" target="_blank" rel="noopener">삼성 공식 페이지 열기 ↗</a></p>
-          <p>④ 컴퓨터를 껐다 켜고, 케이블을 다시 꽂은 뒤 <strong>adb devices</strong>를 한 번 더 해요.</p>
-        </details>
-
+        <div class="step-head"><span class="num">8</span><h3>폰과 컴퓨터 짝짓기</h3></div>
+        <div class="stop"><b>🔄 PowerShell 창을 껐다 켰나요?</b><p>7단계에서 쓰던 창이 그대로 있다면 <strong>지금 ✕로 닫고 새로 여세요.</strong></p></div>
+        <p>폰에서 <strong>설정 → 개발자 옵션 → 무선 디버깅</strong>이라는 <strong>글자</strong>를 눌러 안으로 들어가요.</p>
+        <strong>페어링 코드로 기기 페어링</strong>을 눌러요. 숫자가 적힌 작은 창이 떠요. <strong>이 창은 닫지 말고 그대로 두세요.</strong>
+        <p>창에 보이는 숫자를 아래 칸에 그대로 적어요. <strong>점(.)과 쌍점(:)까지 똑같이!</strong></p>
+        <div class="maker"><label for="in-pair">① IP 주소 및 포트 <small>작은 창 안에 있는 긴 숫자</small></label><input id="in-pair" inputmode="text" autocomplete="off" spellcheck="false" placeholder="예) 192.168.0.5:37123" />
+          <label for="in-code">② Wi-Fi 페어링 코드 <small>6자리 숫자</small></label><input id="in-code" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="예) 482913" />
+          <p class="msg" id="msg-pair" role="status"></p><p class="done">👇 만들어진 명령이에요. 복사해서 파란 창에 붙여 넣고 Enter!</p>
+          <div class="cmd"><code id="cmd-pair" class="wait">두 칸을 채우면 여기에 나와요</code><button type="button" class="copy" data-from="cmd-pair" disabled>복사</button></div></div>
+        <strong>Successfully paired</strong>가 나오면 성공! 폰의 작은 창은 저절로 닫혀요.
+        <div class="tip">💡 “실패(failed)”가 나오면 시간이 지나 숫자가 바뀐 거예요. 폰에서 창을 다시 열고 <strong>새 숫자</strong>를 적으면 돼요.</div>
       </div>
-      <div class="step-visual"><svg class="pic" viewBox="0 0 320 216" role="img" aria-label="폰에서 USB 디버깅을 허용하는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="214" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="34" y="24" width="252" height="162" rx="20" fill="#2c2c2e"/><text x="160" y="58" fill="#f5f5f7" font-size="16" font-weight="700" text-anchor="middle">USB 디버깅을</text><text x="160" y="80" fill="#f5f5f7" font-size="16" font-weight="700" text-anchor="middle">허용하시겠습니까?</text><text x="160" y="108" fill="#ff9f0a" font-size="12.5" font-weight="700" text-anchor="middle">내 컴퓨터가 맞을 때만!</text><text x="100" y="158" fill="#a1a1a6" font-size="15" font-weight="400" text-anchor="middle">취소</text><rect x="166" y="136" width="100" height="34" rx="17" fill="#0a84ff"/><text x="216" y="158" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="middle">허용</text><circle cx="238" cy="153" r="19" fill="none" stroke="#ff9f0a" stroke-width="3"/><text x="244" y="189" font-size="26">👆</text></svg></div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 270" role="img" aria-label="페어링 코드 창에서 여섯 자리 코드와 첫 번째 주소를 보는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="268" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="30" fill="#a1a1a6" font-size="13" font-weight="400" text-anchor="start">무선 디버깅</text><rect x="14" y="42" width="292" height="190" rx="20" fill="#2c2c2e" stroke="#ff9f0a" stroke-width="2.5"/><text x="32" y="72" fill="#f5f5f7" font-size="17" font-weight="700" text-anchor="start">기기와 페어링</text><text x="32" y="100" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="start">Wi-Fi 페어링 코드</text><text x="32" y="128" fill="#f5f5f7" font-size="25" font-weight="700" text-anchor="start">482913</text><rect x="150" y="106" width="142" height="26" rx="13" fill="#ff9f0a"/><text x="221" y="124" fill="#000" font-size="13" font-weight="700" text-anchor="middle">② 코드 6자리</text><text x="32" y="160" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="start">IP 주소 및 포트</text><text x="32" y="186" fill="#f5f5f7" font-size="19" font-weight="700" text-anchor="start">192.168.0.5:37123</text><rect x="32" y="197" width="176" height="26" rx="13" fill="#ff9f0a"/><text x="120" y="215" fill="#000" font-size="13" font-weight="700" text-anchor="middle">① 주소 (끝까지 다!)</text><text x="160" y="256" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="middle">숫자는 폰마다 달라요. 내 폰 숫자를 쓰세요</text></svg></div>
+    </div>
+    <div class="cheer">
+      <strong>👏 짝짓기 성공! 제일 어려운 고비를 넘었어요</strong>
+      <p>다음은 숫자 하나만 더 적으면 끝이에요.</p>
+      <div class="prog"><div class="bar" role="img" aria-label="67% 완료"><i style="width:67%"></i></div><span>67%</span></div>
     </div>
     <div class="step-card">
       <div class="step-body">
-        <div class="step-head"><span class="num">9</span><h3>그만봐 설치하기</h3></div>
-        <p>아래를 복사해 붙여 넣고 Enter.</p>
-        <div class="cmd"><code>adb install -r "$HOME\Downloads\Geumanbwa.apk"</code><button type="button" class="copy" data-copy='adb install -r "$HOME\Downloads\Geumanbwa.apk"'>복사</button></div>
-        <p><strong>Success</strong>가 보이면 설치 끝! 🎉</p>
+        <div class="step-head"><span class="num">9</span><h3>연결하기 (숫자가 달라요!)</h3></div>
+        <div class="stop"><b>⚠️ 여기서 제일 많이 막혀요</b><p>아까 적은 숫자를 또 쓰면 안 돼요. 이번에는 <strong>작은 창이 닫힌 뒤 보이는 화면</strong>의 숫자예요.</p><p>앞부분은 같고 <strong>쌍점(:) 뒤 숫자만 달라요.</strong></p></div>
+        <div class="two"><div class="o"><b>8단계 숫자</b>작은 창 안<code>192.168.0.5:<em>37123</em></code></div><div class="g"><b>9단계 숫자</b>무선 디버깅 첫 화면<code>192.168.0.5:<em>41877</em></code></div></div>
+        <div class="maker"><label for="in-conn">③ IP 주소 및 포트 <small>무선 디버깅 첫 화면에 있는 숫자</small></label><input id="in-conn" inputmode="text" autocomplete="off" spellcheck="false" placeholder="예) 192.168.0.5:41877" />
+          <p class="msg" id="msg-conn" role="status"></p><p class="done">👇 복사해서 파란 창에 붙여 넣고 Enter!</p>
+          <div class="cmd"><code id="cmd-conn" class="wait">칸을 채우면 여기에 나와요</code><button type="button" class="copy" data-from="cmd-conn" disabled>복사</button></div></div>
+        <strong>connected to …</strong>가 나오면 성공!
 
       </div>
-      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="설치에 성공해 Success가 나온 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="12" y="14" width="296" height="182" rx="10" fill="#0c1a33"/><rect x="12" y="14" width="296" height="28" rx="10" fill="#2b2b2e"/><text x="24" y="33" fill="#f5f5f7" font-size="12" font-weight="700" text-anchor="start">Windows PowerShell</text><text x="290" y="33" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="end">✕</text><text x="24" y="64" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">PS&gt; adb install -r "...apk"</text><text x="24" y="85" fill="#a1a1a6" font-size="12" font-family="Consolas,Menlo,monospace">Performing Streamed Install</text><text x="24" y="106" fill="#34c759" font-size="12" font-family="Consolas,Menlo,monospace">Success</text><text x="290" y="128" fill="#f5f5f7" font-size="28" font-weight="400" text-anchor="end">🎉</text><text x="24" y="166" fill="#ff9f0a" font-size="14" font-weight="700" text-anchor="start">👆 이 글자가 나오면 성공!</text></svg></div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 270" role="img" aria-label="무선 디버깅 첫 화면에서 두 번째 주소를 보는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="268" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="32" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">‹  무선 디버깅</text><rect x="16" y="46" width="288" height="46" rx="13" fill="#1c1c1e"/><text x="30" y="75" fill="#f5f5f7" font-size="14.5" font-weight="400" text-anchor="start">사용 중</text><rect x="246" y="56" width="46" height="26" rx="13" fill="#34c759"/><circle cx="279" cy="69" r="10" fill="#fff"/><rect x="16" y="104" width="288" height="74" rx="13" fill="#1c1c1e" stroke="#34c759" stroke-width="2.5"/><text x="30" y="133" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">IP 주소 및 포트</text><text x="30" y="162" fill="#f5f5f7" font-size="19" font-weight="700" text-anchor="start">192.168.0.5:41877</text><rect x="188" y="112" width="106" height="24" rx="12" fill="#34c759"/><text x="241" y="129" fill="#000" font-size="13" font-weight="700" text-anchor="middle">③ 이 주소!</text><rect x="16" y="190" width="288" height="46" rx="13" fill="#1c1c1e"/><text x="30" y="219" fill="#f5f5f7" font-size="14.5" font-weight="400" text-anchor="start">페어링 코드로 기기 페어링</text><text x="160" y="258" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="middle">여기는 누르지 말고 위 숫자만 보면 돼요</text></svg></div>
+    </div>
+    <div class="step-card">
+      <div class="step-body">
+        <div class="step-head"><span class="num">10</span><h3>그만봐 설치하기</h3></div>
+        <p>9단계 칸을 채웠다면 아래 명령도 저절로 만들어져 있어요. <strong>복사 → 파란 창에 오른쪽 클릭 → Enter</strong>.</p>
+        <div class="cmd"><code id="cmd-install" class="wait">9단계 칸을 채우면 여기에 나와요</code><button type="button" class="copy" data-from="cmd-install" disabled>복사</button></div>
+        <strong>Success</strong>가 보이면 설치 끝! 🎉
+
+      </div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="설치에 성공해 Success가 나온 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="12" y="14" width="296" height="182" rx="10" fill="#0c1a33"/><rect x="12" y="14" width="296" height="28" rx="10" fill="#2b2b2e"/><text x="24" y="33" fill="#f5f5f7" font-size="12" font-weight="700" text-anchor="start">Windows PowerShell</text><text x="290" y="33" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="end">✕</text><text x="24" y="64" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">PS&gt; adb -s ... install -r</text><text x="24" y="85" fill="#a1a1a6" font-size="12" font-family="Consolas,Menlo,monospace">Performing Streamed Install</text><text x="24" y="106" fill="#34c759" font-size="12" font-family="Consolas,Menlo,monospace">Success</text><text x="290" y="128" fill="#f5f5f7" font-size="28" font-weight="400" text-anchor="end">🎉</text><text x="24" y="166" fill="#ff9f0a" font-size="14" font-weight="700" text-anchor="start">👆 이 글자가 나오면 성공!</text></svg></div>
     </div>
     <div class="cheer">
       <strong>🎉 앱이 깔렸어요! 어려운 건 다 끝났어요</strong>
       <p>이제 폰에서 스위치만 켜고, 보안을 원래대로 돌려놓으면 됩니다.</p>
-      <div class="prog"><div class="bar" role="img" aria-label="82% 완료"><i style="width:82%"></i></div><span>82%</span></div>
+      <div class="prog"><div class="bar" role="img" aria-label="83% 완료"><i style="width:83%"></i></div><span>83%</span></div>
     </div>
     <div class="part"><span>C</span><div><h3>다시 폰으로 돌아와요</h3><p>거의 다 왔어요!</p></div></div>
     <div class="step-card">
       <div class="step-body">
-        <div class="step-head"><span class="num">10</span><h3>접근성 켜기</h3></div>
+        <div class="step-head"><span class="num">11</span><h3>접근성 켜기</h3></div>
         <p>폰에서 <strong>그만봐</strong> 앱을 열어요.</p>
         <p><strong>💡 안내 · 공유</strong> 탭 → <strong>2번 접근성 권한 켜기</strong>의 <strong>열기</strong>를 눌러요.</p>
         <p><strong>설치된 앱 → 그만봐 ✋ 숏폼 차단</strong>을 눌러 <strong>사용 중</strong>으로 켜요.</p>
@@ -512,17 +533,17 @@
     </div>
     <div class="step-card" style="border-color:rgba(255,159,10,.5);">
       <div class="step-body">
-        <div class="step-head"><span class="num" style="background:#ff9f0a;">11</span><h3>보안 다시 켜기 (꼭!)</h3></div>
-        <p>① 개발자 옵션에서 <strong>USB 디버깅 끄기</strong></p>
+        <div class="step-head"><span class="num" style="background:#ff9f0a;">12</span><h3>보안 다시 켜기 (꼭!)</h3></div>
+        <p>① 개발자 옵션에서 <strong>무선 디버깅 끄기</strong></p>
         <p>② 보안 및 개인정보 보호에서 <strong>보안 위험 자동 차단 켜기</strong></p>
         <p>다시 켜도 그만봐는 그대로 쓸 수 있어요.</p>
 
       </div>
-      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="USB 디버깅은 끄고 보안 위험 자동 차단은 켜는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="36" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">🔒 원래대로 돌려놓기</text><rect x="16" y="56" width="288" height="54" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="76" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">USB 디버깅</text><text x="30" y="93" fill="#a1a1a6" font-size="11.5" font-weight="400" text-anchor="start">끄기</text><rect x="246" y="70" width="46" height="26" rx="13" fill="#48484a"/><circle cx="259" cy="83" r="10" fill="#fff"/><rect x="16" y="122" width="288" height="54" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="142" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">보안 위험 자동 차단</text><text x="30" y="159" fill="#a1a1a6" font-size="11.5" font-weight="400" text-anchor="start">켜기</text><rect x="246" y="136" width="46" height="26" rx="13" fill="#34c759"/><circle cx="279" cy="149" r="10" fill="#fff"/></svg></div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="무선 디버깅은 끄고 보안 위험 자동 차단은 켜는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="36" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">🔒 원래대로 돌려놓기</text><rect x="16" y="56" width="288" height="54" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="76" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">무선 디버깅</text><text x="30" y="93" fill="#a1a1a6" font-size="11.5" font-weight="400" text-anchor="start">끄기</text><rect x="246" y="70" width="46" height="26" rx="13" fill="#48484a"/><circle cx="259" cy="83" r="10" fill="#fff"/><rect x="16" y="122" width="288" height="54" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="142" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">보안 위험 자동 차단</text><text x="30" y="159" fill="#a1a1a6" font-size="11.5" font-weight="400" text-anchor="start">켜기</text><rect x="246" y="136" width="46" height="26" rx="13" fill="#34c759"/><circle cx="279" cy="149" r="10" fill="#fff"/></svg></div>
     </div>
     <div class="step-card">
       <div class="step-body">
-        <div class="step-head"><span class="num">12</span><h3>(권장) 배터리 ‘제한 없음’</h3></div>
+        <div class="step-head"><span class="num">13</span><h3>(권장) 배터리 ‘제한 없음’</h3></div>
         <p>갤럭시는 배터리를 아끼려고 앱을 가끔 꺼요. <strong>안내 · 공유 탭 → 3번 열기 → 배터리 → 제한 없음</strong>으로 바꾸면 안정적으로 돌아가요.</p>
 
       </div>
@@ -537,10 +558,11 @@
       <h2 class="section-title" style="margin-bottom:16px;">🆘 막혔을 때</h2>
       <details><summary>“adb를 인식할 수 없습니다”라고 나와요</summary><p><strong>창을 안 닫아서 그래요.</strong> PowerShell 창을 ✕로 닫고 새로 열어 보세요. 그래도 안 되면 컴퓨터를 껐다 켠 뒤 8단계부터 다시 하면 돼요.</p></details>
       <details><summary>“winget을 인식할 수 없습니다”라고 나와요</summary><p>Microsoft Store에서 <strong>앱 설치 관리자</strong>를 검색해 설치하거나 업데이트한 뒤 7단계를 다시 해 주세요.</p></details>
-      <details><summary>adb devices를 했는데 아무것도 안 나와요</summary><p>케이블이 충전 전용일 수 있어요. 다른 케이블로 바꾸고, 8단계의 <strong>‘아래가 비어 있을 때’</strong>를 순서대로 해 보세요. 마지막에는 삼성 공식 USB 드라이버를 설치하면 됩니다.</p></details>
-      <details><summary>unauthorized라고 나와요</summary><p>폰 화면을 켜 보세요. “USB 디버깅을 허용하시겠습니까?” 창에서 <strong>허용</strong>을 누르고 명령을 한 번 더 하면 됩니다.</p></details>
+      <details><summary>8단계에서 failed라고 나와요</summary><p>페어링 창을 닫았거나 시간이 지나면 숫자가 바뀌어요. 폰에서 <strong>페어링 코드로 기기 페어링</strong>을 다시 누르고, 창을 띄워 둔 채 새 숫자를 적어 주세요.</p></details>
+      <details><summary>9단계에서 연결이 안 돼요 (cannot connect)</summary><p>① 8단계 숫자를 또 쓰지 않았는지 보세요. 작은 창이 닫힌 뒤 <strong>무선 디버깅 첫 화면</strong>의 숫자여야 해요.</p><p>② 폰과 컴퓨터가 같은 와이파이인지 확인해요. 폰의 LTE·5G나 VPN은 잠깐 꺼 주세요.</p><p>③ 컴퓨터에 방화벽 창이 뜨면 <strong>개인 네트워크</strong>에만 허용을 눌러요.</p><p>④ 폰에서 무선 디버깅을 껐다 켜면 숫자가 새로 나와요. 새 숫자로 다시 해 보세요.</p></details>
+      <details><summary>10단계에서 device not found가 나와요</summary><p>연결이 끊긴 거예요. 폰 화면을 켜고 9단계를 한 번 더 한 뒤 설치 명령을 다시 넣어 주세요.</p></details>
       <details><summary>파일을 찾을 수 없다고 나와요 (No such file)</summary><p>다운로드 폴더에 <code>Geumanbwa.apk</code>가 있는지, 이름 뒤에 (1)이 붙지 않았는지 확인해 주세요.</p></details>
-      <details><summary>INSTALL_FAILED_UPDATE_INCOMPATIBLE이 나와요</summary><p>예전 그만봐가 깔려 있어서 그래요. 폰에서 그만봐를 지우고 9단계를 다시 해 주세요.</p></details>
+      <details><summary>INSTALL_FAILED_UPDATE_INCOMPATIBLE이 나와요</summary><p>예전 그만봐가 깔려 있어서 그래요. 폰에서 그만봐를 지우고 10단계를 다시 해 주세요.</p></details>
     </div>
 
     <div class="faq">
@@ -572,10 +594,42 @@
   </div>
 
   <script>
+    // 폰에 보이는 숫자를 적으면 명령을 만들어 준다. 입력값은 이 화면 밖으로 보내지 않는다.
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const clean = (v) => v.replace(/[\s]/g, "").replace(/[：;]/g, ":").replace(/[，,。]/g, ".");
+      const valid = (v) => {
+        const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3}):(\d{2,5})$/.exec(v);
+        return !!m && m.slice(1, 5).every((n) => +n < 256) && +m[5] < 65536;
+      };
+      const hint = (v) => (!v ? "" : !v.includes(":") ? "쌍점(:)과 그 뒤 숫자까지 끝까지 적어 주세요." : "숫자를 다시 봐 주세요. 예) 192.168.0.5:37123");
+      const show = (id, text, wait) => {
+        const el = $(id);
+        el.textContent = text || wait;
+        el.classList.toggle("wait", !text);
+        document.querySelector('[data-from="' + id + '"]').disabled = !text;
+      };
+      const mark = (el, ok, v) => { el.classList.toggle("ok", ok); el.classList.toggle("bad", !!v && !ok); };
+      function update(e) {
+        const typing = e && e.type === "input" ? e.target : null;
+        const pair = clean($("in-pair").value), code = $("in-code").value.replace(/\D/g, ""), conn = clean($("in-conn").value);
+        const okPair = valid(pair), okCode = code.length === 6, same = valid(conn) && conn === pair, okConn = valid(conn) && !same;
+        mark($("in-pair"), okPair, typing === $("in-pair") ? "" : pair);
+        mark($("in-code"), okCode, typing === $("in-code") ? "" : code);
+        mark($("in-conn"), okConn, same || typing !== $("in-conn") ? conn : "");
+        $("msg-pair").textContent = typing !== $("in-pair") && pair && !okPair ? "① " + hint(pair) : typing !== $("in-code") && code && !okCode ? "② 코드는 숫자 6자리예요." : "";
+        $("msg-conn").textContent = same ? "앗, 8단계 숫자와 똑같아요! 작은 창을 닫고, 무선 디버깅 첫 화면의 숫자를 적어 주세요." : typing !== $("in-conn") && conn && !okConn ? hint(conn) : "";
+        show("cmd-pair", okPair && okCode ? "adb pair " + pair + " " + code : "", "두 칸을 채우면 여기에 나와요");
+        show("cmd-conn", okConn ? "adb connect " + conn : "", "칸을 채우면 여기에 나와요");
+        show("cmd-install", okConn ? "adb -s " + conn + ' install -r "$HOME\\Downloads\\Geumanbwa.apk"' : "", "9단계 칸을 채우면 여기에 나와요");
+      }
+      ["in-pair", "in-code", "in-conn"].forEach((id) => { $(id).addEventListener("input", update); $(id).addEventListener("change", update); });
+      update();
+    })();
     document.addEventListener("click", function (e) {
       const btn = e.target.closest(".copy");
       if (!btn) return;
-      const text = btn.dataset.copy;
+      const text = btn.dataset.from ? document.getElementById(btn.dataset.from).textContent : btn.dataset.copy;
       const done = () => { btn.textContent = "됐어요!"; setTimeout(() => { btn.textContent = "복사"; }, 1500); };
       const old = () => {
         const t = document.createElement("textarea");
@@ -585,41 +639,31 @@
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, old); else old();
     });
     (function () {
-      // 배포 시 클로드가 본인 GitHub 아이디로 교체하는 설정값
-      const GITHUB_REPO = "sktkdwls94-tech/geumanbwa";
       const COUNTER_NAMESPACE = "geumanbwa-write-jin";
       const COUNTER_KEY = "landing-visits";
 
       const BASE_VIEWS = 102;
       const BASE_DOWNLOADS = 72;
-      const isPlaceholder = GITHUB_REPO.includes("__GITHUB_USER__");
       const formatNum = (n) => Number(n).toLocaleString("ko-KR");
 
-      // 1) GitHub Releases API 실시간 다운로드 수 조회
+      // 1) 다운로드 수: 이전 집계 + 다운로드 버튼을 누른 횟수 (같은 사람도 매번 집계)
+      const PREVIOUS_DOWNLOADS = 7; // GitHub Releases로 받은 횟수
       const dlEl = document.getElementById("download-count");
       const dlNote = document.getElementById("download-note");
-      const loadDownloads = () =>
-        fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`, { cache: "no-store" })
+      const dlTotal = (n) => { if (dlEl) dlEl.textContent = formatNum(BASE_DOWNLOADS + PREVIOUS_DOWNLOADS + n) + "회"; };
+      const dlCounter = (action) =>
+        fetch(`https://abacus.jasoncameron.dev/${action}/${COUNTER_NAMESPACE}/apk-downloads`, { cache: "no-store", keepalive: true })
           .then((res) => {
-            if (!res.ok) throw new Error("API " + res.status);
+            if (res.status === 404) return { value: 0 };
+            if (!res.ok) throw new Error("Counter " + res.status);
             return res.json();
           })
-          .then((data) => {
-            const assets = Array.isArray(data.assets) ? data.assets : [];
-            const total = assets.reduce((sum, a) => sum + (Number(a.download_count) || 0), 0);
-            if (dlEl) dlEl.textContent = formatNum(BASE_DOWNLOADS + total) + "회";
-            if (dlNote) dlNote.textContent = "자동 집계";
-          });
-      if (!isPlaceholder) {
-        loadDownloads().catch(() => {
-          if (dlEl) dlEl.textContent = formatNum(BASE_DOWNLOADS) + "회";
-          if (dlNote) dlNote.textContent = "잠시 후 확인";
-        });
-        // 내려받은 뒤 GitHub 집계가 반영되면 숫자를 갱신
-        document.addEventListener("click", (e) => {
-          if (e.target.closest('a[href$="Geumanbwa.apk"]')) [15, 60, 180].forEach((t) => setTimeout(() => loadDownloads().catch(() => {}), t * 1000));
-        });
-      }
+          .then((data) => { dlTotal(Number(data.value) || 0); if (dlNote) dlNote.textContent = "자동 집계"; });
+      dlTotal(0);
+      dlCounter("get").catch(() => { if (dlNote) dlNote.textContent = "잠시 후 확인"; });
+      document.addEventListener("click", (e) => {
+        if (e.target.closest('a[href$="Geumanbwa.apk"]')) dlCounter("hit").catch(() => {});
+      });
 
       // 2) 정적 GitHub Pages 익명 방문 수 카운터 (Abacus 무료/무서버)
       //    광고차단기 등으로 실패해도 화면이 깨지지 않도록 fallback 처리
@@ -628,7 +672,7 @@
       // 페이지를 열 때마다 1회씩 집계
       const endpoint = `https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`;
 
-      if (!isPlaceholder) {
+      {
         fetch(endpoint)
           .then((res) => {
             if (!res.ok) throw new Error("Counter " + res.status);
