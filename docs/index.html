@@ -158,15 +158,29 @@
     .price { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 24px 20px; margin-bottom: 28px; }
     .price h2 { font-size: 23px; line-height: 1.38; letter-spacing: -0.02em; margin-bottom: 16px; }
     .price em { font-style: normal; color: var(--green); }
-    .price ul { list-style: none; }
-    .price li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 13px 4px; border-top: 1px solid var(--border); }
-    .price .who { min-width: 0; } .price b { font-size: 16px; }
-    .price small { display: block; color: var(--sub); font-size: 13px; line-height: 1.5; }
-    .price .won { font-size: 17px; font-weight: 700; white-space: nowrap; }
-    .price .me { background: rgba(52,199,89,.13); border: 1px solid rgba(52,199,89,.45); border-radius: 16px; padding: 14px; margin-top: 6px; }
-    .price .me .won { color: var(--green); font-size: 25px; }
-    .price > p { color: var(--sub); font-size: 12.5px; line-height: 1.6; margin-top: 14px; }
-    .mosaic { filter: blur(6px); user-select: none; display: inline-block; }
+    .price .price-sub { color: var(--body); font-size: 14.5px; margin-bottom: 14px; }
+    .price .swipe { display: none; color: var(--sub); }
+    .caps-row { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    .caps-row img { width: 100%; height: auto; display: block; border-radius: 16px; }
+    .caps-row p { color: var(--sub); font-size: 13px; line-height: 1.5; margin-top: 9px; }
+    .caps-row b { display: block; color: var(--text); font-size: 19px; }
+    .price .me { display: flex; justify-content: space-between; align-items: center; gap: 14px; background: rgba(52,199,89,.13); border: 1px solid rgba(52,199,89,.45); border-radius: 16px; padding: 14px 16px; margin-top: 18px; }
+    .price .me b { font-size: 17px; }
+    .price .me small { display: block; color: var(--sub); font-size: 13px; line-height: 1.5; }
+    .price .won { color: var(--green); font-size: 27px; font-weight: 800; white-space: nowrap; }
+    .price .fine { color: var(--sub); font-size: 12.5px; line-height: 1.6; margin-top: 14px; }
+    @media (max-width: 640px) {
+      .price .swipe { display: inline; }
+      .caps-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px; scroll-padding: 0 20px; scrollbar-width: none; }
+      .caps-row::-webkit-scrollbar { display: none; }
+      .caps-row li { flex: 0 0 84%; scroll-snap-align: start; }
+    }
+    .cheer { border-radius: 20px; padding: 18px 20px; margin: 0 0 18px; background: linear-gradient(120deg, rgba(52,199,89,.22), rgba(10,132,255,.16)); border: 1px solid rgba(52,199,89,.4); }
+    .cheer strong { display: block; font-size: 17.5px; line-height: 1.45; letter-spacing: -0.015em; }
+    .cheer p { color: var(--body); font-size: 14.5px; line-height: 1.65; margin-top: 4px; }
+    .bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,.14); overflow: hidden; margin-top: 13px; }
+    .bar i { display: block; height: 100%; border-radius: 5px; background: var(--green); }
+    .cheer small { display: block; color: var(--sub); font-size: 13px; margin-top: 7px; }
     .why, .need { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 22px 20px; margin-bottom: 16px; }
     .why h3, .need h3 { font-size: 17.5px; margin-bottom: 10px; }
     .why p { color: var(--body); font-size: 15px; margin-bottom: 10px; }
@@ -225,13 +239,14 @@
 
     <div class="price">
       <h2>돈 받는 앱도 있는 기능,<br/>그만봐는 <em>0원</em>이에요.</h2>
-      <ul>
-        <li><span class="who"><b class="mosaic" aria-label="이름을 가린 앱">가나다라</b><small>시간 일정 등 유료 기능</small></span><span class="won">연 49,000원</span></li>
-        <li><span class="who"><b class="mosaic" aria-label="이름을 가린 앱">마바사아자</b><small>탐색 탭 숨기기 등 유료 기능</small></span><span class="won">연 33,000원</span></li>
-        <li><span class="who"><b class="mosaic" aria-label="이름을 가린 앱">차카타</b><small>무제한 차단 규칙 등 유료 기능</small></span><span class="won">연 $99.99</span></li>
-        <li class="me"><span class="who"><b>그만봐 ✋</b><small>릴스·쇼츠·탐색·추천 차단, 시간표, 10초 해제 대기</small></span><span class="won">0원</span></li>
+      <p class="price-sub">실제 앱스토어 화면이에요. 앱 이름만 가렸어요. <span class="swipe">옆으로 넘겨 보세요 →</span></p>
+      <ul class="caps-row">
+        <li><img src="price-1.webp" width="948" height="815" alt="이름을 가린 앱의 실제 앱스토어 앱 내 구입 가격 화면, 연 49,000원" /><p><b>연 49,000원</b>시간 일정 등 유료 기능</p></li>
+        <li><img src="price-2.webp" width="948" height="1027" alt="이름을 가린 앱의 실제 앱스토어 앱 내 구입 가격 화면, 연 33,000원" /><p><b>연 33,000원</b>탐색 탭 숨기기 등 유료 기능</p></li>
+        <li><img src="price-3.webp" width="948" height="1132" alt="이름을 가린 앱의 실제 앱스토어 앱 내 구입 가격 화면, 연 73,000원" /><p><b>연 73,000원</b>무제한 차단 규칙 등 유료 기능</p></li>
       </ul>
-      <p>2026년 12월에 확인한 각 앱의 유료 요금제 가격이에요. 기본 차단은 무료인 앱도 있고, 앱마다 기능과 방식이 달라요.</p>
+      <div class="me"><span class="who"><b>그만봐 ✋</b><small>릴스·쇼츠·탐색·추천 차단, 시간표, 10초 해제 대기</small></span><span class="won">0원</span></div>
+      <p class="fine">2026년 12월 22일 한국 앱스토어에서 캡처한 유료 요금제 가격이에요. 기본 차단은 무료인 앱도 있고, 앱마다 기능과 방식이 달라요.</p>
     </div>
 
     <ul class="shots" aria-label="그만봐 앱 화면">
@@ -371,6 +386,12 @@
       </div>
       <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="개발자 옵션에서 USB 디버깅 스위치를 켜는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="36" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">‹  개발자 옵션</text><rect x="16" y="56" width="288" height="46" rx="13" fill="#1c1c1e"/><text x="30" y="85" fill="#f5f5f7" font-size="14.5" font-weight="400" text-anchor="start">사용 중</text><rect x="246" y="66" width="46" height="26" rx="13" fill="#34c759"/><circle cx="279" cy="79" r="10" fill="#fff"/><rect x="16" y="112" width="288" height="50" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="132" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">USB 디버깅</text><text x="30" y="149" fill="#a1a1a6" font-size="11.5" font-weight="400" text-anchor="start">USB가 연결된 경우 디버그 모드 사용</text><rect x="246" y="124" width="46" height="26" rx="13" fill="#34c759"/><circle cx="279" cy="137" r="10" fill="#fff"/><circle cx="262" cy="137" r="19" fill="none" stroke="#ff9f0a" stroke-width="3"/><text x="268" y="173" font-size="26">👆</text></svg></div>
     </div>
+    <div class="cheer">
+      <strong>👏 폰 준비 끝! 제일 낯선 부분을 넘었어요</strong>
+      <p>설정 메뉴를 찾아다니는 게 가장 번거로운데, 벌써 해내셨어요.</p>
+      <div class="bar" role="img" aria-label="12단계 중 3단계 완료"><i style="width:25%"></i></div>
+      <small>12단계 중 3단계 완료 · 9단계 남았어요</small>
+    </div>
     <div class="part"><span>B</span><div><h3>이제 컴퓨터에서 해요</h3><p>이 페이지를 컴퓨터로 열어 주세요</p></div></div>
     <div class="step-card">
       <div class="step-body">
@@ -389,6 +410,12 @@
         <div class="tip">💡 브라우저가 “유지할까요?”라고 물으면, 이 페이지에서 받은 파일이 맞는지 보고 <strong>유지</strong>를 눌러요.</div>
       </div>
       <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="다운로드 폴더에 저장된 앱 파일 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="16" y="18" width="288" height="174" rx="12" fill="#1c1c1e"/><text x="32" y="45" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">📁 다운로드</text><rect x="28" y="62" width="264" height="58" rx="10" fill="#17301e" stroke="#34c759" stroke-width="2.5"/><text x="42" y="98" fill="#f5f5f7" font-size="24" font-weight="400" text-anchor="start">📦</text><text x="80" y="97" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">Geumanbwa.apk</text><text x="32" y="150" fill="#ff9f0a" font-size="13" font-weight="700" text-anchor="start">이름이 똑같은지 확인!</text><text x="32" y="172" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="start">(1)이 붙어 있으면 지워 주세요</text></svg></div>
+    </div>
+    <div class="cheer">
+      <strong>💸 지금 0원으로 설치하는 중이에요</strong>
+      <p>비슷한 유료 앱은 1년에 3만~7만 원대예요. 그 돈이면 책이 몇 권인가요 📚</p>
+      <div class="bar" role="img" aria-label="12단계 중 5단계 완료"><i style="width:42%"></i></div>
+      <small>12단계 중 5단계 완료 · 7단계 남았어요</small>
     </div>
     <div class="step-card">
       <div class="step-body">
@@ -411,6 +438,12 @@
       </div>
       <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="PowerShell에 첫 번째 명령을 붙여 넣은 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="12" y="14" width="296" height="182" rx="10" fill="#0c1a33"/><rect x="12" y="14" width="296" height="28" rx="10" fill="#2b2b2e"/><text x="24" y="33" fill="#f5f5f7" font-size="12" font-weight="700" text-anchor="start">Windows PowerShell</text><text x="290" y="33" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="end">✕</text><text x="24" y="64" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">PS&gt; winget install -e --id</text><text x="24" y="85" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">   Google.PlatformTools</text><text x="24" y="106" fill="#a1a1a6" font-size="12" font-family="Consolas,Menlo,monospace">동의하십니까? [Y] 예  [N] 아니요</text><text x="24" y="127" fill="#ff9f0a" font-size="12" font-family="Consolas,Menlo,monospace">Y</text><text x="24" y="148" fill="#34c759" font-size="12" font-family="Consolas,Menlo,monospace">설치 성공</text></svg></div>
     </div>
+    <div class="cheer">
+      <strong>💪 절반 넘었어요!</strong>
+      <p>컴퓨터 창이 낯설어도 괜찮아요. 남은 명령은 딱 두 개, 전부 복사해서 붙여 넣으면 돼요.</p>
+      <div class="bar" role="img" aria-label="12단계 중 7단계 완료"><i style="width:58%"></i></div>
+      <small>12단계 중 7단계 완료 · 5단계 남았어요</small>
+    </div>
     <div class="step-card">
       <div class="step-body">
         <div class="step-head"><span class="num">8</span><h3>폰과 컴퓨터 연결하기</h3></div>
@@ -432,6 +465,12 @@
 
       </div>
       <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="설치에 성공해 Success가 나온 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="12" y="14" width="296" height="182" rx="10" fill="#0c1a33"/><rect x="12" y="14" width="296" height="28" rx="10" fill="#2b2b2e"/><text x="24" y="33" fill="#f5f5f7" font-size="12" font-weight="700" text-anchor="start">Windows PowerShell</text><text x="290" y="33" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="end">✕</text><text x="24" y="64" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">PS&gt; adb install -r "...apk"</text><text x="24" y="85" fill="#a1a1a6" font-size="12" font-family="Consolas,Menlo,monospace">Performing Streamed Install</text><text x="24" y="106" fill="#34c759" font-size="12" font-family="Consolas,Menlo,monospace">Success</text><text x="290" y="128" fill="#f5f5f7" font-size="28" font-weight="400" text-anchor="end">🎉</text><text x="24" y="166" fill="#ff9f0a" font-size="14" font-weight="700" text-anchor="start">👆 이 글자가 나오면 성공!</text></svg></div>
+    </div>
+    <div class="cheer">
+      <strong>🎉 앱이 깔렸어요! 어려운 건 다 끝났어요</strong>
+      <p>이제 폰에서 스위치만 켜고, 보안을 원래대로 돌려놓으면 됩니다.</p>
+      <div class="bar" role="img" aria-label="12단계 중 9단계 완료"><i style="width:75%"></i></div>
+      <small>12단계 중 9단계 완료 · 3단계 남았어요</small>
     </div>
     <div class="part"><span>C</span><div><h3>다시 폰으로 돌아와요</h3><p>거의 다 왔어요!</p></div></div>
     <div class="step-card">
@@ -461,6 +500,12 @@
 
       </div>
       <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="배터리를 제한 없음으로 고르는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="36" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">‹  배터리</text><rect x="16" y="56" width="288" height="46" rx="13" fill="#1c1c1e" stroke="#ff9f0a" stroke-width="2.5"/><text x="30" y="85" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">　　제한 없음</text><circle cx="40" cy="79" r="8" fill="#34c759"/><rect x="16" y="112" width="288" height="46" rx="13" fill="#1c1c1e"/><text x="30" y="141" fill="#f5f5f7" font-size="14.5" font-weight="400" text-anchor="start">　　최적화</text><circle cx="40" cy="135" r="8" fill="none" stroke="#8e8e93" stroke-width="2"/></svg></div>
+    </div>
+    <div class="cheer">
+      <strong>🏆 다 해내셨어요!</strong>
+      <p>연 3만~7만 원대 유료 앱도 있는 기능을 0원에 설치하셨어요. 이제 유튜브에서 쇼츠를 한번 눌러 보세요. 아낀 시간은 좋아하는 일에 쓰시고요.</p>
+      <div class="bar" role="img" aria-label="12단계 중 12단계 완료"><i style="width:100%"></i></div>
+      <small>12단계 중 12단계 완료 · 끝!</small>
     </div>
     <div class="faq" style="margin-top:32px;">
       <h2 class="section-title" style="margin-bottom:16px;">🆘 막혔을 때</h2>
