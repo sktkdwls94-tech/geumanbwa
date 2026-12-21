@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://geumanbwa.pages.dev/" />
   <title>그만봐 ✋ — 쇼츠·릴스만 멈추는 무료 앱</title>
   <style>
     :root {
@@ -185,6 +186,17 @@
     .copy { border: 0; border-radius: 10px; background: var(--blue); color: #fff; font: inherit; font-weight: 700; font-size: 14px; padding: 0 16px; min-height: 44px; cursor: pointer; flex-shrink: 0; }
     .btn-small { font-size: 15.5px; padding: 13px 20px; margin: 4px 0 6px; }
     #install { scroll-margin-top: 16px; }
+    .trust-lead { color: var(--body); font-size: 15px; line-height: 1.7; }
+    .qa { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 18px; }
+    .qa h3 { font-size: 16.5px; letter-spacing: -0.012em; margin-bottom: 8px; }
+    .qa p { color: var(--body); font-size: 15px; line-height: 1.7; margin-bottom: 8px; }
+    .qa details { background: rgba(255,255,255,.05); padding: 14px 16px; margin: 10px 0 0; }
+    .qa summary { font-size: 14.5px; }
+    .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    .cols > div { border-radius: 14px; padding: 13px 14px; font-size: 14px; line-height: 1.65; color: var(--body); }
+    .cols strong { display: block; color: var(--text); margin-bottom: 4px; }
+    .cols .yes { background: rgba(52,199,89,.14); } .cols .no { background: rgba(255,255,255,.07); }
+    .hash { display: block; font-size: 12px; line-height: 1.6; padding: 10px; word-break: break-all; }
     .faq { margin-top: 48px; }
     details {
       background: var(--card); border: 1px solid var(--border);
@@ -246,13 +258,50 @@
       </div>
     </div>
 
-    <div class="trust-box">
-      <div class="trust-title">🛡️ 보안이 걱정된다면 먼저 확인하세요</div>
-      <ul class="trust-list">
-        <li><strong>✅ 인터넷 권한 0% (완전 오프라인):</strong> 앱에 <code>INTERNET</code> 권한이 아예 없어요. 사진이나 DM, 개인정보가 밖으로 나갈 길 자체가 없습니다.</li>
-        <li><strong>🔍 V3 · 바이러스 검사 안심:</strong> 광고나 추적 코드를 넣지 않았어요. 설치 전에 <strong>AhnLab V3 모바일 · 삼성 디바이스 케어 · VirusTotal</strong>로 직접 검사해 보셔도 괜찮습니다.</li>
-        <li><strong>🔒 기기 안에서만 판별:</strong> 지금 열린 화면이 쇼츠나 릴스인지만 폰 안에서 확인해요. 대화 내용이나 시청 기록은 저장하지 않습니다.</li>
-      </ul>
+    <div class="trust-box" id="safe">
+      <div class="trust-title">🛡️ 이 앱, 믿어도 될까요?</div>
+      <p class="trust-lead">모르는 앱을 깔 때 걱정되는 건 당연해요. 그래서 그만봐가 무엇을 보고 무엇을 못 하는지 그대로 적었습니다.</p>
+
+      <div class="qa">
+        <h3>📵 내 정보가 밖으로 새지 않나요?</h3>
+        <p>그만봐에는 <strong>인터넷 권한이 없어요.</strong> 전화선이 없는 집에서는 전화를 걸 수 없는 것처럼, 앱이 무언가를 보내고 싶어도 보낼 길이 없습니다.</p>
+      </div>
+      <div class="qa">
+        <h3>👀 접근성 권한으로 뭘 보나요?</h3>
+        <p>지금 열린 화면이 쇼츠나 릴스인지 봅니다. 가게 앞 안내원이 간판만 보고 “여긴 쇼츠예요, 돌아가세요” 하는 것과 비슷해요.</p>
+        <div class="cols">
+          <div class="yes"><strong>살펴보는 앱</strong>유튜브, 인스타그램, 틱톡, 네이버, 페이스북, X, 크롬, 삼성인터넷</div>
+          <div class="no"><strong>목록에 없는 앱</strong>카카오톡, 문자, 은행, 사진첩 등 나머지 앱 전부</div>
+        </div>
+        <p>크롬과 삼성인터넷에서는 주소창을 보고 쇼츠나 릴스 주소인지 확인해요.</p>
+      </div>
+      <div class="qa">
+        <h3>📝 저장하는 건 없나요?</h3>
+        <p>딱 두 가지예요. 내가 고른 <strong>설정</strong>과 <strong>날짜마다 앱별로 몇 번 막았는지</strong> 세는 숫자입니다. 어떤 영상을 봤는지, 누구와 무슨 이야기를 했는지는 저장하지 않아요.</p>
+      </div>
+      <div class="qa">
+        <h3>🚫 그런데 구글은 왜 막나요?</h3>
+        <p>접근성 권한은 좋은 일에도, 나쁜 일에도 쓰일 수 있는 열쇠예요. 구글은 스토어 밖에서 받은 앱이 이 열쇠를 달라고 하면 누가 만들었든 일단 막습니다.</p>
+      </div>
+      <div class="qa">
+        <h3>🙋 솔직하게 말씀드리면</h3>
+        <p>그만봐는 회사가 아니라 <strong>개인이 만든 앱</strong>이고, 스토어 심사를 받지 않았어요. 그러니 제 말만 믿지 말고 직접 확인해 보셔도 좋습니다.</p>
+        <details>
+          <summary>설치 전에 직접 검사하는 방법</summary>
+          <p>① 컴퓨터에서 <strong>virustotal.com</strong>에 들어가요.</p>
+          <p>② 받은 <code>Geumanbwa.apk</code>를 끌어다 놓으면 여러 백신이 한꺼번에 검사해요.</p>
+          <p>③ 화면에 나오는 SHA-256 값이 아래와 같으면 제가 올린 원본 파일이 맞습니다.</p>
+          <p><code class="hash">7614cff930971ac74ce435a05dd54d2ca892ed2e76b6c968fa85ebddeb819f9b</code></p>
+        </details>
+        <details>
+          <summary>설치한 뒤 인터넷 권한을 확인하는 방법</summary>
+          <p>설정 → 애플리케이션 → 그만봐 → 권한 → 오른쪽 위 ⋮ → <strong>모든 권한</strong>을 보세요. 인터넷이나 네트워크 항목이 없으면 맞습니다. 폰 기종에 따라 메뉴 이름이 조금 다를 수 있어요.</p>
+        </details>
+        <details>
+          <summary>마음이 바뀌면 어떻게 하나요?</summary>
+          <p>접근성에서 그만봐를 끄면 바로 멈춰요. 다른 앱처럼 아이콘을 길게 눌러 삭제하면 폰에서 지워집니다. 가입한 계정이 없으니 탈퇴할 것도 없어요.</p>
+        </details>
+      </div>
     </div>
 
     <div class="grid">
@@ -281,6 +330,7 @@
         <figure><img src="block-google.webp" width="932" height="1106" loading="lazy" alt="구글 Play 프로텍트가 앱 설치를 막은 실제 화면" /><figcaption>구글이 막은 실제 화면</figcaption></figure>
         <figure><img src="block-samsung.webp" width="968" height="850" loading="lazy" alt="삼성 보안 위험 자동 차단이 앱 설치를 막은 실제 화면" /><figcaption>삼성이 막은 실제 화면</figcaption></figure>
       </div>
+      <p>그만봐가 무엇을 보는지는 <a href="#safe" style="color:var(--blue);font-weight:600;text-decoration:none;">여기에 쉽게 정리해 뒀어요.</a></p>
       <p>그래서 <strong>구글이 개발자용으로 직접 만든 공식 도구(ADB)</strong>로 설치합니다.</p>
       <div class="tip warn">⚠️ 잠깐 끈 보안 설정은 <strong>마지막 단계에서 꼭 다시 켜주세요.</strong> 그리고 전화나 문자로 “보안을 끄고 앱을 깔라”는 말은 절대 따라 하지 마세요. 사기 수법입니다. 이 앱도 조금이라도 불안하면 설치하지 않으셔도 괜찮아요.</div>
     </div>
@@ -326,10 +376,10 @@
       <div class="step-body">
         <div class="step-head"><span class="num">4</span><h3>컴퓨터에서 이 페이지 열기</h3></div>
         <p>지금 폰으로 보고 있다면 주소를 복사해서 <strong>나에게 카톡</strong>으로 보내고, 컴퓨터에서 열어요.</p>
-        <div class="cmd"><code>https://sktkdwls94-tech.github.io/geumanbwa/</code><button type="button" class="copy" data-copy="https://sktkdwls94-tech.github.io/geumanbwa/">복사</button></div>
+        <div class="cmd"><code>https://geumanbwa.pages.dev</code><button type="button" class="copy" data-copy="https://geumanbwa.pages.dev">복사</button></div>
 
       </div>
-      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="컴퓨터 브라우저로 페이지를 연 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="24" y="22" width="272" height="140" rx="12" fill="#1c1c1e" stroke="#48484a" stroke-width="2.5"/><rect x="36" y="34" width="248" height="24" rx="12" fill="#2c2c2e"/><text x="50" y="51" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="start">sktkdwls94-tech.github.io</text><text x="160" y="104" fill="#f5f5f7" font-size="24" font-weight="700" text-anchor="middle">그만봐 ✋</text><text x="160" y="132" fill="#a1a1a6" font-size="13" font-weight="400" text-anchor="middle">쇼츠와 릴스만 멈춰요.</text><rect x="136" y="164" width="48" height="16" rx="0" fill="#2c2c2e"/><rect x="100" y="180" width="120" height="9" rx="4" fill="#48484a"/></svg></div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="컴퓨터 브라우저로 페이지를 연 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="24" y="22" width="272" height="140" rx="12" fill="#1c1c1e" stroke="#48484a" stroke-width="2.5"/><rect x="36" y="34" width="248" height="24" rx="12" fill="#2c2c2e"/><text x="50" y="51" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="start">geumanbwa.pages.dev</text><text x="160" y="104" fill="#f5f5f7" font-size="24" font-weight="700" text-anchor="middle">그만봐 ✋</text><text x="160" y="132" fill="#a1a1a6" font-size="13" font-weight="400" text-anchor="middle">쇼츠와 릴스만 멈춰요.</text><rect x="136" y="164" width="48" height="16" rx="0" fill="#2c2c2e"/><rect x="100" y="180" width="120" height="9" rx="4" fill="#48484a"/></svg></div>
     </div>
     <div class="step-card">
       <div class="step-body">
