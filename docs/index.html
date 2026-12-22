@@ -194,7 +194,10 @@
     .flow { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; align-items: center; margin-top: 16px; text-align: center; } .flow > div:not(.arr) { border-radius: 18px; padding: 16px 8px; } .flow .o { border: 2px solid #ff9f0a; } .flow .g { border: 2px solid var(--green); }
     .flow i { font-style: normal; font-size: 32px; display: block; } .flow small { display: block; font-weight: 700; font-size: 13px; margin-top: 4px; } .flow .o small { color: #ff9f0a; } .flow .g small { color: var(--green); } .flow b { display: block; font-size: 21px; } .flow span { display: block; color: var(--body); font-size: 13.5px; line-height: 1.45; margin-top: 4px; } .arr { font-size: 24px; color: var(--sub); }
     .is-o { border-color: rgba(255,159,10,.6); } .is-o .num { background: #ff9f0a; } .is-g { border-color: rgba(52,199,89,.6); } .is-g .num { background: var(--green); color: #000; } .step-head h3 small { display: block; font-size: 14px; font-weight: 600; color: var(--sub); } .gt { color: var(--green); }
-    .port { display: flex; align-items: center; background: #000; border: 2px solid #48484a; border-radius: 12px; margin-bottom: 10px; padding-left: 12px; } .port:focus-within { border-color: var(--green); } .port span { color: #8e8e93; font: 600 16px Consolas, Menlo, monospace; white-space: nowrap; } .maker .port input { flex: 1; min-width: 0; width: 0; border: 0; margin: 0; background: none; color: var(--green); font-size: 21px; font-weight: 800; padding: 12px 10px 12px 3px; } .port input::placeholder { color: #636366; font-size: 16px; font-weight: 600; }
+    .step-body .maker .lb { color: #fff; font-size: 16px; font-weight: 700; margin-bottom: 8px; } .maker .lb small { display: block; color: var(--sub); font-size: 13px; font-weight: 400; }
+    .ip { display: flex; align-items: center; background: #000; border: 2px solid #48484a; border-radius: 12px; padding: 6px; margin-bottom: 14px; } .ip:focus-within { border-color: var(--blue); } .ip.ok { border-color: var(--green); } .ip.bad { border-color: #ff9f0a; }
+    .ip b { color: #fff; font-size: 20px; padding: 0 2px; } .maker .ip input { flex: 3; min-width: 0; width: 0; margin: 0; padding: 9px 0; border: 0; border-radius: 8px; background: #2c2c2e; text-align: center; font-size: 16px; } .maker .ip input.pt { flex: 5; } .ip input::placeholder { color: #636366; } .maker .ip input:focus { outline: 2px solid var(--blue); }
+    #in-pair .pt { color: #ff9f0a; } #in-conn input:not(.pt) { background: none; color: #a1a1a6; } #in-conn .pt { color: var(--green); background: #17301e; }
     .step-body .maker .old { font-size: 14px; color: var(--body); margin: 0 0 12px; } .old s { color: #ff9f0a; font-weight: 700; }
     .stop { background: #ff9f0a; color: #000; border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
     .stop b { display: block; font-size: 19px; line-height: 1.4; letter-spacing: -0.02em; margin-bottom: 6px; }
@@ -489,8 +492,8 @@
         <div class="step-head"><span class="num">8</span><h3>🤝 등록하기 <small>작은 창의 숫자</small></h3></div>
         <p>폰에서 <strong>설정 → 개발자 옵션 → 무선 디버깅</strong>이라는 <strong>글자</strong>를 눌러 안으로 들어가요.</p>
         <strong>페어링 코드로 기기 페어링</strong>을 눌러요. 숫자가 적힌 작은 창이 떠요. <strong>이 창은 닫지 말고 그대로 두세요.</strong>
-        <p>창에 보이는 숫자를 아래 칸에 그대로 적어요. <strong>점(.)과 쌍점(:)까지 똑같이!</strong></p>
-        <div class="maker"><label for="in-pair">① IP 주소 및 포트 <small>작은 창 안에 있는 긴 숫자</small></label><input id="in-pair" inputmode="text" autocomplete="off" spellcheck="false" placeholder="예) 192.168.0.5:37123" />
+        <p>창에 보이는 숫자를 아래 칸에 그대로 적어요. <strong>숫자만 적으면 다음 칸으로 저절로 넘어가요.</strong></p>
+        <div class="maker"><p class="lb">① IP 주소 및 포트 <small>숫자만 적어요. 점(.)과 쌍점(:)은 이미 들어 있어요</small></p><div class="ip" id="in-pair" role="group" aria-label="작은 창의 IP 주소 및 포트"><input inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="주소 첫 번째 숫자" placeholder="192" /><b>.</b><input inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="주소 두 번째 숫자" placeholder="168" /><b>.</b><input inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="주소 세 번째 숫자" placeholder="0" /><b>.</b><input inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="주소 네 번째 숫자" placeholder="5" /><b>:</b><input class="pt" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="쌍점 뒤 숫자" placeholder="37123" /></div>
           <label for="in-code">② Wi-Fi 페어링 코드 <small>6자리 숫자</small></label><input id="in-code" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="예) 482913" />
           <p class="msg" id="msg-pair" role="status"></p><p class="done">👇 만들어진 명령이에요. 복사해서 파란 창에 붙여 넣고 Enter!</p>
           <div class="cmd"><code id="cmd-pair" class="wait">두 칸을 채우면 여기에 나와요</code><button type="button" class="copy" data-from="cmd-pair" disabled>복사</button></div></div>
@@ -509,8 +512,7 @@
         <div class="step-head"><span class="num">9</span><h3>🔌 연결하기 <small>뒤 숫자만 새로 적기</small></h3></div>
         <p>8단계 작은 창이 닫히면 <strong>무선 디버깅 화면</strong>이 보여요. 안 닫혔으면 닫아 주세요.</p>
         <p>거기 있는 <strong>IP 주소 및 포트</strong>를 보세요. 앞은 똑같은데 <strong class="gt">쌍점(:) 뒤 숫자가 바뀌어 있어요.</strong> 그 숫자만 적으면 돼요.</p>
-        <div class="maker"><label for="in-conn">③ 쌍점(:) 뒤 숫자 <small>지금 폰 화면에 보이는 새 숫자</small></label>
-          <div class="port"><span id="conn-ip">192.168.0.5:</span><input id="in-conn" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="예) 41877" /></div>
+        <div class="maker"><p class="lb">③ 쌍점(:) 뒤 숫자 <small>지금 폰 화면에 보이는 새 숫자. 앞은 8단계에서 가져와요</small></p><div class="ip" id="in-conn" role="group" aria-label="무선 디버깅 화면의 IP 주소 및 포트"><input inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="주소 첫 번째 숫자" placeholder="192" /><b>.</b><input inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="주소 두 번째 숫자" placeholder="168" /><b>.</b><input inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="주소 세 번째 숫자" placeholder="0" /><b>.</b><input inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="주소 네 번째 숫자" placeholder="5" /><b>:</b><input class="pt" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="쌍점 뒤 숫자" placeholder="41877" /></div>
           <p class="old" id="old-port" hidden>8단계에서 쓴 <s></s> 말고, 새 숫자예요</p>
           <p class="msg" id="msg-conn" role="status"></p><p class="done">👇 복사해서 파란 창에 붙여 넣고 Enter!</p>
           <div class="cmd"><code id="cmd-conn" class="wait">칸을 채우면 여기에 나와요</code><button type="button" class="copy" data-from="cmd-conn" disabled>복사</button></div></div>
@@ -622,37 +624,63 @@
     // 폰에 보이는 숫자를 적으면 명령을 만들어 준다. 입력값은 이 화면 밖으로 보내지 않는다.
     (function () {
       const $ = (id) => document.getElementById(id);
-      const clean = (v) => v.replace(/[\s]/g, "").replace(/[：;]/g, ":").replace(/[，,。]/g, ".");
+      const boxes = (id) => Array.from($(id).querySelectorAll("input"));
+      const read = (id) => { const v = boxes(id).map((b) => b.value); return v.slice(0, 4).join(".") + ":" + v[4]; };
+      const empty = (id) => boxes(id).every((b) => !b.value);
+      const full = (id) => boxes(id).every((b) => b.value);
       const valid = (v) => {
         const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3}):(\d{2,5})$/.exec(v);
         return !!m && m.slice(1, 5).every((n) => +n < 256) && +m[5] < 65536;
       };
-      const hint = (v) => (!v ? "" : !v.includes(":") ? "쌍점(:)과 그 뒤 숫자까지 끝까지 적어 주세요." : "숫자를 다시 봐 주세요. 예) 192.168.0.5:37123");
+      // 숫자를 다 적으면 다음 칸으로 넘어가고, 주소를 통째로 붙여 넣으면 칸마다 나눠 담는다
+      const connTouched = [false, false, false, false];
+      function wire(id) {
+        const bs = boxes(id);
+        bs.forEach((b, i) => {
+          const max = i === 4 ? 5 : 3;
+          b.addEventListener("focus", () => b.select());
+          b.addEventListener("input", () => {
+            const parts = b.value.match(/\d+/g) || [];
+            const jump = /[.:,\s]$/.test(b.value) && parts.length === 1;
+            if (parts.length > 1) {
+              parts.slice(0, 5 - i).forEach((p, k) => { bs[i + k].value = p.slice(0, i + k === 4 ? 5 : 3); if (id === "in-conn" && i + k < 4) connTouched[i + k] = true; });
+              bs[Math.min(4, i + parts.length)].focus();
+            } else {
+              b.value = (parts[0] || "").slice(0, max);
+              if (id === "in-conn" && i < 4) connTouched[i] = b.value !== "";
+              if (i < 4 && (b.value.length === max || (jump && b.value))) bs[i + 1].focus();
+            }
+            update();
+          });
+          b.addEventListener("keydown", (e) => { if (e.key === "Backspace" && !b.value && i > 0) { e.preventDefault(); bs[i - 1].focus(); } });
+          b.addEventListener("blur", () => setTimeout(update, 0));
+        });
+      }
       const show = (id, text, wait) => {
         const el = $(id);
         el.textContent = text || wait;
         el.classList.toggle("wait", !text);
         document.querySelector('[data-from="' + id + '"]').disabled = !text;
       };
-      const mark = (el, ok, v) => { el.classList.toggle("ok", ok); el.classList.toggle("bad", !!v && !ok); };
-      function update(e) {
-        const typing = e && e.type === "input" ? e.target : null;
-        const pair = clean($("in-pair").value), code = $("in-code").value.replace(/\D/g, ""), raw = clean($("in-conn").value).replace(/^:/, "");
-        const okPair = valid(pair), okCode = code.length === 6, onlyPort = /^\d+$/.test(raw);
-        const ip = okPair ? pair.split(":")[0] : "", conn = onlyPort ? (ip ? ip + ":" + raw : "") : raw;
-        const same = valid(conn) && conn === pair, okConn = valid(conn) && !same;
-        $("conn-ip").textContent = raw && !onlyPort ? "" : (ip || "192.168.0.5") + ":";
-        $("old-port").hidden = !okPair; $("old-port").querySelector("s").textContent = okPair ? pair.split(":")[1] : "";
-        mark($("in-pair"), okPair, typing === $("in-pair") ? "" : pair);
-        mark($("in-code"), okCode, typing === $("in-code") ? "" : code);
-        mark($("in-conn"), okConn, same || typing !== $("in-conn") ? raw : "");
-        $("msg-pair").textContent = typing !== $("in-pair") && pair && !okPair ? "① " + hint(pair) : typing !== $("in-code") && code && !okCode ? "② 코드는 숫자 6자리예요." : "";
-        $("msg-conn").textContent = same ? "앗, 8단계 숫자와 똑같아요! 작은 창을 닫고 그 뒤 화면의 새 숫자를 적어 주세요." : raw && onlyPort && !ip ? "8단계 ①번 칸을 먼저 채워 주세요. 앞 숫자를 거기서 가져와요." : typing !== $("in-conn") && raw && !okConn ? (onlyPort ? "숫자를 다시 봐 주세요. 보통 5자리예요." : hint(raw)) : "";
+      const mark = (id, ok, bad) => { $(id).classList.toggle("ok", ok); $(id).classList.toggle("bad", bad && !ok); };
+      function update() {
+        const typing = (id) => $(id).contains(document.activeElement);
+        const pb = boxes("in-pair"), cb = boxes("in-conn");
+        pb.slice(0, 4).forEach((b, i) => { if (!connTouched[i]) cb[i].value = b.value; });
+        const pair = read("in-pair"), conn = read("in-conn"), code = $("in-code").value.replace(/\D/g, "");
+        const okPair = valid(pair), okCode = code.length === 6, same = valid(conn) && conn === pair, okConn = valid(conn) && !same;
+        const badPair = !okPair && !empty("in-pair") && !typing("in-pair"), badConn = same || (!okConn && !!cb[4].value && !typing("in-conn"));
+        const badCode = !okCode && !!code && !typing("in-code");
+        mark("in-pair", okPair, badPair); mark("in-code", okCode, badCode); mark("in-conn", okConn, badConn);
+        $("old-port").hidden = !okPair; $("old-port").querySelector("s").textContent = okPair ? pb[4].value : "";
+        const why = (id) => (full(id) ? "숫자를 다시 봐 주세요. 앞 네 칸은 255까지예요." : "빈 칸이 있어요. 폰 숫자를 보고 다 채워 주세요.");
+        $("msg-pair").textContent = badPair ? "① " + why("in-pair") : badCode ? "② 코드는 숫자 6자리예요." : "";
+        $("msg-conn").textContent = same ? "앗, 8단계 숫자와 똑같아요! 작은 창을 닫고 그 뒤 화면의 새 숫자를 적어 주세요." : badConn ? why("in-conn") : "";
         show("cmd-pair", okPair && okCode ? "adb pair " + pair + " " + code : "", "두 칸을 채우면 여기에 나와요");
         show("cmd-conn", okConn ? "adb connect " + conn : "", "칸을 채우면 여기에 나와요");
         show("cmd-install", okConn ? "adb -s " + conn + ' install -r "$HOME\\Downloads\\Geumanbwa.apk"' : "", "9단계 칸을 채우면 여기에 나와요");
       }
-      ["in-pair", "in-code", "in-conn"].forEach((id) => { $(id).addEventListener("input", update); $(id).addEventListener("change", update); });
+      wire("in-pair"); wire("in-conn"); $("in-code").addEventListener("input", update); $("in-code").addEventListener("blur", () => setTimeout(update, 0));
       update();
     })();
     document.addEventListener("click", function (e) {
