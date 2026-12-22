@@ -226,6 +226,16 @@
     .cmd { display: flex; gap: 8px; align-items: stretch; margin: 4px 0 12px; }
     .cmd code { flex: 1; min-width: 0; background: #0c1a33; padding: 11px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; }
     .faq details p a { color: #4da3ff; font-weight: 600; }
+    .ask { margin-top: 14px; width: 100%; min-height: 48px; border: 1.5px solid #48484a; border-radius: 14px; background: none; color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; } .ask:hover { border-color: var(--green); } .ask.big { margin: 0 0 16px; background: var(--green); border: 0; color: #000; font-size: 17px; min-height: 56px; }
+    #chat-open { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40; border: 0; border-radius: 28px; min-height: 52px; padding: 0 20px; background: var(--green); color: #000; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+    #chat { position: fixed; right: 16px; bottom: 16px; z-index: 50; width: min(400px, calc(100vw - 32px)); height: min(620px, calc(100dvh - 32px)); display: flex; flex-direction: column; background: #161618; border: 1px solid #3a3a3c; border-radius: 22px; overflow: hidden; box-shadow: 0 16px 60px rgba(0,0,0,.7); } #chat[hidden], #chat-open[hidden] { display: none; }
+    .ch-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 8px 14px 18px; border-bottom: 1px solid #2c2c2e; } .ch-top b { font-size: 17px; } .ch-top button { border: 0; background: none; color: #fff; font-size: 22px; width: 44px; height: 44px; cursor: pointer; }
+    #chat-log { flex: 1; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+    .msgb { max-width: 90%; border-radius: 18px; padding: 11px 14px; font-size: 15px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; word-break: keep-all; } .msgb.bot { background: #2c2c2e; align-self: flex-start; } .msgb.me { background: var(--green); color: #000; align-self: flex-end; font-weight: 600; }
+    .msgb.bot.rich { white-space: normal; } .msgb p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; } .msgb p:last-child { margin: 0; } .msgb a { color: #4da3ff; font-weight: 700; } .msgb .cmd { margin: 6px 0; } .msgb small { display: block; color: #a1a1a6; font-size: 12.5px; margin-top: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips button { border: 1.5px solid #48484a; background: none; color: #fff; border-radius: 20px; padding: 9px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; } .chips button:hover { border-color: var(--green); }
+    .ch-in { display: flex; gap: 8px; padding: 10px 12px 6px; border-top: 1px solid #2c2c2e; } .ch-in textarea { flex: 1; min-width: 0; resize: none; height: 48px; background: #000; color: #fff; border: 1.5px solid #48484a; border-radius: 14px; padding: 11px 12px; font: inherit; font-size: 16px; line-height: 1.4; } .ch-in textarea:focus { outline: none; border-color: var(--green); } .ch-in button { border: 0; border-radius: 14px; background: var(--green); color: #000; font: inherit; font-weight: 800; padding: 0 16px; cursor: pointer; } .ch-in button:disabled { background: #48484a; color: #a1a1a6; }
+    .ch-note { color: #a1a1a6; font-size: 12px; line-height: 1.45; padding: 0 14px 12px; }
     .grp { font-size: 16px; margin: 22px 0 8px; }
     .cmd.long code { max-height: 108px; overflow: auto; }
     .copy { border: 0; border-radius: 10px; background: var(--blue); color: #fff; font: inherit; font-weight: 700; font-size: 14px; padding: 0 16px; min-height: 44px; cursor: pointer; flex-shrink: 0; }
@@ -470,6 +480,7 @@
         <div class="cmd long"><code>curl.exe -L -o &quot;$HOME\pt.zip&quot; https://dl.google.com/android/repository/platform-tools-latest-windows.zip; Expand-Archive &quot;$HOME\pt.zip&quot; &quot;$HOME&quot; -Force; [Environment]::SetEnvironmentVariable(&quot;Path&quot;, [Environment]::GetEnvironmentVariable(&quot;Path&quot;,&quot;User&quot;) + &quot;;$HOME\platform-tools&quot;, &quot;User&quot;); $env:Path += &quot;;$HOME\platform-tools&quot;; adb version</code><button type="button" class="copy" data-copy="curl.exe -L -o &quot;$HOME\pt.zip&quot; https://dl.google.com/android/repository/platform-tools-latest-windows.zip; Expand-Archive &quot;$HOME\pt.zip&quot; &quot;$HOME&quot; -Force; [Environment]::SetEnvironmentVariable(&quot;Path&quot;, [Environment]::GetEnvironmentVariable(&quot;Path&quot;,&quot;User&quot;) + &quot;;$HOME\platform-tools&quot;, &quot;User&quot;); $env:Path += &quot;;$HOME\platform-tools&quot;; adb version">복사</button></div>
         <p>길어 보여도 괜찮아요. <strong>구글에서 받기 → 풀기 → 컴퓨터에 위치 알려 주기</strong>를 한 번에 하는 거예요.</p>
         <strong>Android Debug Bridge version</strong>이 보이면 성공! 창은 그대로 두고 다음으로 가요.
+        <button type="button" class="ask" data-ask="7">💬 여기서 막혔어요</button>
       </div>
       <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="도구를 깔고 Android Debug Bridge version이 나온 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="12" y="14" width="296" height="182" rx="10" fill="#0c1a33"/><rect x="12" y="14" width="296" height="28" rx="10" fill="#2b2b2e"/><text x="24" y="33" fill="#f5f5f7" font-size="12" font-weight="700">Windows PowerShell</text><text x="24" y="66" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">PS&gt; curl.exe -L -o ...</text><text x="24" y="88" fill="#a1a1a6" font-size="12" font-family="Consolas,Menlo,monospace">100 7996k  100 7996k</text><rect x="20" y="100" width="280" height="30" rx="8" fill="#17301e" stroke="#34c759" stroke-width="2.5"/><text x="28" y="120" fill="#34c759" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace">Android Debug Bridge version</text><text x="160" y="166" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="middle">👆 이 글자가 보이면 성공!</text></svg></div>
     </div>
@@ -499,6 +510,7 @@
           <div class="cmd"><code id="cmd-pair" class="wait">두 칸을 채우면 여기에 나와요</code><button type="button" class="copy" data-from="cmd-pair" disabled>복사</button></div></div>
         <strong>Successfully paired</strong>가 나오면 성공! 폰의 작은 창은 저절로 닫혀요.
         <div class="tip">💡 “실패(failed)”가 나오면 시간이 지나 숫자가 바뀐 거예요. 폰에서 창을 다시 열고 <strong>새 숫자</strong>를 적으면 돼요.</div>
+        <button type="button" class="ask" data-ask="8">💬 여기서 막혔어요</button>
       </div>
       <div class="step-visual"><svg class="pic" viewBox="0 0 320 270" role="img" aria-label="페어링 코드 창에서 여섯 자리 코드와 첫 번째 주소를 보는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="268" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="30" fill="#a1a1a6" font-size="13" font-weight="400" text-anchor="start">무선 디버깅</text><rect x="14" y="42" width="292" height="190" rx="20" fill="#2c2c2e" stroke="#ff9f0a" stroke-width="2.5"/><text x="32" y="72" fill="#f5f5f7" font-size="17" font-weight="700" text-anchor="start">기기와 페어링</text><text x="32" y="100" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="start">Wi-Fi 페어링 코드</text><text x="32" y="128" fill="#f5f5f7" font-size="25" font-weight="700" text-anchor="start">482913</text><rect x="150" y="106" width="142" height="26" rx="13" fill="#ff9f0a"/><text x="221" y="124" fill="#000" font-size="13" font-weight="700" text-anchor="middle">② 코드 6자리</text><text x="32" y="160" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="start">IP 주소 및 포트</text><text x="32" y="186" fill="#f5f5f7" font-size="19" font-weight="700" text-anchor="start">192.168.0.5:37123</text><rect x="32" y="197" width="176" height="26" rx="13" fill="#ff9f0a"/><text x="120" y="215" fill="#000" font-size="13" font-weight="700" text-anchor="middle">① 주소 (끝까지 다!)</text><text x="160" y="256" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="middle">숫자는 폰마다 달라요. 내 폰 숫자를 쓰세요</text></svg></div>
     </div>
@@ -518,6 +530,7 @@
           <div class="cmd"><code id="cmd-conn" class="wait">칸을 채우면 여기에 나와요</code><button type="button" class="copy" data-from="cmd-conn" disabled>복사</button></div></div>
         <strong>connected to …</strong>가 나오면 성공!
 
+        <button type="button" class="ask" data-ask="9">💬 여기서 막혔어요</button>
       </div>
       <div class="step-visual"><svg class="pic" viewBox="0 0 320 270" role="img" aria-label="무선 디버깅 화면의 주소에서 쌍점 뒤 숫자만 보는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="268" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="32" fill="#f5f5f7" font-size="15" font-weight="700">‹  무선 디버깅</text><rect x="16" y="46" width="288" height="40" rx="13" fill="#1c1c1e"/><text x="30" y="71" fill="#f5f5f7" font-size="14">사용 중</text><rect x="246" y="53" width="46" height="26" rx="13" fill="#34c759"/><circle cx="279" cy="66" r="10" fill="#fff"/><rect x="16" y="98" width="288" height="112" rx="13" fill="#1c1c1e" stroke="#34c759" stroke-width="2.5"/><text x="30" y="124" fill="#a1a1a6" font-size="13">IP 주소 및 포트</text><text x="30" y="158" fill="#7c7c80" font-size="18" font-weight="700">192.168.0.5:</text><rect x="152" y="132" width="100" height="38" rx="9" fill="#34c759"/><text x="202" y="159" fill="#000" font-size="24" font-weight="800" text-anchor="middle">41877</text><text x="30" y="196" fill="#7c7c80" font-size="12.5">앞은 똑같아요</text><text x="202" y="196" fill="#34c759" font-size="14.5" font-weight="700" text-anchor="middle">👆 여기만 보세요!</text><text x="160" y="240" fill="#a1a1a6" font-size="12.5" text-anchor="middle">작은 창이 아니라 이 화면의 숫자예요</text></svg></div>
     </div>
@@ -528,6 +541,7 @@
         <div class="cmd"><code id="cmd-install" class="wait">9단계 칸을 채우면 여기에 나와요</code><button type="button" class="copy" data-from="cmd-install" disabled>복사</button></div>
         <strong>Success</strong>가 보이면 설치 끝! 🎉
 
+        <button type="button" class="ask" data-ask="10">💬 여기서 막혔어요</button>
       </div>
       <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="설치에 성공해 Success가 나온 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="12" y="14" width="296" height="182" rx="10" fill="#0c1a33"/><rect x="12" y="14" width="296" height="28" rx="10" fill="#2b2b2e"/><text x="24" y="33" fill="#f5f5f7" font-size="12" font-weight="700" text-anchor="start">Windows PowerShell</text><text x="290" y="33" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="end">✕</text><text x="24" y="64" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">PS&gt; adb -s ... install -r</text><text x="24" y="85" fill="#a1a1a6" font-size="12" font-family="Consolas,Menlo,monospace">Performing Streamed Install</text><text x="24" y="106" fill="#34c759" font-size="12" font-family="Consolas,Menlo,monospace">Success</text><text x="290" y="128" fill="#f5f5f7" font-size="28" font-weight="400" text-anchor="end">🎉</text><text x="24" y="166" fill="#ff9f0a" font-size="14" font-weight="700" text-anchor="start">👆 이 글자가 나오면 성공!</text></svg></div>
     </div>
@@ -545,6 +559,7 @@
         <p><strong>설치된 앱 → 그만봐 ✋ 숏폼 차단</strong>을 누르고 스위치를 켠 뒤 <strong>허용</strong>을 눌러요.</p>
         <p>앱으로 돌아와서 <strong>다 됐어요!</strong>가 보이면 성공이에요.</p>
         <div class="tip">💡 스위치가 안 눌리면 앱으로 돌아오세요. <strong>스위치가 안 눌리나요?</strong>를 누르고 오른쪽 위 <strong>⋮ → 제한된 설정 허용</strong>을 누르면 돼요.</div>
+        <button type="button" class="ask" data-ask="11">💬 여기서 막혔어요</button>
       </div>
       <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="접근성에서 그만봐를 켜는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><text x="20" y="36" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">‹  설치된 앱</text><rect x="16" y="58" width="288" height="66" rx="14" fill="#17301e" stroke="#34c759" stroke-width="2.5"/><text x="30" y="86" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="start">그만봐 ✋ 숏폼 차단</text><text x="30" y="108" fill="#34c759" font-size="13" font-weight="700" text-anchor="start">사용 중</text><rect x="244" y="78" width="46" height="26" rx="13" fill="#34c759"/><circle cx="277" cy="91" r="10" fill="#fff"/><circle cx="262" cy="91" r="19" fill="none" stroke="#ff9f0a" stroke-width="3"/><text x="268" y="127" font-size="26">👆</text><rect x="36" y="160" width="248" height="32" rx="16" fill="#2c2c2e"/><text x="160" y="181" fill="#f5f5f7" font-size="12.5" font-weight="400" text-anchor="middle">✋ 그만봐! YouTube 쇼츠 차단됨</text></svg></div>
     </div>
@@ -573,6 +588,7 @@
     </div>
     <div class="faq" style="margin-top:32px;">
       <h2 class="section-title" style="margin-bottom:16px;">🆘 막혔을 때</h2>
+      <button type="button" class="ask big" data-ask="0">💬 무엇이 안 되는지 말해 보세요</button>
       <p class="note" style="margin-bottom:14px;">빨간 글씨가 나와도 컴퓨터나 폰이 고장 난 게 아니에요. 화면에 나온 글자를 아래에서 찾아 보세요.</p>
       <h3 class="grp">🖥️ 컴퓨터에서 막혔어요</h3>
       <details><summary>“adb 용어가 … 인식되지 않습니다”</summary><p>컴퓨터가 도구를 못 찾는 거예요. <a href="#step7">7단계 명령</a>을 지금 창에 다시 붙여 넣으면 돼요.</p></details>
@@ -586,6 +602,8 @@
       <h3 class="grp">📱 폰에서 이상해요</h3>
       <details><summary>앱을 열면 바로 꺼져요</summary><p>예전 버전에 있던 오류예요. 이 페이지에서 앱을 새로 받아 설치하면 고쳐져요. <strong>아래 업데이트 방법</strong>대로 하세요.</p></details>
       <details><summary>인스타 피드나 검색이 안 눌리고 자꾸 뒤로 가요</summary><p>예전 버전(3.7)에서 있던 오류예요. 새 버전으로 업데이트해 주세요. 그래도 그러면 <a href="https://www.instagram.com/write__jin/" target="_blank">@write__jin</a>으로 어떤 화면인지 알려 주세요.</p><p>급하면 그만봐를 열고 <strong>ON을 눌러 잠깐 끄면</strong> 바로 돌아와요.</p><p>인스타에서 검색만 안 되면 그만봐의 <strong>탐색 탭</strong>이 켜져 있는지 보고 꺼 주세요.</p></details>
+      <details><summary>쇼츠나 릴스가 안 막혀요</summary><p>① 그만봐를 열어 <strong>보호 켜짐</strong>인지 보세요. 꺼져 있으면 안내대로 접근성을 켜 주세요.</p><p>② <strong>5분·15분 쉬기</strong> 중이거나, <strong>시간표</strong>에서 정한 시간이 아니면 막지 않아요.</p><p>③ 자꾸 저절로 꺼지면 13단계 <strong>배터리 제한 없음</strong>으로 바꿔 주세요.</p><p>④ 다 맞는데 안 막히면 <a href="#update">새 버전으로 업데이트</a>해 주세요.</p></details>
+      <details><summary>접근성 스위치가 회색이고 안 눌려요</summary><p>앱으로 돌아와 <strong>스위치가 안 눌리나요?</strong>를 누르고, 오른쪽 위 <strong>⋮ → 제한된 설정 허용</strong>을 누른 뒤 다시 켜 주세요.</p></details>
       <details><summary>틱톡이 아예 안 열려요</summary><p>틱톡은 처음부터 앱 전체를 막아요. 쓰고 싶으면 <strong>보호 탭 → TikTok 앱 전체</strong>를 꺼 주세요.</p></details>
       <details><summary>은행 앱이 경고를 띄우거나 안 열려요</summary><p>은행 앱이 사기를 막으려고 접근성 앱이 켜져 있는지 확인하는 거예요. 설정 → 접근성 → 설치된 앱에서 그만봐를 잠깐 끄고, 은행 일을 본 뒤 다시 켜 주세요.</p></details>
       <h3 class="grp" id="update">🔄 새 버전으로 업데이트하고 싶어요</h3>
@@ -618,6 +636,14 @@
       </p>
       <p style="font-size:12.5px;opacity:.8;">그만봐 · 모든 판별은 내 스마트폰 안에서만 처리됩니다.</p>
     </div>
+  </div>
+
+  <button type="button" id="chat-open">💬 막혔나요?</button>
+  <div id="chat" role="dialog" aria-label="그만봐 도움 채팅" hidden>
+    <div class="ch-top"><b>✋ 그만봐 도우미</b><button type="button" id="chat-close" aria-label="닫기">✕</button></div>
+    <div id="chat-log" aria-live="polite"></div>
+    <form class="ch-in" id="chat-form"><textarea id="chat-text" maxlength="300" placeholder="예) no devices라고 나와요" aria-label="무엇이 안 되나요?"></textarea><button type="submit">보내기</button></form>
+    <p class="ch-note">적은 글은 AI에게 전달돼요. 답이 틀릴 수도 있고, 비밀번호 같은 개인정보는 적지 마세요.</p>
   </div>
 
   <script>
@@ -748,6 +774,73 @@
       }
     })();
   
+      // 도움 채팅: 자주 나오는 오류는 이 페이지의 해결법으로 바로 답하고, 나머지만 AI에게 묻는다
+    (function () {
+      const API = "https://geumanbwa-help.nsj9411.workers.dev";
+      const $ = (id) => document.getElementById(id), log = $("chat-log"), input = $("chat-text"), send = document.querySelector("#chat-form button");
+      // [알아보는 말, '막혔을 때'의 제목에 들어 있는 글자]
+      const RULES = [
+        [/protocol\s*fault|couldn.?t read status/i, "protocol fault"],
+        [/no devices|디바이스.*(없|못)|기기.*(없다|못 ?찾)|emulators? found/i, "no devices"],
+        [/more than one/i, "more than one device"],
+        [/cannot connect|failed to connect|연결.*(안 ?돼|안 ?되|실패|거부)|connect.*(안 ?돼|안 ?되|실패)/i, "cannot connect"],
+        [/adb.*(용어|인식|찾을 수)|cmdlet|commandnotfound/i, "adb 용어가"],
+        [/incompatible|INSTALL_FAILED_UPDATE/i, "INSTALL_FAILED_UPDATE_INCOMPATIBLE"],
+        [/no such file|failed to stat|파일.*(없다|찾을 수 없)/i, "No such file"],
+        [/\bfailed\b|페어링.*(안 ?돼|안 ?되|실패)|코드.*(안 ?맞|틀)/i, "“failed”"],
+        [/(회색|안 ?눌).*(스위치|접근성)|(스위치|접근성).*(회색|안 ?눌|안 ?켜)|제한된 설정/, "스위치가 회색"],
+        [/은행|뱅크|증권|금융 ?앱/, "은행 앱"],
+        [/틱톡|tiktok/i, "틱톡"],
+        [/(바로|자꾸|저절로|열면|켜면|실행).*꺼(져|지|짐)|튕겨|튕김|종료돼/, "바로 꺼져요"],
+        [/(인스타|피드|검색|디엠|DM).*(안 ?눌|뒤로|안 ?돼|안 ?되|안 ?열)/i, "인스타 피드나"],
+        [/안 ?막(혀|힘|아|히)|차단.*(안 ?돼|안 ?되)|(쇼츠|릴스).*(그냥|계속|그대로) ?(나와|나오|보여)/, "안 막혀요"],
+        [/업데이트|새 ?버전|최신 ?버전/, "덮어쓰는 방법"]
+      ];
+      const CHIPS = { 0: ["빨간 글씨가 나와요", "연결이 안 돼요", "앱이 바로 꺼져요", "쇼츠가 안 막혀요"], 7: ["adb 용어가 인식되지 않는대요", "붙여넣기가 안 돼요"], 8: ["failed라고 나와요", "protocol fault라고 나와요", "작은 창이 닫혔어요"], 9: ["연결이 안 돼요", "숫자가 어디 있는지 모르겠어요"], 10: ["no devices라고 나와요", "INCOMPATIBLE이라고 나와요"], 11: ["접근성 스위치가 회색이에요", "설치된 앱이 안 보여요"] };
+      const history = []; let step = 0, busy = false;
+      const add = (cls, node) => { const d = document.createElement("div"); d.className = cls; if (typeof node === "string") d.textContent = node; else d.append(...node); log.append(d); d.scrollIntoView({ block: cls.includes("rich") ? "start" : "end" }); return d; };
+      const chips = (list, on) => { const d = add("chips", []); list.forEach((t) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => { d.remove(); (on || ask)(t); }; d.append(b); }); d.scrollIntoView({ block: "end" }); };
+      const greet = () => { add("msgb bot", (step ? step + "단계에서 막히셨군요. " : "어디에서 막히셨나요? ") + "화면에 나온 글자를 그대로 적어 주시면 해결 방법을 알려 드려요."); chips(CHIPS[step] || CHIPS[0]); };
+      function open(n) {
+        const first = $("chat").hidden; $("chat").hidden = false; $("chat-open").hidden = true;
+        if (!log.children.length || n !== step) { step = n; greet(); }
+        if (first && matchMedia("(hover: hover)").matches) input.focus();
+      }
+      const close = () => { $("chat").hidden = true; $("chat-open").hidden = false; $("chat-open").focus(); };
+      const known = (q) => { const hit = RULES.find((x) => x[0].test(q)); return hit && Array.from(document.querySelectorAll(".faq details")).find((d) => d.querySelector("summary").textContent.includes(hit[1])); };
+      function answerKnown(d) {
+        const nodes = Array.from(d.children).filter((n) => n.tagName !== "SUMMARY").map((n) => n.cloneNode(true));
+        history.push({ role: "assistant", content: nodes.map((n) => n.textContent).join(" ").slice(0, 400) });
+        add("msgb bot rich", nodes);
+        chips(["해결됐어요!", "아직 안 돼요"], (t) => { add("msgb me", t); if (t[0] === "해") add("msgb bot", "다행이에요! 다음 단계로 이어서 해 보세요. 💪"); else { history.push({ role: "user", content: "알려 준 방법대로 했는데 아직 안 돼요. 다른 방법이 있나요?" }); askAI(); } });
+      }
+      // 주소와 페어링 코드는 AI에게 보내지 않는다
+      const mask = (t) => t.replace(/\d{1,3}(\.\d{1,3}){3}(:\d+)?/g, "[주소]").replace(/\d{5,}/g, "[숫자]");
+      async function askAI() {
+        busy = true; send.disabled = true; const wait = add("msgb bot", "답을 찾고 있어요…"); let msg;
+        try {
+          const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
+          const res = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: history.slice(-5) }), signal: ctl.signal });
+          clearTimeout(timer); const data = await res.json();
+          if (data.answer) { msg = data.answer; history.push({ role: "assistant", content: msg }); }
+          else msg = data.error === "slow" ? "질문이 너무 빨라요. 1분 뒤에 다시 물어봐 주세요." : data.error === "limit" ? "오늘 AI가 답할 수 있는 횟수를 다 썼어요. 아래 ‘막혔을 때’를 보시거나 인스타그램 @write__jin으로 물어봐 주세요." : "";
+        } catch (e) { msg = ""; }
+        wait.textContent = msg || "지금은 AI가 답하지 못했어요. ‘막혔을 때’에서 화면에 나온 글자를 찾아보시거나, 인스타그램 @write__jin으로 화면을 보내 주세요.";
+        busy = false; send.disabled = false; wait.scrollIntoView({ block: "nearest" });
+      }
+      function ask(q) {
+        q = q.trim().slice(0, 300); if (!q || busy) return;
+        add("msgb me", q); const d = known(q);
+        history.push({ role: "user", content: (step ? "[" + step + "단계에서 막힘] " : "") + mask(q) });
+        if (d) answerKnown(d); else askAI();
+      }
+      document.querySelectorAll("[data-ask]").forEach((b) => b.addEventListener("click", () => open(+b.dataset.ask)));
+      $("chat-open").addEventListener("click", () => open(step)); $("chat-close").addEventListener("click", close);
+      $("chat").addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+      $("chat-log").addEventListener("click", (e) => { if (e.target.closest('a[href^="#"]')) close(); });
+      $("chat-form").addEventListener("submit", (e) => { e.preventDefault(); if (busy) return; const q = input.value; input.value = ""; ask(q); });
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("chat-form").requestSubmit(); } });
+    })();
   </script>
 </body>
 </html>
