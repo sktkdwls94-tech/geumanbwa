@@ -222,7 +222,9 @@
     .part h3 { font-size: 20px; line-height: 1.35; } .part p { color: var(--sub); font-size: 14px; }
     .cmd { display: flex; gap: 8px; align-items: stretch; margin: 4px 0 12px; }
     .cmd code { flex: 1; min-width: 0; background: #0c1a33; padding: 11px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; }
-    .alt { margin-top: 14px; border: 2px solid var(--blue); border-radius: 14px; padding: 14px 16px; } .alt summary { cursor: pointer; font-weight: 700; line-height: 1.5; } .alt p { margin-top: 10px; } .alt .cmd { margin-top: 10px; }
+    .faq details p a { color: #4da3ff; font-weight: 600; }
+    .grp { font-size: 16px; margin: 22px 0 8px; }
+    .cmd.long code { max-height: 108px; overflow: auto; }
     .copy { border: 0; border-radius: 10px; background: var(--blue); color: #fff; font: inherit; font-weight: 700; font-size: 14px; padding: 0 16px; min-height: 44px; cursor: pointer; flex-shrink: 0; }
     .btn-small { font-size: 15.5px; padding: 13px 20px; margin: 4px 0 6px; }
     #install { scroll-margin-top: 16px; }
@@ -448,7 +450,7 @@
         <div class="what"><b>😌 PowerShell이 뭔가요? 무서운 거 아니에요</b>
           <p>윈도우에 <strong>원래 들어 있는</strong> 마이크로소프트 프로그램이에요. 마우스로 누르는 대신 <strong>글자로 컴퓨터에 부탁하는 창</strong>이라고 생각하면 됩니다.</p>
           <p>영화 속 해킹 화면처럼 생겼지만, 창을 연다고 무슨 일이 생기지는 않아요. 우리가 부탁할 건 딱 네 가지예요.</p>
-          <ol><li><strong>winget install …</strong> “구글 공식 도구를 깔아 줘”</li><li><strong>adb pair …</strong> “내 폰에 이 컴퓨터를 등록해 줘”</li><li><strong>adb connect …</strong> “내 폰에 연결해 줘”</li><li><strong>adb … install …</strong> “내 폰에 그만봐를 깔아 줘”</li></ol>
+          <ol><li><strong>curl.exe …</strong> “구글 공식 도구를 깔아 줘”</li><li><strong>adb pair …</strong> “내 폰에 이 컴퓨터를 등록해 줘”</li><li><strong>adb connect …</strong> “내 폰에 연결해 줘”</li><li><strong>adb … install …</strong> “내 폰에 그만봐를 깔아 줘”</li></ol>
           <p class="care">⚠️ 대신 이 창에는 뜻을 모르는 글자를 붙여 넣지 마세요. 모르는 사람이 보내 준 명령은 특히 안 돼요.</p>
         </div>
         <p>키보드 왼쪽 아래 <strong>⊞ 윈도우 키</strong>를 한 번 눌러요.</p>
@@ -458,23 +460,15 @@
       </div>
       <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="시작 메뉴에서 PowerShell을 검색해 여는 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="24" y="20" width="272" height="34" rx="17" fill="#2c2c2e" stroke="#0a84ff" stroke-width="2.5"/><text x="42" y="42" fill="#f5f5f7" font-size="14" font-weight="400" text-anchor="start">🔍 powershell</text><rect x="24" y="68" width="272" height="56" rx="10" fill="#17233b" stroke="#ff9f0a" stroke-width="2.5"/><rect x="38" y="80" width="32" height="32" rx="6" fill="#1f4fa8"/><text x="54" y="101" fill="#f5f5f7" font-size="15" font-weight="700" text-anchor="middle">&gt;_</text><text x="84" y="102" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="start">Windows PowerShell</text><circle cx="262" cy="98" r="19" fill="none" stroke="#ff9f0a" stroke-width="3"/><text x="268" y="134" font-size="26">👆</text><rect x="24" y="160" width="272" height="30" rx="8" fill="#1c1c1e"/><text x="160" y="180" fill="#a1a1a6" font-size="12.5" font-weight="400" text-anchor="middle">⊞ 윈도우 키를 누르면 나와요</text></svg></div>
     </div>
-    <div class="step-card">
+    <div class="step-card" id="step7">
       <div class="step-body">
         <div class="step-head"><span class="num">7</span><h3>구글 공식 도구 깔기</h3></div>
         <p>아래 <strong>복사</strong>를 누르고, 파란 창을 <strong>마우스 오른쪽 버튼</strong>으로 한 번 클릭하면 붙어요. 그다음 <strong>Enter</strong>를 눌러요.</p>
-        <div class="cmd"><code>winget install -e --id Google.PlatformTools</code><button type="button" class="copy" data-copy="winget install -e --id Google.PlatformTools">복사</button></div>
-        <p>동의하냐고 물으면 <strong>Y</strong>를 치고 Enter. 글자가 멈추면 다 된 거예요.</p>
-        <div class="stop"><b>🛑 잠깐! 반드시 창을 닫으세요</b><p>오른쪽 위 <strong>✕</strong>를 눌러 PowerShell 창을 <strong>완전히 닫았다가 새로 열어야</strong> 해요.</p><p>안 닫고 계속하면 다음 단계에서 <strong>무조건 오류</strong>가 나요.</p></div>
-        <details class="alt" id="alt-install"><summary>아무 말 없이 그냥 끝났거나 빨간 글씨가 나왔나요? 👉 여기를 누르세요</summary>
-          <p>괜찮아요. 컴퓨터에 따라 그럴 수 있어요. 구글 공식 파일을 <strong>바로 받는 방법</strong>으로 하면 돼요. 아래를 복사해 붙여 넣고 Enter!</p>
-          <div class="cmd"><code>curl.exe -L -o &quot;$HOME\pt.zip&quot; https://dl.google.com/android/repository/platform-tools-latest-windows.zip; Expand-Archive &quot;$HOME\pt.zip&quot; &quot;$HOME&quot; -Force; $env:Path += &quot;;$HOME\platform-tools&quot;; adb version</code><button type="button" class="copy" data-copy="curl.exe -L -o &quot;$HOME\pt.zip&quot; https://dl.google.com/android/repository/platform-tools-latest-windows.zip; Expand-Archive &quot;$HOME\pt.zip&quot; &quot;$HOME&quot; -Force; $env:Path += &quot;;$HOME\platform-tools&quot;; adb version">복사</button></div>
-          <p><strong>Android Debug Bridge version</strong>이 나오면 성공이에요.</p>
-          <p>⚠️ 이 방법을 썼다면 <strong>창을 닫지 마세요.</strong> 끝까지 같은 창에서 해요. 실수로 닫았다면 새 창에 이것만 넣으면 돼요.</p>
-          <div class="cmd"><code>$env:Path += &quot;;$HOME\platform-tools&quot;</code><button type="button" class="copy" data-copy="$env:Path += &quot;;$HOME\platform-tools&quot;">복사</button></div>
-        </details>
-
+        <div class="cmd long"><code>curl.exe -L -o &quot;$HOME\pt.zip&quot; https://dl.google.com/android/repository/platform-tools-latest-windows.zip; Expand-Archive &quot;$HOME\pt.zip&quot; &quot;$HOME&quot; -Force; [Environment]::SetEnvironmentVariable(&quot;Path&quot;, [Environment]::GetEnvironmentVariable(&quot;Path&quot;,&quot;User&quot;) + &quot;;$HOME\platform-tools&quot;, &quot;User&quot;); $env:Path += &quot;;$HOME\platform-tools&quot;; adb version</code><button type="button" class="copy" data-copy="curl.exe -L -o &quot;$HOME\pt.zip&quot; https://dl.google.com/android/repository/platform-tools-latest-windows.zip; Expand-Archive &quot;$HOME\pt.zip&quot; &quot;$HOME&quot; -Force; [Environment]::SetEnvironmentVariable(&quot;Path&quot;, [Environment]::GetEnvironmentVariable(&quot;Path&quot;,&quot;User&quot;) + &quot;;$HOME\platform-tools&quot;, &quot;User&quot;); $env:Path += &quot;;$HOME\platform-tools&quot;; adb version">복사</button></div>
+        <p>길어 보여도 괜찮아요. <strong>구글에서 받기 → 풀기 → 컴퓨터에 위치 알려 주기</strong>를 한 번에 하는 거예요.</p>
+        <strong>Android Debug Bridge version</strong>이 보이면 성공! 창은 그대로 두고 다음으로 가요.
       </div>
-      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="PowerShell에 첫 번째 명령을 붙여 넣은 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="12" y="14" width="296" height="182" rx="10" fill="#0c1a33"/><rect x="12" y="14" width="296" height="28" rx="10" fill="#2b2b2e"/><text x="24" y="33" fill="#f5f5f7" font-size="12" font-weight="700" text-anchor="start">Windows PowerShell</text><text x="290" y="33" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="end">✕</text><text x="24" y="64" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">PS&gt; winget install -e --id</text><text x="24" y="85" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">   Google.PlatformTools</text><text x="24" y="106" fill="#a1a1a6" font-size="12" font-family="Consolas,Menlo,monospace">동의하십니까? [Y] 예  [N] 아니요</text><text x="24" y="127" fill="#ff9f0a" font-size="12" font-family="Consolas,Menlo,monospace">Y</text><text x="24" y="148" fill="#34c759" font-size="12" font-family="Consolas,Menlo,monospace">설치 성공</text><circle cx="285" cy="28" r="17" fill="none" stroke="#ff9f0a" stroke-width="3.5"/><rect x="24" y="152" width="272" height="34" rx="10" fill="#ff9f0a"/><text x="160" y="174" fill="#000" font-size="14.5" font-weight="700" text-anchor="middle">다 되면 ✕ 눌러서 창 닫기!</text></svg></div>
+      <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="도구를 깔고 Android Debug Bridge version이 나온 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="12" y="14" width="296" height="182" rx="10" fill="#0c1a33"/><rect x="12" y="14" width="296" height="28" rx="10" fill="#2b2b2e"/><text x="24" y="33" fill="#f5f5f7" font-size="12" font-weight="700">Windows PowerShell</text><text x="24" y="66" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">PS&gt; curl.exe -L -o ...</text><text x="24" y="88" fill="#a1a1a6" font-size="12" font-family="Consolas,Menlo,monospace">100 7996k  100 7996k</text><rect x="20" y="100" width="280" height="30" rx="8" fill="#17301e" stroke="#34c759" stroke-width="2.5"/><text x="28" y="120" fill="#34c759" font-size="13" font-weight="700" font-family="Consolas,Menlo,monospace">Android Debug Bridge version</text><text x="160" y="166" fill="#f5f5f7" font-size="14.5" font-weight="700" text-anchor="middle">👆 이 글자가 보이면 성공!</text></svg></div>
     </div>
     <div class="cheer">
       <strong>💪 절반 넘었어요!</strong>
@@ -493,7 +487,6 @@
     <div class="step-card is-o">
       <div class="step-body">
         <div class="step-head"><span class="num">8</span><h3>🤝 등록하기 <small>작은 창의 숫자</small></h3></div>
-        <div class="stop"><b>🔄 PowerShell 창을 껐다 켰나요?</b><p>7단계에서 쓰던 창이 그대로 있다면 <strong>지금 ✕로 닫고 새로 여세요.</strong></p><p>7단계에서 <strong>바로 받는 방법</strong>을 썼다면 닫지 말고 그대로 쓰세요.</p></div>
         <p>폰에서 <strong>설정 → 개발자 옵션 → 무선 디버깅</strong>이라는 <strong>글자</strong>를 눌러 안으로 들어가요.</p>
         <strong>페어링 코드로 기기 페어링</strong>을 눌러요. 숫자가 적힌 작은 창이 떠요. <strong>이 창은 닫지 말고 그대로 두세요.</strong>
         <p>창에 보이는 숫자를 아래 칸에 그대로 적어요. <strong>점(.)과 쌍점(:)까지 똑같이!</strong></p>
@@ -578,13 +571,23 @@
     </div>
     <div class="faq" style="margin-top:32px;">
       <h2 class="section-title" style="margin-bottom:16px;">🆘 막혔을 때</h2>
-      <details><summary>“adb를 인식할 수 없습니다”라고 나와요</summary><p>① 7단계를 한 뒤 창을 안 닫았다면, PowerShell 창을 ✕로 닫고 새로 열어 보세요.</p><p>② 그래도 나오면 도구가 안 깔린 거예요. <a href="#alt-install">7단계의 바로 받는 방법</a>으로 해 주세요.</p></details>
-      <details><summary>winget이 그냥 꺼지거나 인식할 수 없다고 나와요</summary><p><a href="#alt-install">7단계의 바로 받는 방법</a>으로 하면 돼요. winget이 없어도 깔려요.</p></details>
-      <details><summary>8단계에서 failed라고 나와요</summary><p>페어링 창을 닫았거나 시간이 지나면 숫자가 바뀌어요. 폰에서 <strong>페어링 코드로 기기 페어링</strong>을 다시 누르고, 창을 띄워 둔 채 새 숫자를 적어 주세요.</p></details>
-      <details><summary>9단계에서 연결이 안 돼요 (cannot connect)</summary><p>① 8단계 숫자를 또 쓰지 않았는지 보세요. 작은 창이 닫힌 뒤 <strong>무선 디버깅 첫 화면</strong>의 숫자여야 해요.</p><p>② 폰과 컴퓨터가 같은 와이파이인지 확인해요. 폰의 LTE·5G나 VPN은 잠깐 꺼 주세요.</p><p>③ 컴퓨터에 방화벽 창이 뜨면 <strong>개인 네트워크</strong>에만 허용을 눌러요.</p><p>④ 폰에서 무선 디버깅을 껐다 켜면 숫자가 새로 나와요. 새 숫자로 다시 해 보세요.</p></details>
-      <details><summary>10단계에서 device not found가 나와요</summary><p>연결이 끊긴 거예요. 폰 화면을 켜고 9단계를 한 번 더 한 뒤 설치 명령을 다시 넣어 주세요.</p></details>
+      <p class="note" style="margin-bottom:14px;">빨간 글씨가 나와도 컴퓨터나 폰이 고장 난 게 아니에요. 화면에 나온 글자를 아래에서 찾아 보세요.</p>
+      <h3 class="grp">🖥️ 컴퓨터에서 막혔어요</h3>
+      <details><summary>“adb 용어가 … 인식되지 않습니다”</summary><p>컴퓨터가 도구를 못 찾는 거예요. <a href="#step7">7단계 명령</a>을 지금 창에 다시 붙여 넣으면 돼요.</p></details>
+      <details><summary>“error: protocol fault”가 나와요 (8단계)</summary><p>폰의 작은 창이 닫혔거나 숫자가 바뀌었을 때 나와요. <strong>전에 등록한 적이 있으면 무시하고</strong> 9단계로 가세요. 9단계에서 <strong>connected to</strong>가 나오면 괜찮은 거예요.</p><p>처음 하는 거라면 폰에서 <strong>페어링 코드로 기기 페어링</strong>을 다시 누르고 새 숫자를 적어 주세요.</p></details>
+      <details><summary>“failed”가 나와요 (8단계)</summary><p>시간이 지나면 숫자가 바뀌어요. 폰에서 <strong>페어링 코드로 기기 페어링</strong>을 다시 누르고, 작은 창을 띄워 둔 채 새 숫자를 적어 주세요.</p></details>
+      <details><summary>“cannot connect”가 나와요 (9단계)</summary><p>① 8단계 숫자를 또 쓰지 않았는지 보세요. 작은 창이 닫힌 뒤 보이는 숫자여야 해요.</p><p>② 폰과 컴퓨터가 같은 와이파이인지 확인해요. 폰의 LTE·5G나 VPN은 잠깐 꺼 주세요.</p><p>③ 컴퓨터에 방화벽 창이 뜨면 <strong>개인 네트워크</strong>에만 허용을 눌러요.</p><p>④ 폰에서 무선 디버깅을 껐다 켜면 숫자가 새로 나와요. 새 숫자로 다시 해 보세요.</p></details>
+      <details><summary>“no devices/emulators found”가 나와요 (10단계)</summary><p><strong>등록(8단계)만 하고 연결(9단계)을 안 한 거예요.</strong> 9단계를 한 뒤 설치 명령을 다시 넣어 주세요. 잘되다가 나오면 연결이 끊긴 거니 폰 화면을 켜고 9단계를 한 번 더 하세요.</p></details>
+      <details><summary>“more than one device”가 나와요 (10단계)</summary><p>10단계 칸에 만들어진 명령을 그대로 복사해서 쓰면 돼요. 내 폰을 콕 집어서 설치하는 명령이에요.</p></details>
       <details><summary>파일을 찾을 수 없다고 나와요 (No such file)</summary><p>다운로드 폴더에 <code>Geumanbwa.apk</code>가 있는지, 이름 뒤에 (1)이 붙지 않았는지 확인해 주세요.</p></details>
       <details><summary>INSTALL_FAILED_UPDATE_INCOMPATIBLE이 나와요</summary><p>예전 그만봐가 깔려 있어서 그래요. 폰에서 그만봐를 지우고 10단계를 다시 해 주세요.</p></details>
+      <h3 class="grp">📱 폰에서 이상해요</h3>
+      <details><summary>앱을 열면 바로 꺼져요</summary><p>예전 버전에 있던 오류예요. 이 페이지에서 앱을 새로 받아 설치하면 고쳐져요. <strong>아래 업데이트 방법</strong>대로 하세요.</p></details>
+      <details><summary>인스타 피드나 검색이 안 눌리고 자꾸 뒤로 가요</summary><p>예전 버전(3.7)에서 있던 오류예요. 새 버전으로 업데이트해 주세요. 그래도 그러면 <a href="https://www.instagram.com/write__jin/" target="_blank">@write__jin</a>으로 어떤 화면인지 알려 주세요.</p><p>급하면 그만봐를 열고 <strong>ON을 눌러 잠깐 끄면</strong> 바로 돌아와요.</p><p>인스타에서 검색만 안 되면 그만봐의 <strong>탐색 탭</strong>이 켜져 있는지 보고 꺼 주세요.</p></details>
+      <details><summary>틱톡이 아예 안 열려요</summary><p>틱톡은 처음부터 앱 전체를 막아요. 쓰고 싶으면 <strong>보호 탭 → TikTok 앱 전체</strong>를 꺼 주세요.</p></details>
+      <details><summary>은행 앱이 경고를 띄우거나 안 열려요</summary><p>은행 앱이 사기를 막으려고 접근성 앱이 켜져 있는지 확인하는 거예요. 설정 → 접근성 → 설치된 앱에서 그만봐를 잠깐 끄고, 은행 일을 본 뒤 다시 켜 주세요.</p></details>
+      <h3 class="grp" id="update">🔄 새 버전으로 업데이트하고 싶어요</h3>
+      <details><summary>앱을 지우지 않고 덮어쓰는 방법</summary><p>① 폰에서 <strong>보안 위험 자동 차단</strong>을 잠깐 끄고 <strong>무선 디버깅</strong>을 켜요.</p><p>② 컴퓨터에서 PowerShell을 열고 아래로 새 앱을 받아요.</p><div class="cmd"><code>curl.exe -L -o &quot;$HOME\Downloads\Geumanbwa.apk&quot; https://geumanbwa.pages.dev/Geumanbwa.apk</code><button type="button" class="copy" data-copy="curl.exe -L -o &quot;$HOME\Downloads\Geumanbwa.apk&quot; https://geumanbwa.pages.dev/Geumanbwa.apk">복사</button></div><p>③ 전에 등록한 컴퓨터면 8단계는 건너뛰어도 돼요. 폰의 <strong>IP 주소 및 포트</strong>를 보고 <code>adb connect 주소</code>를 넣어요.</p><p>④ <strong>connected to</strong>가 나오면 설치해요.</p><div class="cmd"><code>adb install -r &quot;$HOME\Downloads\Geumanbwa.apk&quot;</code><button type="button" class="copy" data-copy="adb install -r &quot;$HOME\Downloads\Geumanbwa.apk&quot;">복사</button></div><p>⑤ <strong>Success</strong>가 나오면 무선 디버깅은 끄고, 보안 위험 자동 차단은 다시 켜 주세요.</p></details>
     </div>
 
     <div class="faq">
@@ -717,7 +720,6 @@
       }
     })();
   
-    document.addEventListener("click", function (e) { if (e.target.closest('a[href="#alt-install"]')) document.getElementById("alt-install").open = true; });
   </script>
 </body>
 </html>
