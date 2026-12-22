@@ -220,6 +220,7 @@
     .part h3 { font-size: 20px; line-height: 1.35; } .part p { color: var(--sub); font-size: 14px; }
     .cmd { display: flex; gap: 8px; align-items: stretch; margin: 4px 0 12px; }
     .cmd code { flex: 1; min-width: 0; background: #0c1a33; padding: 11px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; }
+    .alt { margin-top: 14px; border: 2px solid var(--blue); border-radius: 14px; padding: 14px 16px; } .alt summary { cursor: pointer; font-weight: 700; line-height: 1.5; } .alt p { margin-top: 10px; } .alt .cmd { margin-top: 10px; }
     .copy { border: 0; border-radius: 10px; background: var(--blue); color: #fff; font: inherit; font-weight: 700; font-size: 14px; padding: 0 16px; min-height: 44px; cursor: pointer; flex-shrink: 0; }
     .btn-small { font-size: 15.5px; padding: 13px 20px; margin: 4px 0 6px; }
     #install { scroll-margin-top: 16px; }
@@ -462,6 +463,13 @@
         <div class="cmd"><code>winget install -e --id Google.PlatformTools</code><button type="button" class="copy" data-copy="winget install -e --id Google.PlatformTools">복사</button></div>
         <p>동의하냐고 물으면 <strong>Y</strong>를 치고 Enter. 글자가 멈추면 다 된 거예요.</p>
         <div class="stop"><b>🛑 잠깐! 반드시 창을 닫으세요</b><p>오른쪽 위 <strong>✕</strong>를 눌러 PowerShell 창을 <strong>완전히 닫았다가 새로 열어야</strong> 해요.</p><p>안 닫고 계속하면 다음 단계에서 <strong>무조건 오류</strong>가 나요.</p></div>
+        <details class="alt" id="alt-install"><summary>아무 말 없이 그냥 끝났거나 빨간 글씨가 나왔나요? 👉 여기를 누르세요</summary>
+          <p>괜찮아요. 컴퓨터에 따라 그럴 수 있어요. 구글 공식 파일을 <strong>바로 받는 방법</strong>으로 하면 돼요. 아래를 복사해 붙여 넣고 Enter!</p>
+          <div class="cmd"><code>curl.exe -L -o &quot;$HOME\pt.zip&quot; https://dl.google.com/android/repository/platform-tools-latest-windows.zip; Expand-Archive &quot;$HOME\pt.zip&quot; &quot;$HOME&quot; -Force; $env:Path += &quot;;$HOME\platform-tools&quot;; adb version</code><button type="button" class="copy" data-copy="curl.exe -L -o &quot;$HOME\pt.zip&quot; https://dl.google.com/android/repository/platform-tools-latest-windows.zip; Expand-Archive &quot;$HOME\pt.zip&quot; &quot;$HOME&quot; -Force; $env:Path += &quot;;$HOME\platform-tools&quot;; adb version">복사</button></div>
+          <p><strong>Android Debug Bridge version</strong>이 나오면 성공이에요.</p>
+          <p>⚠️ 이 방법을 썼다면 <strong>창을 닫지 마세요.</strong> 끝까지 같은 창에서 해요. 실수로 닫았다면 새 창에 이것만 넣으면 돼요.</p>
+          <div class="cmd"><code>$env:Path += &quot;;$HOME\platform-tools&quot;</code><button type="button" class="copy" data-copy="$env:Path += &quot;;$HOME\platform-tools&quot;">복사</button></div>
+        </details>
 
       </div>
       <div class="step-visual"><svg class="pic" viewBox="0 0 320 210" role="img" aria-label="PowerShell에 첫 번째 명령을 붙여 넣은 그림" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif"><rect x="1" y="1" width="318" height="208" rx="20" fill="#0b0b0d" stroke="#2c2c2e" stroke-width="2.5"/><rect x="12" y="14" width="296" height="182" rx="10" fill="#0c1a33"/><rect x="12" y="14" width="296" height="28" rx="10" fill="#2b2b2e"/><text x="24" y="33" fill="#f5f5f7" font-size="12" font-weight="700" text-anchor="start">Windows PowerShell</text><text x="290" y="33" fill="#a1a1a6" font-size="12" font-weight="400" text-anchor="end">✕</text><text x="24" y="64" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">PS&gt; winget install -e --id</text><text x="24" y="85" fill="#f5f5f7" font-size="12" font-family="Consolas,Menlo,monospace">   Google.PlatformTools</text><text x="24" y="106" fill="#a1a1a6" font-size="12" font-family="Consolas,Menlo,monospace">동의하십니까? [Y] 예  [N] 아니요</text><text x="24" y="127" fill="#ff9f0a" font-size="12" font-family="Consolas,Menlo,monospace">Y</text><text x="24" y="148" fill="#34c759" font-size="12" font-family="Consolas,Menlo,monospace">설치 성공</text><circle cx="285" cy="28" r="17" fill="none" stroke="#ff9f0a" stroke-width="3.5"/><rect x="24" y="152" width="272" height="34" rx="10" fill="#ff9f0a"/><text x="160" y="174" fill="#000" font-size="14.5" font-weight="700" text-anchor="middle">다 되면 ✕ 눌러서 창 닫기!</text></svg></div>
@@ -474,7 +482,7 @@
     <div class="step-card">
       <div class="step-body">
         <div class="step-head"><span class="num">8</span><h3>폰과 컴퓨터 짝짓기</h3></div>
-        <div class="stop"><b>🔄 PowerShell 창을 껐다 켰나요?</b><p>7단계에서 쓰던 창이 그대로 있다면 <strong>지금 ✕로 닫고 새로 여세요.</strong></p></div>
+        <div class="stop"><b>🔄 PowerShell 창을 껐다 켰나요?</b><p>7단계에서 쓰던 창이 그대로 있다면 <strong>지금 ✕로 닫고 새로 여세요.</strong></p><p>7단계에서 <strong>바로 받는 방법</strong>을 썼다면 닫지 말고 그대로 쓰세요.</p></div>
         <p>폰에서 <strong>설정 → 개발자 옵션 → 무선 디버깅</strong>이라는 <strong>글자</strong>를 눌러 안으로 들어가요.</p>
         <strong>페어링 코드로 기기 페어링</strong>을 눌러요. 숫자가 적힌 작은 창이 떠요. <strong>이 창은 닫지 말고 그대로 두세요.</strong>
         <p>창에 보이는 숫자를 아래 칸에 그대로 적어요. <strong>점(.)과 쌍점(:)까지 똑같이!</strong></p>
@@ -556,8 +564,8 @@
     </div>
     <div class="faq" style="margin-top:32px;">
       <h2 class="section-title" style="margin-bottom:16px;">🆘 막혔을 때</h2>
-      <details><summary>“adb를 인식할 수 없습니다”라고 나와요</summary><p><strong>창을 안 닫아서 그래요.</strong> PowerShell 창을 ✕로 닫고 새로 열어 보세요. 그래도 안 되면 컴퓨터를 껐다 켠 뒤 8단계부터 다시 하면 돼요.</p></details>
-      <details><summary>“winget을 인식할 수 없습니다”라고 나와요</summary><p>Microsoft Store에서 <strong>앱 설치 관리자</strong>를 검색해 설치하거나 업데이트한 뒤 7단계를 다시 해 주세요.</p></details>
+      <details><summary>“adb를 인식할 수 없습니다”라고 나와요</summary><p>① 7단계를 한 뒤 창을 안 닫았다면, PowerShell 창을 ✕로 닫고 새로 열어 보세요.</p><p>② 그래도 나오면 도구가 안 깔린 거예요. <a href="#alt-install">7단계의 바로 받는 방법</a>으로 해 주세요.</p></details>
+      <details><summary>winget이 그냥 꺼지거나 인식할 수 없다고 나와요</summary><p><a href="#alt-install">7단계의 바로 받는 방법</a>으로 하면 돼요. winget이 없어도 깔려요.</p></details>
       <details><summary>8단계에서 failed라고 나와요</summary><p>페어링 창을 닫았거나 시간이 지나면 숫자가 바뀌어요. 폰에서 <strong>페어링 코드로 기기 페어링</strong>을 다시 누르고, 창을 띄워 둔 채 새 숫자를 적어 주세요.</p></details>
       <details><summary>9단계에서 연결이 안 돼요 (cannot connect)</summary><p>① 8단계 숫자를 또 쓰지 않았는지 보세요. 작은 창이 닫힌 뒤 <strong>무선 디버깅 첫 화면</strong>의 숫자여야 해요.</p><p>② 폰과 컴퓨터가 같은 와이파이인지 확인해요. 폰의 LTE·5G나 VPN은 잠깐 꺼 주세요.</p><p>③ 컴퓨터에 방화벽 창이 뜨면 <strong>개인 네트워크</strong>에만 허용을 눌러요.</p><p>④ 폰에서 무선 디버깅을 껐다 켜면 숫자가 새로 나와요. 새 숫자로 다시 해 보세요.</p></details>
       <details><summary>10단계에서 device not found가 나와요</summary><p>연결이 끊긴 거예요. 폰 화면을 켜고 9단계를 한 번 더 한 뒤 설치 명령을 다시 넣어 주세요.</p></details>
@@ -690,6 +698,8 @@
           });
       }
     })();
+  
+    document.addEventListener("click", function (e) { if (e.target.closest('a[href="#alt-install"]')) document.getElementById("alt-install").open = true; });
   </script>
 </body>
 </html>
