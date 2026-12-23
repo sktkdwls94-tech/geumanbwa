@@ -86,6 +86,40 @@
     .btn-primary:active { transform: scale(0.98); opacity: .9; }
     .cta-note { text-align: center; color: var(--sub); font-size: 13.5px; line-height: 1.55; }
     .cta-note a { color: var(--blue); text-decoration: none; font-weight: 600; display: inline-block; padding: 4px 2px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 36px; align-items: center; margin-bottom: 64px; }
+    .hero .btn-primary { width: 100%; }
+    .hero figcaption { color: var(--sub); font-size: 12.5px; line-height: 1.5; text-align: center; margin-top: 12px; }
+    .phone { width: 100%; max-width: 270px; margin: 0 auto; border-radius: 38px; padding: 8px; background: #2c2c2e; box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 24px 60px rgba(52,199,89,.16); }
+    .phone video { display: block; width: 100%; height: auto; border-radius: 31px; background: #000; }
+    .feature { margin: 64px 0; }
+    .frow { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 36px; align-items: center; margin-bottom: 44px; }
+    .frow:nth-of-type(2) { grid-template-columns: 270px minmax(0, 1fr); }
+    .frow:nth-of-type(2) .fv { order: -1; }
+    .fv img { width: 100%; height: auto; border-radius: 24px; display: block; }
+    .ft h3 { font-size: 23px; line-height: 1.35; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .ft p, .fcard p { color: var(--body); font-size: 15.5px; line-height: 1.7; }
+    .ft p + p { margin-top: 10px; }
+    .ft .fine { color: var(--sub); font-size: 13px; }
+    .fpair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fcard { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 14px 14px 22px; }
+    .fcard:last-child { grid-column: 1 / -1; }
+    .fcard img { width: 100%; height: auto; border-radius: 16px; display: block; background: #000; }
+    .fcard h3 { font-size: 18.5px; letter-spacing: -0.02em; margin: 18px 8px 6px; }
+    .fcard p { margin: 0 8px; }
+    .last { text-align: center; margin: 72px 0 24px; }
+    .last h2 { font-size: clamp(28px, 6vw, 38px); line-height: 1.3; letter-spacing: -0.03em; margin-bottom: 22px; }
+    .last .btn-primary { min-width: 260px; }
+    .last p { color: var(--sub); font-size: 14px; margin-top: 14px; }
+    .stick { display: none; }
+    @media (max-width: 640px) {
+      .hero, .frow, .frow:nth-of-type(2) { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .frow:nth-of-type(2) .fv { order: 0; }
+      .hero { margin-bottom: 52px; }
+      .phone { max-width: 232px; }
+      .fpair { grid-template-columns: minmax(0, 1fr); }
+      .stick { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 20; display: block; text-align: center; background: var(--green); color: #05240e; font-weight: 700; font-size: 17px; text-decoration: none; padding: 15px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.6); opacity: 0; visibility: hidden; transform: translateY(20px); transition: opacity .2s, transform .2s, visibility .2s; }
+      .stick.on { opacity: 1; visibility: visible; transform: none; }
+    }
     .why-stop { margin: 26px 0 40px; }
     .wcard { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 24px; margin-bottom: 14px; }
     .wcard h3 { font-size: 19px; line-height: 1.4; letter-spacing: -0.02em; margin-bottom: 8px; }
@@ -324,19 +358,23 @@
 </head>
 <body>
   <div class="wrap">
-    <span class="badge">✋ 무료 · 광고 없음 · 로그인 없음</span>
-    <h1>그만봐 ✋<br/>쇼츠와 릴스만 멈춰요.</h1>
-    <p class="lead">유튜브 검색과 구독, 인스타 DM과 스토리는 그대로 두고 무의식중에 넘기던 숏폼만 바로 빠져나오게 도와줘요.</p>
-
-    <div class="cta-box">
-      <a class="btn-primary" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015658" target="_blank" rel="noopener">원스토어에서 무료 설치</a>
-      <p class="cta-note"><strong>안드로이드(갤럭시) 전용</strong> · 휴대폰에서 바로 설치 · 약&nbsp;6MB</p>
-      <p class="cta-note"><a href="#why">왜 멈춰야 할까요?</a> · <a href="#install">설치 순서</a> · <a href="#pc">컴퓨터로 설치</a></p>
-    </div>
+    <header class="hero">
+      <div class="hero-t">
+        <span class="badge">무료 · 광고 없음 · 가입 없음</span>
+        <h1>릴스를 누르면<br/>바로 닫혀요.</h1>
+        <p class="lead">유튜브 검색도 인스타 DM도 쓰던 대로 쓰세요. 그만봐 ✋가 쇼츠와 릴스만 막아요.</p>
+        <div class="cta-box">
+          <a class="btn-primary" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015658" target="_blank" rel="noopener">원스토어에서 무료 설치</a>
+          <p class="cta-note"><strong>안드로이드(갤럭시) 전용</strong> · 휴대폰에서 바로 설치</p>
+          <p class="cta-note"><a href="#why">왜 멈춰야 할까요?</a> · <a href="#feature">기능 보기</a> · <a href="#install">설치 순서</a></p>
+        </div>
+      </div>
+      <figure class="hero-v"><div class="phone"><video src="demo-reels.mp4" poster="demo-reels.webp" width="540" height="1170" muted loop playsinline preload="metadata" aria-label="인스타그램에서 릴스를 누르자마자 원래 화면으로 돌아오는 실제 영상"></video></div><figcaption>실제 휴대폰 화면이에요. 다른 사람 게시물은 흐리게 가렸어요.</figcaption></figure>
+    </header>
 
     <section class="why-stop" id="why">
       <h2 class="section-title">왜 숏폼부터 멈춰야 할까요?</h2>
-      <p class="section-sub">재미가 없어서가 아니에요. 생각보다 많은 걸 가져가서예요.</p>
+      <p class="section-sub">하나만 보려던 게 한 시간이 돼요. 그 시간을 모아 봤어요.</p>
 
       <div class="wcard calc">
         <h3>내 시간은 얼마나 나가고 있을까요?</h3>
@@ -360,15 +398,15 @@
       </div>
 
       <div class="wgrid">
-        <div class="wcard"><strong class="big">71편</strong><h3>연구를 모아 봤더니</h3><p>약 9만 8천 명을 살핀 연구들에서, 숏폼을 많이 볼수록 집중력과 참는 힘이 낮은 경향이 나왔어요.</p><p class="fine">함께 나타난다는 뜻이지, 숏폼이 원인이라고 밝혀진 건 아니에요.</p></div>
-        <div class="wcard"><strong class="big">23%</strong><h3>나만 못 끊는 게 아니에요</h3><p>숏폼을 보는 사람 넷 중 하나쯤은 보는 시간을 조절하기 어렵다고 답했어요. 의지보다 구조의 문제일 수 있어요.</p><p class="fine">과학기술정보통신부 2023년 조사</p></div>
+        <div class="wcard"><strong class="big">71편</strong><h3>연구를 모아 봤더니</h3><p>모두 약 9만 8천 명이에요. 숏폼을 많이 보는 사람일수록 집중력과 참는 힘이 낮은 편이었어요.</p><p class="fine">숏폼이 원인인지는 아직 밝혀지지 않았어요.</p></div>
+        <div class="wcard"><strong class="big">23%</strong><h3>나만 못 끊는 게 아니에요</h3><p>숏폼을 보는 사람 넷 중 하나쯤은 보는 시간을 조절하기 어렵다고 답했어요. 의지만 탓할 일은 아니에요.</p><p class="fine">과학기술정보통신부 2023년 조사</p></div>
       </div>
 
       <div class="wcard plan">
         <h3>평생 끊지 않아도 돼요.<br/>하루 3시간만 지켜 보세요.</h3>
         <ol>
           <li><span class="num">1</span><div><b>가장 중요한 3시간을 정해요</b><p>그만봐 <strong>시간표</strong>에 요일과 시간을 넣으면 그때만 막아요.</p></div></li>
-          <li><span class="num">2</span><div><b>쉴 때는 아무것도 보지 않아요</b><p>창밖을 보거나 잠깐 걸어요. 무심코 눌러도 그만봐가 숏폼을 막아요.</p></div></li>
+          <li><span class="num">2</span><div><b>쉴 때는 화면도 쉬게 해요</b><p>창밖을 보거나 잠깐 걸어요. 무심코 눌러도 그만봐가 숏폼을 막아요.</p></div></li>
           <li><span class="num">3</span><div><b>보고 싶어지면 종이에 적어요</b><p>습관은 없애기보다 바꾸는 게 쉬워요. 막은 걸 풀고 싶을 때도 <strong>10초 기다리기</strong>가 한 번 더 물어봐요.</p></div></li>
         </ol>
         <a class="btn-primary" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015658" target="_blank" rel="noopener">무료로 시작하기</a>
@@ -385,6 +423,27 @@
       </details>
     </section>
 
+    <section class="feature" id="feature">
+      <h2 class="section-title">앱은 그대로 두고 숏폼만 막아요</h2>
+      <p class="section-sub">인스타와 유튜브를 지울 필요가 없어요.</p>
+
+      <div class="frow">
+        <div class="ft"><h3>누르는 순간 돌아와요</h3><p>쇼츠를 누르면 보던 화면으로 바로 돌아와요. 여러 번 눌러도 똑같아요. 검색과 구독, 일반 영상은 그대로 나와요.</p><p class="fine">인스타그램이나 유튜브가 화면을 크게 바꾸면 잠시 안 막힐 수 있어요.</p></div>
+        <div class="fv"><div class="phone"><video src="demo-shorts.mp4" poster="demo-shorts.webp" width="540" height="1170" muted loop playsinline preload="metadata" aria-label="유튜브에서 쇼츠를 누르자마자 원래 화면으로 돌아오는 실제 영상"></video></div></div>
+      </div>
+
+      <div class="frow">
+        <div class="ft"><h3>막을 곳은 내가 골라요</h3><p>릴스, 쇼츠, 틱톡, 네이버 클립, 페이스북 릴스, X를 하나씩 켜고 꺼요. 크롬과 삼성인터넷에서 여는 숏폼 주소도 막아요.</p><p>친구가 DM으로 보낸 릴스만 볼 수도 있어요.</p></div>
+        <div class="fv"><img src="f-list.webp" width="800" height="1378" loading="lazy" alt="릴스, 탐색 탭, 틱톡, 네이버 클립 등을 하나씩 켜고 끄는 앱 화면" /></div>
+      </div>
+
+      <div class="fpair">
+        <div class="fcard"><img src="f-time.webp" width="900" height="585" loading="lazy" alt="항상 보호, 요일과 시간 지정, 집중 타이머를 고르는 앱 화면" /><h3>일할 때만, 공부할 때만</h3><p>요일과 시간을 정하면 그때만 막아요. 지금부터 몇 시간만 막는 집중 타이머도 있어요.</p></div>
+        <div class="fcard"><img src="f-home.webp" width="900" height="398" loading="lazy" alt="보호 켜짐, 오늘 39회 방어, 5분 쉬기와 15분 쉬기 버튼이 있는 앱 화면" /><h3>잠깐 볼 땐 5분만 쉬어요</h3><p>5분이나 15분 쉬고 나면 알아서 다시 막아요. 오늘 몇 번 막았는지도 보여 줘요.</p></div>
+        <div class="fcard"><img src="f-lock.webp" width="900" height="275" loading="lazy" alt="충동 해제 방지, 10초 대기를 켜고 끄는 앱 화면" /><h3>끄려면 10초 기다려요</h3><p>홧김에 끄지 않게 10초를 세요. 그새 마음이 바뀌면 그대로 두면 돼요.</p></div>
+      </div>
+    </section>
+
     <div class="price">
       <h2>돈 받는 앱도 있는 기능,<br/>그만봐는 <em>0원</em>이에요.</h2>
       <p class="price-sub">실제 앱스토어 화면이에요. 앱 이름만 살짝 가렸어요. <span class="swipe">옆으로 넘겨 보세요 →</span></p>
@@ -397,36 +456,30 @@
       <p class="fine">2026년 12월 22일 한국 앱스토어에서 캡처한 유료 요금제 가격이에요. 기본 차단은 무료인 앱도 있고, 앱마다 기능과 방식이 달라요.</p>
     </div>
 
-    <ul class="shots" aria-label="그만봐 앱 화면">
-      <li><img src="app-1.webp" width="1080" height="2220" alt="보호 탭: 쇼츠와 릴스 차단을 켜고 끄는 화면" /><p>숏폼만 골라 막기</p></li>
-      <li><img src="app-2.webp" width="1080" height="2220" alt="시간표 탭: 요일과 시간을 정하는 화면" /><p>원하는 요일·시간에만</p></li>
-      <li><img src="app-3.webp" width="1080" height="2220" alt="안내·공유 탭: 설정 3단계 안내 화면" /><p>설정은 3단계로 끝</p></li>
-    </ul>
-
     <div class="metrics-bar" aria-label="이용 현황">
       <div class="metric-pill">
-        <span class="metric-label">👀 누적 조회</span>
+        <span class="metric-label">누적 조회</span>
         <span class="metric-value" id="view-count">102회</span>
         <span class="metric-sub" id="view-note">누적 집계</span>
       </div>
       <div class="metric-pill">
-        <span class="metric-label">⬇️ 누적 다운로드</span>
+        <span class="metric-label">누적 다운로드</span>
         <span class="metric-value" id="download-count">72회</span>
         <span class="metric-sub" id="download-note">자동 집계</span>
       </div>
     </div>
 
     <div class="trust-box" id="safe">
-      <div class="trust-title">🛡️ 이 앱, 믿어도 될까요?</div>
-      <p class="trust-lead">모르는 앱을 깔 때 걱정되는 건 당연해요. 그래서 그만봐가 무엇을 보고 무엇을 못 하는지 그대로 적었습니다.</p>
+      <div class="trust-title">이 앱, 믿어도 될까요?</div>
+      <p class="trust-lead">모르는 앱을 깔려면 걱정되죠. 그만봐가 뭘 보고 뭘 못 하는지 다 적어 뒀어요.</p>
 
       <div class="qa">
-        <h3>📵 내 정보가 밖으로 새지 않나요?</h3>
-        <p>그만봐에는 <strong>인터넷 권한이 없어요.</strong> 전화선이 없는 집에서는 전화를 걸 수 없는 것처럼, 앱이 무언가를 보내고 싶어도 보낼 길이 없습니다.</p>
+        <h3>내 정보가 밖으로 새지 않나요?</h3>
+        <p>그만봐에는 <strong>인터넷 권한이 없어요.</strong> 전화선이 없는 집에서는 전화를 걸 수 없는 것처럼, 앱이 뭘 보내려고 해도 보낼 길이 없어요.</p>
       </div>
       <div class="qa">
-        <h3>👀 접근성 권한으로 뭘 보나요?</h3>
-        <p>지금 열린 화면이 쇼츠나 릴스인지 봅니다. 가게 앞 안내원이 간판만 보고 “여긴 쇼츠예요, 돌아가세요” 하는 것과 비슷해요.</p>
+        <h3>접근성 권한으로 뭘 보나요?</h3>
+        <p>지금 열린 화면이 쇼츠나 릴스인지 봐요. 가게 앞 안내원이 간판만 보고 “여긴 쇼츠예요, 돌아가세요” 하는 것과 비슷해요.</p>
         <div class="cols">
           <div class="yes"><strong>살펴보는 앱</strong>유튜브, 인스타그램, 틱톡, 네이버, 페이스북, X, 크롬, 삼성인터넷</div>
           <div class="no"><strong>목록에 없는 앱</strong>카카오톡, 문자, 은행, 사진첩 등 나머지 앱 전부</div>
@@ -434,26 +487,26 @@
         <p>크롬과 삼성인터넷에서는 주소창을 보고 쇼츠나 릴스 주소인지 확인해요.</p>
       </div>
       <div class="qa">
-        <h3>📝 저장하는 건 없나요?</h3>
-        <p>딱 두 가지예요. 내가 고른 <strong>설정</strong>과 <strong>날짜마다 앱별로 몇 번 막았는지</strong> 세는 숫자입니다. 어떤 영상을 봤는지, 누구와 무슨 이야기를 했는지는 저장하지 않아요.</p>
+        <h3>저장하는 건 없나요?</h3>
+        <p>딱 두 가지예요. 내가 고른 <strong>설정</strong>과 <strong>날짜마다 앱별로 몇 번 막았는지</strong> 세는 숫자예요. 어떤 영상을 봤는지, 누구와 무슨 이야기를 했는지는 저장하지 않아요.</p>
       </div>
       <div class="qa">
-        <h3>🚫 파일로 깔면 구글이 왜 막나요?</h3>
-        <p>접근성 권한은 좋은 일에도, 나쁜 일에도 쓰일 수 있는 열쇠예요. 구글은 스토어 밖에서 받은 앱이 이 열쇠를 달라고 하면 누가 만들었든 일단 막습니다.</p>
+        <h3>파일로 깔면 구글이 왜 막나요?</h3>
+        <p>접근성 권한은 좋은 일에도, 나쁜 일에도 쓰일 수 있는 열쇠예요. 구글은 스토어 밖에서 받은 앱이 이 열쇠를 달라고 하면 누가 만들었든 일단 막아요.</p>
       </div>
       <div class="qa">
-        <h3>🙋 솔직하게 말씀드리면</h3>
-        <p>그만봐는 회사가 아니라 <strong>개인이 만든 앱</strong>이에요. 2026년 12월 23일에 원스토어 검증을 통과했지만, 제 말만 믿지 말고 직접 확인해 보셔도 좋습니다.</p>
+        <h3>솔직하게 말씀드리면</h3>
+        <p>그만봐는 회사가 아니라 <strong>개인이 만든 앱</strong>이에요. 2026년 12월 23일에 원스토어 검증을 통과했지만, 직접 확인해 보셔도 좋아요.</p>
         <details>
           <summary>컴퓨터로 받은 파일을 직접 검사하는 방법</summary>
           <p>① 컴퓨터에서 <strong>virustotal.com</strong>에 들어가요.</p>
           <p>② 받은 <code>Geumanbwa.apk</code>를 끌어다 놓으면 여러 백신이 한꺼번에 검사해요.</p>
-          <p>③ 화면에 나오는 SHA-256 값이 아래와 같으면 제가 올린 원본 파일이 맞습니다.</p>
+          <p>③ 화면에 나오는 SHA-256 값이 아래와 같으면 제가 올린 원본 파일이 맞아요.</p>
           <p><code class="hash">97cce739c1e7790a6186883bd31d27ea7a5e3692f957076d51c69adc13ed7f79</code></p>
         </details>
         <details>
           <summary>설치한 뒤 인터넷 권한을 확인하는 방법</summary>
-          <p>설정 → 애플리케이션 → 그만봐 → 권한 → 오른쪽 위 ⋮ → <strong>모든 권한</strong>을 보세요. 인터넷이나 네트워크 항목이 없으면 맞습니다. 폰 기종에 따라 메뉴 이름이 조금 다를 수 있어요.</p>
+          <p>설정 → 애플리케이션 → 그만봐 → 권한 → 오른쪽 위 ⋮ → <strong>모든 권한</strong>을 보세요. 인터넷이나 네트워크 항목이 없으면 맞아요. 폰 기종에 따라 메뉴 이름이 조금 다를 수 있어요.</p>
         </details>
         <details>
           <summary>마음이 바뀌면 어떻게 하나요?</summary>
@@ -462,22 +515,7 @@
       </div>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <h3>✂️ 숏폼만 골라 차단</h3>
-        <p>YouTube 쇼츠, 인스타 릴스, TikTok, 네이버 클립, 크롬·삼성인터넷 우회까지 막아줘요. 인스타 탐색 탭과 추천 피드는 원할 때 켤 수 있어요.</p>
-      </div>
-      <div class="card">
-        <h3>💬 DM 릴스는 따로 선택</h3>
-        <p>친구가 DM으로 보낸 릴스는 볼지 막을지 버튼 하나로 정해요.</p>
-      </div>
-      <div class="card">
-        <h3>⚡ 상단바에서 바로 제어</h3>
-        <p>빠른 설정창 타일로 5분 쉬거나 충동 해제 방지(10초 대기)를 걸어둘 수 있어요.</p>
-      </div>
-    </div>
-
-    <h2 class="section-title" id="install">🚀 휴대폰에서 3단계로 설치해요</h2>
+    <h2 class="section-title" id="install">휴대폰에서 3단계로 설치해요</h2>
     <p class="section-sub">컴퓨터는 필요 없어요. 갤럭시에는 원스토어가 깔려 있는 경우가 많아요.</p>
     <div class="phone-steps">
       <div class="ps"><span class="num">1</span><div><h3>원스토어에서 설치하기</h3><p>아래 버튼을 눌러 <strong>그만봐</strong>를 설치해요. 원스토어가 없으면 먼저 설치하라는 안내가 나와요.</p><a class="btn-primary btn-small" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015658" target="_blank" rel="noopener">원스토어 열기</a></div></div>
@@ -494,19 +532,19 @@
 
     <details class="pc" id="pc">
       <summary><span><b>💻 컴퓨터로 설치하는 방법</b><small>원스토어를 쓸 수 없을 때만 보세요</small></span></summary>
-    <p class="section-sub">컴퓨터로 한 번만 설치하면 돼요. 처음 해 보는 분도 10분 정도면 충분합니다.</p>
+    <p class="section-sub">컴퓨터로 한 번만 설치하면 돼요. 처음 해 보는 분도 10분 정도면 충분해요.</p>
 
     <div class="why">
       <h3>🤔 왜 컴퓨터가 필요한가요?</h3>
-      <p>스토어를 거치지 않고 파일로 설치하는 방법이라서 그래요. 그만봐가 쇼츠와 릴스를 알아보려면 <strong>접근성 권한</strong>이 필요합니다.</p>
+      <p>스토어를 거치지 않고 파일로 설치하는 방법이라서 그래요. 그만봐가 쇼츠와 릴스를 알아보려면 <strong>접근성 권한</strong>이 필요해요.</p>
       <p>이 권한은 사기 앱이 악용하는 일이 많아서, 구글과 삼성은 폰에서 바로 설치하면 아래처럼 막아요. 앱에서 악성코드가 발견됐다는 뜻은 아닙니다.</p>
       <div class="caps">
         <figure><img src="block-google.webp" width="932" height="1106" loading="lazy" alt="구글 Play 프로텍트가 앱 설치를 막은 실제 화면" /><figcaption>구글이 막은 실제 화면</figcaption></figure>
         <figure><img src="block-samsung.webp" width="968" height="850" loading="lazy" alt="삼성 보안 위험 자동 차단이 앱 설치를 막은 실제 화면" /><figcaption>삼성이 막은 실제 화면</figcaption></figure>
       </div>
       <p>그만봐가 무엇을 보는지는 <a href="#safe" style="color:var(--blue);font-weight:600;text-decoration:none;">여기에 쉽게 정리해 뒀어요.</a></p>
-      <p>그래서 <strong>구글이 개발자용으로 직접 만든 공식 도구(ADB)</strong>로 설치합니다.</p>
-      <div class="tip warn">⚠️ 잠깐 끈 보안 설정은 <strong>마지막 단계에서 꼭 다시 켜주세요.</strong> 그리고 전화나 문자로 “보안을 끄고 앱을 깔라”는 말은 절대 따라 하지 마세요. 사기 수법입니다. 이 앱도 조금이라도 불안하면 설치하지 않으셔도 괜찮아요.</div>
+      <p>그래서 <strong>구글이 개발자용으로 직접 만든 공식 도구(ADB)</strong>로 설치해요.</p>
+      <div class="tip warn">⚠️ 잠깐 끈 보안 설정은 <strong>마지막 단계에서 꼭 다시 켜주세요.</strong> 그리고 전화나 문자로 “보안을 끄고 앱을 깔라”는 말은 절대 따라 하지 마세요. 사기 수법이에요. 이 앱도 조금이라도 불안하면 설치하지 않으셔도 괜찮아요.</div>
     </div>
 
     <div class="need">
@@ -579,7 +617,7 @@
       <div class="step-body">
         <div class="step-head"><span class="num">6</span><h3>PowerShell 열기</h3></div>
         <div class="what"><b>😌 PowerShell이 뭔가요? 무서운 거 아니에요</b>
-          <p>윈도우에 <strong>원래 들어 있는</strong> 마이크로소프트 프로그램이에요. 마우스로 누르는 대신 <strong>글자로 컴퓨터에 부탁하는 창</strong>이라고 생각하면 됩니다.</p>
+          <p>윈도우에 <strong>원래 들어 있는</strong> 마이크로소프트 프로그램이에요. 마우스로 누르는 대신 <strong>글자로 컴퓨터에 부탁하는 창</strong>이라고 생각하면 돼요.</p>
           <p>영화 속 해킹 화면처럼 생겼지만, 창을 연다고 무슨 일이 생기지는 않아요. 우리가 부탁할 건 딱 네 가지예요.</p>
           <ol><li><strong>curl.exe …</strong> “구글 공식 도구를 깔아 줘”</li><li><strong>adb pair …</strong> “내 폰에 이 컴퓨터를 등록해 줘”</li><li><strong>adb connect …</strong> “내 폰에 연결해 줘”</li><li><strong>adb … install …</strong> “내 폰에 그만봐를 깔아 줘”</li></ol>
           <p class="care">⚠️ 대신 이 창에는 뜻을 모르는 글자를 붙여 넣지 마세요. 모르는 사람이 보내 준 명령은 특히 안 돼요.</p>
@@ -665,7 +703,7 @@
     </div>
     <div class="cheer">
       <strong>🎉 앱이 깔렸어요! 어려운 건 다 끝났어요</strong>
-      <p>이제 폰에서 스위치만 켜고, 보안을 원래대로 돌려놓으면 됩니다.</p>
+      <p>이제 폰에서 스위치만 켜고, 보안을 원래대로 돌려놓으면 돼요.</p>
       <div class="prog"><div class="bar" role="img" aria-label="83% 완료"><i style="width:83%"></i></div><span>83%</span></div>
     </div>
     <div class="part"><span>C</span><div><h3>다시 폰으로 돌아와요</h3><p>거의 다 왔어요!</p></div></div>
@@ -734,16 +772,22 @@
       <h2 class="section-title" style="margin-bottom:16px;">💬 자주 묻는 질문</h2>
       <details>
         <summary>파일로 깔면 구글이 막는데 정말 괜찮나요?</summary>
-        <p>구글은 접근성 권한이 있는 앱을 폰에서 직접 설치하면 종류와 상관없이 막아요. 그만봐에는 <code>INTERNET</code> 권한이 없어서 앱이 화면 내용을 밖으로 보낼 수 없고, 쇼츠나 릴스 화면인지만 폰 안에서 확인합니다. 그래도 걱정되면 파일을 VirusTotal에서 먼저 검사해 보시고, 불안하면 설치하지 않으셔도 돼요.</p>
+        <p>구글은 접근성 권한이 있는 앱을 폰에서 직접 설치하면 종류와 상관없이 막아요. 그만봐에는 <code>INTERNET</code> 권한이 없어서 앱이 화면 내용을 밖으로 보낼 수 없고, 쇼츠나 릴스 화면인지만 폰 안에서 확인해요. 그래도 걱정되면 파일을 VirusTotal에서 먼저 검사해 보시고, 불안하면 설치하지 않으셔도 돼요.</p>
       </details>
       <details>
         <summary>아이폰(iOS)에서는 쓸 수 없나요?</summary>
-        <p>애플 정책상 다른 앱(유튜브·인스타) 안쪽 화면을 읽어 쇼츠나 릴스만 골라 막는 기능 자체가 막혀 있어요. 그래서 지금은 갤럭시·픽셀 같은 안드로이드 기기에서만 쓸 수 있습니다.</p>
+        <p>애플 정책상 다른 앱(유튜브·인스타) 안쪽 화면을 읽어 쇼츠나 릴스만 골라 막는 기능 자체가 막혀 있어요. 그래서 지금은 갤럭시·픽셀 같은 안드로이드 기기에서만 쓸 수 있어요.</p>
       </details>
       <details>
         <summary>DM으로 친구가 보낸 릴스만 보고 싶어요.</summary>
         <p>앱의 ‘보호’ 탭 → INSTAGRAM → ‘DM으로 받은 릴스’를 <strong>보기</strong>로 바꿔주세요. 친구가 보낸 릴스는 볼 수 있고 하단 릴스 탭의 무한 스크롤만 막힙니다.</p>
       </details>
+    </div>
+
+    <div class="last">
+      <h2>오늘 밤 릴스부터<br/>쉬게 해 주세요.</h2>
+      <a class="btn-primary" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015658" target="_blank" rel="noopener">원스토어에서 무료 설치</a>
+      <p>마음에 안 들면 지우면 끝이에요. 가입한 계정이 없어요.</p>
     </div>
 
     <div class="footer">
@@ -998,6 +1042,20 @@
         const a = e.target.closest('a[href^="#"]');
         if (a && a.hash === location.hash) show();
       });
+    })();
+  </script>
+  <a class="stick" id="stick" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015658" target="_blank" rel="noopener">무료로 설치하기</a>
+  <script>
+    // 시연 영상은 보일 때만 재생하고, 움직임을 줄인 설정이면 버튼으로만 재생한다
+    (function () {
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const vs = document.querySelectorAll(".phone video");
+      if (calm || !("IntersectionObserver" in window)) vs.forEach((v) => { v.controls = true; });
+      else { const o = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => { e.target.controls = true; }) : e.target.pause(); }), { threshold: 0.35 }); vs.forEach((v) => o.observe(v)); }
+      // 휴대폰에서 첫 화면과 설치 안내 사이에만 아래 설치 버튼을 띄운다
+      const b = document.getElementById("stick"), h = document.querySelector(".hero .btn-primary"), t = document.getElementById("install");
+      const f = () => b.classList.toggle("on", h.getBoundingClientRect().bottom < 0 && t.getBoundingClientRect().top > innerHeight * 0.8);
+      addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f();
     })();
   </script>
 </body>
