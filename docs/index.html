@@ -106,6 +106,23 @@
     .fcard img { width: 100%; height: auto; border-radius: 16px; display: block; background: #000; }
     .fcard h3 { font-size: 18.5px; letter-spacing: -0.02em; margin: 18px 8px 6px; }
     .fcard p { margin: 0 8px; }
+    .record { margin: 72px 0; }
+    .record .fine { color: var(--sub); font-size: 13px; line-height: 1.6; margin-top: 16px; }
+    .rec .fcard:last-child { grid-column: auto; }
+    .calc-title { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--body); font-size: 16px; }
+    .calc-title b { color: var(--green); white-space: nowrap; }
+    .ladder { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 24px 20px; margin-top: 14px; }
+    .ladder h3 { font-size: 18.5px; letter-spacing: -0.02em; }
+    .ladder p { color: var(--body); font-size: 15.5px; margin: 4px 0 14px; }
+    .ladder ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+    .ladder li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; opacity: .45; transition: opacity .25s, background .25s; }
+    .ladder li span { font-size: 22px; width: 30px; text-align: center; }
+    .ladder li b { flex: 1; font-size: 16px; }
+    .ladder li small { color: var(--sub); font-size: 14px; }
+    .ladder li.got { opacity: 1; }
+    .ladder li.now { background: rgba(52,199,89,.18); }
+    .ladder li.now small { color: var(--green); font-weight: 700; }
+    #party { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
     .last { text-align: center; margin: 72px 0 24px; }
     .last h2 { font-size: clamp(28px, 6vw, 38px); line-height: 1.3; letter-spacing: -0.03em; margin-bottom: 22px; }
     .last .btn-primary { min-width: 260px; }
@@ -384,6 +401,7 @@
           <div><small>1년이면</small><b id="d-out">11일</b></div>
           <div><small>책으로 바꾸면</small><b id="b-out">45권</b></div>
         </div>
+        <p class="calc-title">이 시간을 한 달만 지켜도 칭호가 <b id="t-out">🏹 알고리즘 사냥꾼</b></p>
         <p class="fine">처음 값 44분은 하루 평균 시청 시간이에요(CJ메조미디어, 2025). 24시간 내내 본 날로 바꾼 값이고, 책은 한 권에 6시간으로 계산했어요.</p>
       </div>
 
@@ -442,6 +460,30 @@
         <div class="fcard"><img src="f-home.webp" width="900" height="398" loading="lazy" alt="보호 켜짐, 오늘 39회 방어, 5분 쉬기와 15분 쉬기 버튼이 있는 앱 화면" /><h3>잠깐 볼 땐 5분만 쉬어요</h3><p>5분이나 15분 쉬고 나면 알아서 다시 막아요. 오늘 몇 번 막았는지도 보여 줘요.</p></div>
         <div class="fcard"><img src="f-lock.webp" width="900" height="275" loading="lazy" alt="충동 해제 방지, 10초 대기를 켜고 끄는 앱 화면" /><h3>끄려면 10초 기다려요</h3><p>홧김에 끄지 않게 10초를 세요. 그새 마음이 바뀌면 그대로 두면 돼요.</p></div>
       </div>
+    </section>
+
+    <section class="record" id="record">
+      <span class="badge">다음 업데이트 4.2</span>
+      <h2 class="section-title">참은 만큼 칭호가 올라가요</h2>
+      <p class="section-sub">릴스 대신 지킨 시간이 쌓여요. 오늘은 몇 분, 이번 주는 몇 시간인지 바로 보여요.</p>
+      <div class="fpair rec">
+        <div class="fcard"><img src="f-stats.webp" width="736" height="1213" loading="lazy" alt="지금 내 칭호와 최근 7일 동안 지킨 시간을 막대로 보여 주는 앱 화면 예시" /><h3>지킨 시간이 눈에 보여요</h3><p>요일을 누르면 그날 몇 번 막고 몇 분 지켰는지 나와요. 지난주보다 덜 눌렀으면 그것도 알려 줘요.</p></div>
+        <div class="fcard"><img src="f-award.webp" width="736" height="1193" loading="lazy" alt="첫 방어, 영화 한 편, 작심삼일 돌파 같은 상 12개를 모으는 앱 화면 예시" /><h3>상 12개를 모아요</h3><p>작심삼일을 넘기거나 전날의 절반만 눌러도 상을 받아요. 새 상이 생기면 색종이가 쏟아져요.</p></div>
+      </div>
+      <div class="ladder">
+        <h3>칭호는 일곱 단계예요</h3>
+        <p id="ladder-note">하루 44분씩 한 달을 지키면 여기까지 와요.</p>
+        <ol id="ladder">
+          <li data-min="0"><span aria-hidden="true">🌱</span><b>멈춤 새싹</b><small>시작</small></li>
+          <li data-min="60"><span aria-hidden="true">✋</span><b>엄지 주인</b><small>1시간</small></li>
+          <li data-min="300"><span aria-hidden="true">🛡️</span><b>피드 문지기</b><small>5시간</small></li>
+          <li data-min="720"><span aria-hidden="true">🏹</span><b>알고리즘 사냥꾼</b><small>12시간</small></li>
+          <li data-min="1440"><span aria-hidden="true">🌙</span><b>하루를 되찾은 사람</b><small>24시간</small></li>
+          <li data-min="4320"><span aria-hidden="true">👑</span><b>시간 부자</b><small>3일</small></li>
+          <li data-min="10080"><span aria-hidden="true">🏆</span><b>그만봐 전설</b><small>7일</small></li>
+        </ol>
+      </div>
+      <p class="fine">화면은 예시예요. 지킨 시간은 한 번 막을 때 3분으로 계산한 추정치이고, 3분 안에 다시 누른 건 한 번으로 쳐요. 기록은 저도 볼 수 없어요. 지금 원스토어에 있는 4.0에는 오늘 막은 횟수와 시간만 나와요.</p>
     </section>
 
     <div class="price">
@@ -1012,11 +1054,17 @@
     (function () {
       const el = document.getElementById("mins"), $ = (id) => document.getElementById(id);
       const label = (m) => (m < 60 ? m + "분" : Math.floor(m / 60) + "시간" + (m % 60 ? " " + (m % 60) + "분" : ""));
+      const steps = [...document.querySelectorAll("#ladder li")];
       const draw = () => {
         const m = +el.value, h = m * 365 / 60;
         $("m-out").textContent = label(m); el.setAttribute("aria-valuetext", label(m));
         $("d-out").textContent = Math.round(h / 24) + "일";
         $("b-out").textContent = Math.round(h / 6) + "권";
+        // 앱의 칭호 기준과 같다
+        const got = steps.filter((li) => m * 30 >= +li.dataset.min), now = got[got.length - 1];
+        steps.forEach((li) => { li.classList.toggle("got", got.includes(li)); li.classList.toggle("now", li === now); });
+        $("t-out").textContent = now.querySelector("span").textContent + " " + now.querySelector("b").textContent;
+        $("ladder-note").textContent = "하루 " + label(m) + "씩 한 달을 지키면 여기까지 와요.";
       };
       el.addEventListener("input", draw); draw();
     })();
@@ -1042,6 +1090,30 @@
         const a = e.target.closest('a[href^="#"]');
         if (a && a.hash === location.hash) show();
       });
+    })();
+  </script>
+  <script>
+    // 상 화면이 보이면 색종이를 한 번만 뿌린다 (움직임을 줄인 설정이면 하지 않는다)
+    (function () {
+      const t = document.querySelector('.rec .fcard:last-child img');
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const o = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        o.disconnect();
+        const c = document.createElement("canvas"); c.id = "party"; c.setAttribute("aria-hidden", "true"); document.body.append(c);
+        const d = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight, g = c.getContext("2d");
+        c.width = W * d; c.height = H * d; g.scale(d, d);
+        const col = ["#34c759", "#ffd60a", "#ff9f0a", "#0a84ff", "#ff375f", "#f5f5f7"];
+        const ps = Array.from({ length: 80 }, (_, i) => ({ x: Math.random() * W, w: Math.random() * .35, s: 6 + Math.random() * 6, r: Math.random() * 14 - 7, k: Math.random() * 6, c: col[i % 6] }));
+        const t0 = performance.now();
+        requestAnimationFrame(function f(n) {
+          const T = (n - t0) / 2600; g.clearRect(0, 0, W, H);
+          if (T >= 1) return c.remove();
+          for (const p of ps) { const q = (T - p.w) / .65; if (q <= 0 || q >= 1) continue; g.save(); g.globalAlpha = q > .8 ? (1 - q) * 5 : 1; g.translate(p.x + Math.sin(q * 6 + p.k) * 18, (q * 1.15 - .08) * H); g.rotate(p.r * q); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); }
+          requestAnimationFrame(f);
+        });
+      }, { threshold: .5 });
+      o.observe(t);
     })();
   </script>
   <a class="stick" id="stick" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015658" target="_blank" rel="noopener">무료로 설치하기</a>
