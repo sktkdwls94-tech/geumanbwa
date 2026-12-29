@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그만시켜, 배달앱을 막는 무료 앱</title>
+<meta name="description" content="배달앱을 막고 가짜로 시켜 먹는 무료 안드로이드 앱. 광고, 결제, 회원가입, 인터넷 권한이 없어요.">
+<link rel="canonical" href="https://geumansikyeo.pages.dev/">
+<meta property="og:title" content="그만시켜, 배달앱을 막는 무료 앱">
+<meta property="og:description" content="음식은 안 오지만 돈은 남아요.">
+<meta property="og:image" content="https://geumansikyeo.pages.dev/img/og.jpg">
+<meta property="og:url" content="https://geumansikyeo.pages.dev/">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="container">
+    <div class="top"><a class="mark" href="./">그만시켜</a><nav aria-label="페이지 안"><a href="#get">설치</a><a href="privacy.html">개인정보</a></nav></div>
+    <div class="hero-in">
+      <div>
+        <h1>배달앱은 막고<br>가짜로 시켜 드세요</h1>
+        <p class="lede">음식은 안 오지만 돈은 남는 무료 안드로이드 앱이에요.</p>
+        <div class="acts"><a class="btn" href="Geumansikyeo.apk" download>앱 받기</a><a class="quiet" href="#get">설치 방법 보기</a></div>
+      </div>
+      <section class="shop" id="shop" aria-label="가짜 배달 체험">
+        <div id="pick">
+          <h2>오늘은 뭐 안 먹을까요?</h2>
+          <div class="menu" id="menu"></div>
+        </div>
+        <button class="btn" id="order" type="button">0원 내고 가짜로 시키기</button>
+        <div class="run" id="run" hidden>
+          <p class="say" id="say" role="status"></p>
+          <p class="sub" id="sub"></p>
+          <div class="scene" id="scene"><img id="who" src="img/p_bell.webp" alt="" width="400" height="400"></div>
+          <ol class="steps" id="steps"><li>접수</li><li>조리</li><li>배달</li><li>도착</li></ol>
+          <div id="done" hidden>
+            <dl class="sum"><div><dt>방금 아낀 돈</dt><dd class="money" id="won"></dd></div><div><dt>먹었다면 뛰어야 할 거리</dt><dd id="km"></dd></div></dl>
+            <button class="btn" id="again" type="button">또 안 시키기</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="band">
+    <div class="container split">
+      <div>
+        <h2>배달앱을 열면<br>이 친구가 막아서요</h2>
+        <p>주요 배달앱과 치킨, 피자, 버거 주문 앱 28개를 막아요. 빠진 앱은 직접 추가하면 돼요.</p>
+        <ul class="names">
+          <li><b>항상</b><span>언제 열어도 막아요.</span></li>
+          <li><b>요일과 시간</b><span>야식이 당기는 밤에만 막을 수도 있어요.</span></li>
+          <li><b>타이머</b><span>지금부터 정한 시간만큼 막아요.</span></li>
+          <li><b>크롬, 삼성 인터넷</b><span>웹으로 돌아가는 배달 주문 사이트도 막아요.</span></li>
+        </ul>
+      </div>
+      <img class="shot crop" src="img/shot-block.webp" width="640" height="1376" loading="lazy" alt="배달앱을 열었을 때 뜨는 차단 화면. 가짜로 시켜 먹기와 그냥 참을게요 버튼이 있다">
+    </div>
+  </section>
+  <section class="band seoul">
+    <div class="container seoul-in">
+      <div>
+        <h2>라이더는 진짜<br>서울 길로 와요</h2>
+        <p class="lede">가게 34곳, 메뉴 112개. 한집배달은 5~10분, 일반배달은 20~30분 걸려요.</p>
+      </div>
+      <figure><img src="img/seoul.webp" width="1400" height="1126" loading="lazy" alt="앱에 들어 있는 서울 도로, 강, 공원 지도"><figcaption>앱에 들어 있는 지도 그대로예요. 지금은 서울만 돼요. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 기여자</a></figcaption></figure>
+    </div>
+  </section>
+  <section class="band saved">
+    <div class="container saved-in">
+      <div>
+        <h2>안 시키면<br>한 달에 얼마 남을까요?</h2>
+        <label for="price">한 번 시킬 때 <output id="priceOut" for="price"></output></label>
+        <input id="price" type="range" min="10000" max="50000" step="1000" value="23000">
+        <label for="times">일주일에 <output id="timesOut" for="times"></output></label>
+        <input id="times" type="range" min="1" max="14" step="1" value="3">
+      </div>
+      <div>
+        <p>한 달 동안</p>
+        <p class="big" id="month" aria-live="polite"></p>
+        <p class="lede" id="runs"></p>
+        <p class="small">한 달은 4.3주, 한 끼는 900kcal, 몸무게 65kg, 시속 8km 달리기로 어림했어요. 앱에서는 고른 메뉴와 내 몸무게로 계산해요.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="container">
+      <h2>진짜 배고플 때는<br>열어 드려요</h2>
+      <ol class="water">
+        <li><h3>물 한 컵</h3><p>목마른 걸 배고픔으로 착각했을 수도 있어요.</p></li>
+        <li><h3>잠깐 기다리기</h3><p>5분부터 시작해요. 자주 열면 10분, 15분으로 늘어나요.</p></li>
+        <li><h3>질문에 답하기</h3><p>그래도 배고프면 30분 동안 열려요. 참지 말고 맛있게 드세요.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="band safe">
+    <div class="container">
+      <h2>기록은 휴대폰 밖으로<br>나가지 않아요</h2>
+      <table>
+        <tr><th scope="row">인터넷 권한</th><td>없어요. 앱이 정보를 어디로도 보낼 수 없어요.</td></tr>
+        <tr><th scope="row">위치 권한</th><td>없어요. 배달 받을 곳은 지도에서 직접 골라요.</td></tr>
+        <tr><th scope="row">접근성 권한</th><td>고른 배달앱이 열렸는지, 브라우저 주소가 주문 사이트인지 볼 때만 써요.</td></tr>
+        <tr><th scope="row">광고, 결제, 가입</th><td>없어요. 가짜 배달은 언제나 0원이에요.</td></tr>
+      </table>
+    </div>
+  </section>
+  <section class="band" id="get">
+    <div class="container get">
+      <div>
+        <h2>안드로이드 폰이면<br>지금 쓸 수 있어요</h2>
+        <a class="btn" href="Geumansikyeo.apk" download>앱 받기</a>
+        <p>1.2 버전, 12.8MB. 안드로이드 8 이상에서 돼요. 아이폰에서는 쓸 수 없어요.</p>
+        <p class="store">원스토어는 심사 중이에요. 휴대폰이 파일 설치를 막으면 원스토어에 올라올 때까지 기다려 주세요.</p>
+      </div>
+      <ol>
+        <li><div><h3>받은 파일을 열어 설치해요</h3><p>출처를 묻는 화면이 나오면 지금 쓰는 브라우저를 허용해요.</p></div></li>
+        <li><div><h3>앱에서 “동의하고 켜러 가기”를 눌러요</h3><p>접근성 화면에서 그만시켜를 켜면 차단이 시작돼요.</p></div></li>
+        <li><div><h3>스위치가 안 눌리면</h3><p>설정의 앱 정보에서 그만시켜를 열고, 오른쪽 위 점 세 개에서 “제한된 설정 허용”을 눌러요.</p></div></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="container foot-in">
+    <div>
+      <p>문사 JIN이 만든 무료 앱이에요. 배달 서비스 회사들과 관계없어요.</p>
+      <p>앱 속 가게와 리뷰는 재미로 지어낸 거예요. 칼로리와 운동량은 어림값이에요.</p>
+    </div>
+    <div class="links"><a href="https://www.instagram.com/write__jin/">인스타그램</a><a href="privacy.html">개인정보처리방침</a><a href="map/">지도 자료</a><a href="https://geumanbwa.pages.dev/">숏폼을 막는 그만봐</a></div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

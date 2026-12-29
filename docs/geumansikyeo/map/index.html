@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>그만시켜 지도 자료 (OpenStreetMap, ODbL)</title><link rel="canonical" href="https://geumansikyeo.pages.dev/map/"><link rel="icon" href="../img/icon.png"><link rel="stylesheet" href="../style.css"></head>
+<body><main class="doc">
+<p><a href="../">그만시켜 홈페이지</a></p>
+<h1>그만시켜 지도 자료</h1>
+<p>앱 ‘그만시켜’ 1.2에 들어 있는 서울 지도 파일입니다. 오픈스트리트맵 자료를 가공해 만들었고, 원본과 같은 조건으로 누구나 받아 쓸 수 있습니다.</p>
+<p><a class="btn" href="seoul.bin" download>seoul.bin 받기 (3.1MB)</a></p>
+<p>1.1 버전에 들어 있던 지도는 <a href="seoul-1.1.bin" download>seoul-1.1.bin</a>입니다. 한강 대부분이 물로 그려지지 않는 문제가 있어 1.2에서 고쳤습니다.</p>
+<h2>라이선스</h2>
+<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 기여자</a>. 이 데이터베이스는 <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL) 1.0</a>으로 공개합니다. 다시 쓰거나 고쳐서 배포할 때는 출처를 밝히고 같은 라이선스를 적용해 주세요.</p>
+<p lang="en">Contains information from OpenStreetMap, which is made available under the Open Database License (ODbL) 1.0. This derivative database is offered under the same license.</p>
+<h2>어떻게 가공했나요</h2>
+<ul><li>원본: <a href="https://download.bbbike.org/osm/bbbike/Seoul/">BBBike의 서울 추출본</a>, 2026년 12월 29일 받음</li><li>서울시 경계에서 500m 안쪽의 도로, 건물(45㎡ 이상), 물, 공원과 녹지, 동 이름, 지하철역만 남김</li><li>좌표를 1m 단위 정수로 바꾸고 선과 면을 단순하게 줄임</li><li>추출본 바깥으로 이어지는 한강과 숲은 끊긴 곳을 서울 밖에서 이어 되살림(1.2부터)</li></ul>
+<h2>파일 형식</h2>
+<p>숫자는 큰 자리부터 적는 빅 엔디언입니다. 가변 정수는 7비트씩 작은 자리부터 적고, 부호가 있는 값은 지그재그로 바꿔 적습니다. 글자는 가변 정수 길이 뒤에 UTF-8로 적습니다.</p>
+<ul>
+<li>머리말: 글자 <code>SEO1</code>, 장소 수(2바이트), 장소마다 이름, x, y(4바이트씩), 종류(1바이트, 0은 동, 1은 역)</li>
+<li>타일 목록: 타일 수(2바이트), 타일마다 열과 행(2바이트씩), 시작 위치와 길이(4바이트씩). 시작 위치는 목록이 끝난 곳부터 셉니다.</li>
+<li>타일 내용: zlib으로 압축. 도로 이름 목록, 도로(등급 0~6, 이름 번호, 점들), 건물, 물, 공원 순서</li>
+<li>점들: 점 개수 뒤에 앞 점과의 차이를 x, y 순서로 적습니다. 첫 점은 타일의 왼쪽 위 모서리에서 셉니다. 타일 한 변은 1024m입니다.</li>
+<li>좌표: <code>경도 = 126.70 + x / (111320 × cos 37.56°)</code>, <code>위도 = 37.74 − y / 110990</code></li>
+</ul>
+<p>SHA-256: <code>b278797f76406bafc0bca4969b79ffc65757be572130ac626f8a3e231de6bb21</code></p>
+</main></body></html>
